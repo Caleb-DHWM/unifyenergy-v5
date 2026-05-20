@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unify Energy — Energy Independence. Anywhere. Anytime.</title>
+<meta name="description" content="Unify Energy LLC — Integrated 1 MW power systems delivering clean, reliable, resilient energy anywhere on Earth.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ========================================================================
+   UNIFY ENERGY v5 — "Supernature meets deep tech"
+   Dark architectural. Numbered sections. Technological restraint.
+   ======================================================================== */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  /* Dark palette */
+  --bg-primary: #0A0A0C;
+  --bg-secondary: #111114;
+  --bg-panel: #161619;
+  --bg-card: #1C1C20;
+  --bg-elevated: #222228;
+
+  /* Text */
+  --text-primary: #F0EDE8;
+  --text-secondary: #B0AEA8;
+  --text-muted: #6E6E74;
+  --text-label: #88888E;
+
+  /* Accent — blue, used sparingly as engineering illumination */
+  --accent: #4A8AF4;
+  --accent-dim: #2A5BB8;
+  --accent-glow: rgba(74, 138, 244, 0.12);
+  --accent-subtle: rgba(74, 138, 244, 0.06);
+
+  /* Rules & borders */
+  --rule: rgba(255, 255, 255, 0.08);
+  --rule-strong: rgba(255, 255, 255, 0.15);
+
+  /* Typography */
+  --serif: 'Cormorant Garamond', 'Georgia', serif;
+  --sans: 'Inter', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', 'Menlo', monospace;
+
+  /* Spacing */
+  --section-pad: clamp(80px, 12vh, 160px);
+  --side-pad: clamp(24px, 5vw, 80px);
+  --max-width: 1200px;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+a { color: var(--accent); text-decoration: none; transition: opacity 0.3s; }
+a:hover { opacity: 0.7; }
+
+/* ── Layout utilities ─────────────────────────────────────────────── */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--side-pad);
+}
+
+.section {
+  padding: var(--section-pad) 0;
+  position: relative;
+}
+
+.section-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--rule);
+  border: none;
+}
+
+/* ── Typography ───────────────────────────────────────────────────── */
+.label {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.section-number {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.display-xl {
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.display-lg {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.display-md {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.body-lg {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  max-width: 540px;
+}
+
+.body-sm {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.italic { font-style: italic; }
+
+/* ── Two-column editorial ─────────────────────────────────────────── */
+.editorial {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .editorial { grid-template-columns: 1fr; gap: 32px; }
+}
+
+/* ── Section header with number ───────────────────────────────────── */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+/* ========================================================================
+   01 — HERO
+   ======================================================================== */
+.hero {
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+  padding: 0 var(--side-pad) 60px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-overline {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(3.2rem, 7.5vw, 7rem);
+  font-weight: 300;
+  line-height: 0.95;
+  color: #fff;
+  letter-spacing: -0.03em;
+  margin-bottom: 32px;
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--text-secondary);
+}
+
+.hero-subtitle {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--text-secondary);
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+.hero-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 80px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.hero-footer-left {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero-footer-right {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Navigation */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 28px var(--side-pad);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.4s, backdrop-filter 0.4s;
+}
+
+.nav.scrolled {
+  background: rgba(10, 10, 12, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.nav-logo {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: #fff; opacity: 1; }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+}
+
+/* ========================================================================
+   02 — THE THESIS
+   ======================================================================== */
+.thesis-text {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--text-primary);
+  max-width: 680px;
+}
+
+.thesis-text em {
+  font-style: italic;
+  color: #fff;
+}
+
+/* ========================================================================
+   03 — THE SYSTEM (Interactive container)
+   ======================================================================== */
+.system-visual {
+  position: relative;
+  width: 100%;
+  margin: 60px 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.system-svg-wrap {
+  width: 100%;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.system-svg-wrap svg {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+}
+
+.system-info-bar {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.system-info-cell {
+  flex: 1;
+  padding: 20px 24px;
+  border-right: 1px solid var(--rule);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.system-info-cell:last-child { border-right: none; }
+.system-info-cell:hover { background: var(--accent-subtle); }
+.system-info-cell.active { background: var(--accent-glow); }
+
+.system-info-cell .label { margin-bottom: 4px; }
+
+.system-info-cell .value {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 400;
+  color: #fff;
+}
+
+/* Component detail panel */
+.component-detail {
+  padding: 32px 40px;
+  border-top: 1px solid var(--rule);
+  background: var(--bg-panel);
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+.component-detail.visible { display: block; }
+
+.component-detail h4 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.component-detail p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 640px;
+}
+
+.component-specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.component-spec {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.component-spec .label { font-size: 10px; margin-bottom: 2px; }
+.component-spec .value {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: #fff;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================================================
+   04 — MARKETS
+   ======================================================================== */
+.markets-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-top: 60px;
+}
+
+.market-card {
+  background: var(--bg-primary);
+  padding: 40px 28px;
+  transition: background 0.3s;
+}
+
+.market-card:hover {
+  background: var(--bg-secondary);
+}
+
+.market-icon {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.market-card h4 {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.market-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 960px) {
+  .markets-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .markets-grid { grid-template-columns: 1fr; }
+}
+
+/* ========================================================================
+   04b — DEPLOYMENT CALCULATOR (interactive)
+   ======================================================================== */
+.calc-wrap {
+  margin-top: 80px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.calc-header {
+  padding: 32px 40px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.calc-body {
+  padding: 40px;
+}
+
+.calc-slider-row {
+  margin-bottom: 40px;
+}
+
+.calc-slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+
+.calc-slider-value {
+  font-family: var(--serif);
+  font-size: 42px;
+  font-weight: 300;
+  color: #fff;
+  line-height: 1;
+}
+
+.calc-slider-unit {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-left: 8px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--rule-strong);
+  outline: none;
+  border-radius: 1px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--bg-primary);
+  box-shadow: 0 0 12px rgba(74, 138, 244, 0.4);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--bg-primary);
+  box-shadow: 0 0 12px rgba(74, 138, 244, 0.4);
+}
+
+.calc-outputs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border-top: 1px solid var(--rule);
+  margin: 0 -40px -40px;
+}
+
+.calc-output {
+  background: var(--bg-secondary);
+  padding: 28px 24px;
+}
+
+.calc-output .label { margin-bottom: 6px; }
+
+.calc-output .value {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 300;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.calc-output .sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+@media (max-width: 768px) {
+  .calc-outputs { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ========================================================================
+   05 — CAPITAL
+   ======================================================================== */
+.capital-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 60px;
+}
+
+.capital-table th {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: left;
+  padding: 0 0 16px 0;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.capital-table td {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.capital-table tr:last-child td { border-bottom: none; }
+
+.capital-table .tier-name {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.capital-table .tier-amount {
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--accent);
+}
+
+.capital-table .tier-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+.capital-table .tier-status {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.status-active { color: var(--accent); }
+.status-upcoming { color: var(--text-muted); }
+
+/* ========================================================================
+   06 — COMMERCIAL
+   ======================================================================== */
+.commercial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-top: 60px;
+}
+
+.commercial-card {
+  background: var(--bg-primary);
+  padding: 40px 32px;
+}
+
+.commercial-card h4 {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.commercial-card .price {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.commercial-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.commercial-card .tag {
+  display: inline-block;
+  margin-top: 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent-dim);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+  .commercial-grid { grid-template-columns: 1fr; }
+}
+
+/* ========================================================================
+   07 — CONTACT / CLOSE
+   ======================================================================== */
+.close-section {
+  padding: 160px 0;
+  text-align: center;
+}
+
+.close-section .display-lg {
+  margin-bottom: 24px;
+}
+
+.close-cta {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 16px 40px;
+  border: 1px solid var(--rule-strong);
+  transition: all 0.3s;
+  text-decoration: none;
+  margin-top: 40px;
+}
+
+.close-cta:hover {
+  color: #fff;
+  border-color: var(--accent);
+  background: var(--accent-subtle);
+  opacity: 1;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 40px var(--side-pad);
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-left {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.footer-right {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-right a {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.footer-right a:hover { color: #fff; }
+
+/* ── Scroll reveal ────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Reduced motion ───────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ── Print ────────────────────────────────────────────────────────── */
+@media print {
+  body { background: #fff; color: #111; }
+  .nav, .hero-bg, .calc-wrap { display: none; }
+  .section { padding: 40px 0; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     NAVIGATION
+     ════════════════════════════════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">Unify Energy</a>
+  <ul class="nav-links">
+    <li><a href="#thesis">Thesis</a></li>
+    <li><a href="#system">System</a></li>
+    <li><a href="#markets">Markets</a></li>
+    <li><a href="#capital">Capital</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     01 — HERO
+     ════════════════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <canvas id="heroCanvas"></canvas>
+  </div>
+  <div class="hero-content">
+    <div class="hero-overline">Integrated Power Systems</div>
+    <h1 class="hero-title">
+      Energy<br>Independence.<br><em>Anywhere.</em>
+    </h1>
+    <p class="hero-subtitle">
+      A self-sustaining 1 MW power system in a standard shipping container.
+      Six converging technologies. One integrated platform. Global deployment.
+    </p>
+    <div class="hero-footer">
+      <div class="hero-footer-left">Clean · Reliable · Resilient · Scalable</div>
+      <div class="hero-footer-right">01 / 06</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     02 — THE THESIS
+     ════════════════════════════════════════════════════════════════════ -->
+<hr class="section-rule">
+<section class="section" id="thesis">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">The Thesis</span>
+      <span class="section-number">02 / 06</span>
+    </div>
+    <div class="editorial reveal">
+      <div>
+        <p class="thesis-text">
+          The world's energy infrastructure was designed for a centralized grid
+          that no longer matches where power is needed. Data centers, forward
+          operating bases, mining sites, and disaster zones all share the same
+          constraint: <em>they need reliable megawatt-scale power where the grid
+          cannot reach.</em>
+        </p>
+      </div>
+      <div>
+        <p class="body-lg" style="margin-bottom: 32px;">
+          Unify Energy integrates six independently validated energy technologies
+          into a single 20-foot ISO shipping container delivering 1 MW continuous
+          power — self-sustaining after a five-minute startup, operable from
+          -20°C to 50°C, deployable by air, sea, or land.
+        </p>
+        <p class="body-lg">
+          The system is not theoretical. Each subsystem has been independently
+          tested. The integration is underway. The commercial model is live,
+          anchored by a 90-day pilot program at $45/MWh with zero setup cost
+          — a risk-free entry point for every customer segment.
+        </p>
+      </div>
+    </div>
+
+    <!-- Key figures -->
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 80px;" class="reveal">
+      <div style="background: var(--bg-primary); padding: 36px 28px;">
+        <div class="label" style="margin-bottom: 8px;">Output</div>
+        <div style="font-family: var(--serif); font-size: 36px; font-weight: 300; color: #fff; line-height: 1;">1 MW</div>
+        <div class="body-sm" style="margin-top: 4px;">Continuous, 1.5–2 MW peak</div>
+      </div>
+      <div style="background: var(--bg-primary); padding: 36px 28px;">
+        <div class="label" style="margin-bottom: 8px;">Efficiency</div>
+        <div style="font-family: var(--serif); font-size: 36px; font-weight: 300; color: #fff; line-height: 1;">>90%</div>
+        <div class="body-sm" style="margin-top: 4px;">System-level thermal + electrical</div>
+      </div>
+      <div style="background: var(--bg-primary); padding: 36px 28px;">
+        <div class="label" style="margin-bottom: 8px;">Form Factor</div>
+        <div style="font-family: var(--serif); font-size: 36px; font-weight: 300; color: #fff; line-height: 1;">20 ft</div>
+        <div class="body-sm" style="margin-top: 4px;">ISO 668 standard container</div>
+      </div>
+      <div style="background: var(--bg-primary); padding: 36px 28px;">
+        <div class="label" style="margin-bottom: 8px;">Design Life</div>
+        <div style="font-family: var(--serif); font-size: 36px; font-weight: 300; color: #fff; line-height: 1;">20+ yr</div>
+        <div class="body-sm" style="margin-top: 4px;">Modular component replacement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     03 — THE SYSTEM (Interactive)
+     ════════════════════════════════════════════════════════════════════ -->
+<hr class="section-rule">
+<section class="section" id="system">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">The System</span>
+      <span class="section-number">03 / 06</span>
+    </div>
+    <div class="editorial reveal">
+      <div>
+        <h2 class="display-md">Six technologies.<br>One container.</h2>
+      </div>
+      <div>
+        <p class="body-lg">
+          Select a subsystem below to explore the integrated architecture of the
+          1 MW Power Pack. Each technology has been independently validated; the
+          integration multiplies their individual capabilities.
+        </p>
+      </div>
+    </div>
+
+    <!-- Interactive container cutaway -->
+    <div class="system-visual reveal" id="systemVisual">
+      <div class="system-svg-wrap">
+        <svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" id="containerSVG">
+          <!-- Container shell -->
+          <rect x="40" y="40" width="820" height="260" rx="4" fill="none" stroke="#333" stroke-width="1.5"/>
+          <!-- Internal dividers -->
+          <line x1="245" y1="40" x2="245" y2="300" stroke="#222" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="450" y1="40" x2="450" y2="300" stroke="#222" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="655" y1="40" x2="655" y2="300" stroke="#222" stroke-width="1" stroke-dasharray="4,4"/>
+
+          <!-- Zone labels (top) -->
+          <text x="142" y="28" fill="#555" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" letter-spacing="0.15em" text-transform="uppercase">LENR REACTOR</text>
+          <text x="347" y="28" fill="#555" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" letter-spacing="0.15em">POWER ELECTRONICS</text>
+          <text x="552" y="28" fill="#555" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" letter-spacing="0.15em">ENERGY STORAGE</text>
+          <text x="757" y="28" fill="#555" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" letter-spacing="0.15em">THERMAL & CONTROL</text>
+
+          <!-- Zone 1: LENR modules -->
+          <g id="zone-lenr" class="zone-group" data-zone="lenr" style="cursor:pointer">
+            <rect x="60" y="70" width="165" height="200" rx="3" fill="rgba(74,138,244,0.03)" stroke="rgba(74,138,244,0.15)" stroke-width="1"/>
+            <!-- LENR cell array (simplified) -->
+            <rect x="75" y="90" width="56" height="72" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
+            <rect x="75" y="172" width="56" height="72" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
+            <rect x="145" y="90" width="56" height="72" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
+            <rect x="145" y="172" width="56" height="72" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
+            <!-- Glow center dots -->
+            <circle cx="103" cy="126" r="3" fill="#4A8AF4" opacity="0.3"/>
+            <circle cx="103" cy="208" r="3" fill="#4A8AF4" opacity="0.3"/>
+            <circle cx="173" cy="126" r="3" fill="#4A8AF4" opacity="0.3"/>
+            <circle cx="173" cy="208" r="3" fill="#4A8AF4" opacity="0.3"/>
+            <text x="142" y="286" fill="#4A8AF4" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" opacity="0.6">ENG8 × 24</text>
+          </g>
+
+          <!-- Zone 2: Power Electronics + VAWT input -->
+          <g id="zone-power" class="zone-group" data-zone="power" style="cursor:pointer">
+            <rect x="265" y="70" width="165" height="200" rx="3" fill="rgba(74,138,244,0.03)" stroke="rgba(74,138,244,0.15)" stroke-width="1"/>
+            <!-- Inverter blocks -->
+            <rect x="280" y="90" width="130" height="44" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
+            <text x="345" y="117" fill="#666" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">INVERTERS</text>
+            <!-- Jullian Perry switching -->
+            <rect x="280" y="148" width="130" height="44" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
+            <text x="345" y="175" fill="#666" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">JP SWITCHING</text>
+            <!-- HHO system -->
+            <rect x="280" y="206" width="130" height="44" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
+            <text x="345" y="233" fill="#666" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">HHO PLASMA</text>
+            <text x="347" y="286" fill="#4A8AF4" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" opacity="0.6">MANAGEMENT</text>
+          </g>
+
+          <!-- Zone 3: Energy Storage -->
+          <g id="zone-storage" class="zone-group" data-zone="storage" style="cursor:pointer">
+            <rect x="470" y="70" width="165" height="200" rx="3" fill="rgba(74,138,244,0.03)" stroke="rgba(74,138,244,0.15)" stroke-width="1"/>
+            <!-- Battery bank -->
+            <rect x="485" y="90" width="130" height="100" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
+            <!-- Battery cells simplified -->
+            <line x1="510" y1="95" x2="510" y2="185" stroke="#4A8AF4" stroke-width="0.5" opacity="0.2"/>
+            <line x1="535" y1="95" x2="535" y2="185" stroke="#4A8AF4" stroke-width="0.5" opacity="0.2"/>
+            <line x1="560" y1="95" x2="560" y2="185" stroke="#4A8AF4" stroke-width="0.5" opacity="0.2"/>
+            <line x1="585" y1="95" x2="585" y2="185" stroke="#4A8AF4" stroke-width="0.5" opacity="0.2"/>
+            <text x="550" y="145" fill="#666" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">GRAPHENE BANK</text>
+            <!-- Electret -->
+            <rect x="485" y="204" width="130" height="44" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
+            <text x="550" y="231" fill="#666" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">ELECTRET TOP-OFF</text>
+            <text x="552" y="286" fill="#4A8AF4" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" opacity="0.6">STORAGE</text>
+          </g>
+
+          <!-- Zone 4: Thermal & Control -->
+          <g id="zone-control" class="zone-group" data-zone="control" style="cursor:pointer">
+            <rect x="675" y="70" width="165" height="200" rx="3" fill="rgba(74,138,244,0.03)" stroke="rgba(74,138,244,0.15)" stroke-width="1"/>
+            <!-- Thermal management -->
+            <rect x="690" y="90" width="130" height="72" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
+            <text x="755" y="131" fill="#666" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">THERMAL MGMT</text>
+            <!-- AI Control -->
+            <rect x="690" y="176" width="130" height="72" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
+            <circle cx="755" cy="202" r="12" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
+            <text x="755" y="206" fill="#4A8AF4" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle" opacity="0.6">AI</text>
+            <text x="755" y="231" fill="#666" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">SMART GRID</text>
+            <text x="757" y="286" fill="#4A8AF4" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" opacity="0.6">CONTROL</text>
+          </g>
+
+          <!-- Flow arrows (primary power) -->
+          <defs>
+            <marker id="arrowBlue" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto">
+              <path d="M0,0 L6,2 L0,4" fill="#4A8AF4" opacity="0.5"/>
+            </marker>
+          </defs>
+          <line x1="230" y1="170" x2="260" y2="170" stroke="#4A8AF4" stroke-width="1" opacity="0.3" marker-end="url(#arrowBlue)"/>
+          <line x1="435" y1="170" x2="465" y2="170" stroke="#4A8AF4" stroke-width="1" opacity="0.3" marker-end="url(#arrowBlue)"/>
+          <line x1="640" y1="170" x2="670" y2="170" stroke="#4A8AF4" stroke-width="1" opacity="0.3" marker-end="url(#arrowBlue)"/>
+
+          <!-- Output arrow -->
+          <line x1="845" y1="170" x2="885" y2="170" stroke="#4A8AF4" stroke-width="1.5" opacity="0.6" marker-end="url(#arrowBlue)"/>
+          <text x="893" y="165" fill="#4A8AF4" font-family="JetBrains Mono, monospace" font-size="10" opacity="0.8">1 MW</text>
+          <text x="893" y="178" fill="#666" font-family="JetBrains Mono, monospace" font-size="8">AC OUT</text>
+
+          <!-- VAWT external input -->
+          <text x="20" y="100" fill="#666" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="end" transform="rotate(-90, 20, 100)">VAWT</text>
+          <line x1="35" y1="80" x2="55" y2="80" stroke="#4A8AF4" stroke-width="1" opacity="0.3" marker-end="url(#arrowBlue)"/>
+        </svg>
+      </div>
+
+      <!-- Info bar — subsystem selector -->
+      <div class="system-info-bar" id="systemInfoBar">
+        <div class="system-info-cell active" data-zone="lenr" onclick="selectZone('lenr')">
+          <div class="label">Primary Source</div>
+          <div class="value">ENG8 LENR</div>
+        </div>
+        <div class="system-info-cell" data-zone="power" onclick="selectZone('power')">
+          <div class="label">Power Management</div>
+          <div class="value">JP Switching</div>
+        </div>
+        <div class="system-info-cell" data-zone="storage" onclick="selectZone('storage')">
+          <div class="label">Energy Storage</div>
+          <div class="value">Graphene</div>
+        </div>
+        <div class="system-info-cell" data-zone="control" onclick="selectZone('control')">
+          <div class="label">Intelligence</div>
+          <div class="value">AI Grid</div>
+        </div>
+      </div>
+
+      <!-- Detail panels (one per zone) -->
+      <div class="component-detail visible" id="detail-lenr">
+        <h4>ENG8 Catalyzed Fusion (LENR)</h4>
+        <p>The EnergiCell — a catalyzed fusion reactor producing COP 5–10 thermal output at €15/MWh. 24 cells per container deliver 2 MW thermal, converted to electrical via integrated Rankine micro-cycle. Self-powering validated October 2024. US patent granted April 2025.</p>
+        <div class="component-specs">
+          <div class="component-spec">
+            <div class="label">COP (Thermal)</div>
+            <div class="value">5–10×</div>
+          </div>
+          <div class="component-spec">
+            <div class="label">Cost</div>
+            <div class="value">€15/MWh</div>
+          </div>
+          <div class="component-spec">
+            <div class="label">Cells / Container</div>
+            <div class="value">24</div>
+          </div>
+          <div class="component-spec">
+            <div class="label">Thermal Output</div>
+            <div class="value">2 MW</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="component-detail" id="detail-power">
+        <h4>Jullian Perry Battery Switching & HHO Plasma</h4>
+        <p>Dynamic switching technology that optimizes power distribution across the system — reducing heat waste, extending battery cycle life, and multiplying effective output. Paired with an on-demand HHO plasma generator that serves as both ignition source and reactant-stream conditioner. No stored hydrogen.</p>
+        <div class="component-specs">
+          <div class="component-spec">
+            <div class="label">Function</div>
+            <div class="value">Dynamic switching</div>
+          </div>
+          <div class="component-spec">
+            <div class="label">Heat Reduction</div>
+            <div class="value">Significant</div>
+          </div>
+          <div class="component-spec">
+            <div class="label">HHO Storage</div>
+            <div class="value">None (on-demand)</div>
+          </div>
+          <div class="component-spec">
+            <div class="label">Validation</div>
+            <div class="value">McMaster Protocol</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="component-detail" id="detail-storage">
+        <h4>Graphene Battery Bank & Electret Top-Off</h4>
+        <p>High energy-density graphene batteries providing fast charge/discharge, long cycle life, and thermal stability in a non-flammable package. Supplemented by an electret energy-harvesting layer — a solid-state system using quasi-permanent dielectric polarization to continuously top off storage.</p>
+        <div class="component-specs">
+          <div class="component-spec">
+            <div class="label">Chemistry</div>
+            <div class="value">Graphene</div>
+          </div>
+          <div class="component-spec">
+            <div class="label">Flammability</div>
+            <div class="value">Non-flammable</div>
+          </div>
+          <div class="component-spec">
+            <div class="label">Cycle Life</div>
+            <div class="value">Extended</div>
+          </div>
+          <div class="component-spec">
+            <div class="label">Top-Off</div>
+            <div class="value">Electret (solid-state)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="component-detail" id="detail-control">
+        <h4>AI Smart Grid Control & Thermal Management</h4>
+        <p>Machine-learning load balancing with real-time monitoring, predictive optimization, remote telemetry, and autonomous operation. The thermal management subsystem maintains optimal operating temperatures across all components from -20°C to 50°C ambient.</p>
+        <div class="component-specs">
+          <div class="component-spec">
+            <div class="label">Monitoring</div>
+            <div class="value">Real-time telemetry</div>
+          </div>
+          <div class="component-spec">
+            <div class="label">Operation</div>
+            <div class="value">Autonomous</div>
+          </div>
+          <div class="component-spec">
+            <div class="label">Temp Range</div>
+            <div class="value">-20°C to 50°C</div>
+          </div>
+          <div class="component-spec">
+            <div class="label">Optimization</div>
+            <div class="value">Predictive ML</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     04 — MARKETS + DEPLOYMENT CALCULATOR
+     ════════════════════════════════════════════════════════════════════ -->
+<hr class="section-rule">
+<section class="section" id="markets">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">The Opportunity</span>
+      <span class="section-number">04 / 06</span>
+    </div>
+    <div class="editorial reveal">
+      <div>
+        <h2 class="display-md">Four markets.<br>One platform.</h2>
+      </div>
+      <div>
+        <p class="body-lg">
+          Every market shares the same need: reliable megawatt-scale power
+          independent of grid infrastructure. The 1 MW Power Pack serves each
+          with the same hardware, differentiated only by commercial terms.
+        </p>
+      </div>
+    </div>
+
+    <div class="markets-grid reveal">
+      <div class="market-card">
+        <svg class="market-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="4" y="8" width="24" height="18" rx="2"/>
+          <line x1="16" y1="8" x2="16" y2="2"/>
+          <circle cx="16" cy="2" r="1.5"/>
+          <line x1="8" y1="14" x2="24" y2="14" opacity="0.3"/>
+          <line x1="8" y1="18" x2="24" y2="18" opacity="0.3"/>
+          <line x1="8" y1="22" x2="24" y2="22" opacity="0.3"/>
+        </svg>
+        <h4>AI Data Centers</h4>
+        <p>Behind-the-meter power for hyperscale compute. Eliminates grid interconnection queues and delivers fixed-cost energy at scale.</p>
+      </div>
+      <div class="market-card">
+        <svg class="market-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M16 4 L4 28 L28 28 Z"/>
+          <line x1="10" y1="20" x2="22" y2="20" opacity="0.3"/>
+          <circle cx="16" cy="14" r="2"/>
+        </svg>
+        <h4>Industrial & Mining</h4>
+        <p>Replaces diesel generation at remote extraction sites. Eliminates fuel logistics and reduces operating cost by 40–60%.</p>
+      </div>
+      <div class="market-card">
+        <svg class="market-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="16" cy="16" r="12"/>
+          <path d="M16 4 A12 12 0 0 1 28 16" stroke-width="2"/>
+          <line x1="16" y1="16" x2="16" y2="8"/>
+          <line x1="16" y1="16" x2="22" y2="16"/>
+        </svg>
+        <h4>Emergency Response</h4>
+        <p>Air-portable via helicopter sling load. Four-hour staging from warehouse to crisis zone. Serves FEMA, Red Cross, UNHCR scenarios.</p>
+      </div>
+      <div class="market-card">
+        <svg class="market-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="6" y="6" width="20" height="20" rx="1"/>
+          <line x1="6" y1="12" x2="26" y2="12" opacity="0.5"/>
+          <path d="M11 18 L15 22 L21 14" stroke-width="1.5"/>
+        </svg>
+        <h4>Military & Defense</h4>
+        <p>Forward operating bases and expeditionary headquarters. Eliminates JP-8 fuel resupply convoys in contested logistics environments.</p>
+      </div>
+    </div>
+
+    <!-- Deployment Calculator -->
+    <div class="calc-wrap reveal" id="calculator">
+      <div class="calc-header">
+        <div>
+          <span class="label">Deployment Calculator</span>
+        </div>
+        <span class="section-number">Interactive</span>
+      </div>
+      <div class="calc-body">
+        <div class="calc-slider-row">
+          <div class="calc-slider-label">
+            <span class="label">Fleet Size</span>
+            <div>
+              <span class="calc-slider-value" id="calcUnits">1</span>
+              <span class="calc-slider-unit" id="calcUnitLabel">container</span>
+            </div>
+          </div>
+          <input type="range" id="calcSlider" min="1" max="1100" value="1" step="1">
+        </div>
+
+        <div class="calc-outputs" id="calcOutputs">
+          <div class="calc-output">
+            <div class="label">Total Capacity</div>
+            <div class="value" id="calcMW">1 MW</div>
+            <div class="sub">Continuous output</div>
+          </div>
+          <div class="calc-output">
+            <div class="label">Annual Revenue</div>
+            <div class="value" id="calcRevenue">$1.1M</div>
+            <div class="sub">At $35–50/MWh PPA</div>
+          </div>
+          <div class="calc-output">
+            <div class="label">Carbon Offset</div>
+            <div class="value" id="calcCarbon">4,380 t</div>
+            <div class="sub">CO₂e avoided / year</div>
+          </div>
+          <div class="calc-output">
+            <div class="label">Diesel Replaced</div>
+            <div class="value" id="calcDiesel">1.6M L</div>
+            <div class="sub">Litres / year</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     05 — COMMERCIAL MODEL
+     ════════════════════════════════════════════════════════════════════ -->
+<hr class="section-rule">
+<section class="section" id="commercial">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Commercial Model</span>
+      <span class="section-number">05 / 06</span>
+    </div>
+    <div class="editorial reveal">
+      <div>
+        <h2 class="display-md">Three pathways<br><em>to deployment.</em></h2>
+      </div>
+      <div>
+        <p class="body-lg">
+          Every engagement begins with a 90-day pilot. Zero setup cost,
+          $45/MWh delivered, walk-or-roll at the end. Conversion to a long-term
+          PPA or EaaS contract follows proven performance.
+        </p>
+      </div>
+    </div>
+
+    <div class="commercial-grid reveal">
+      <div class="commercial-card">
+        <div class="tag">Entry Point</div>
+        <h4 style="margin-top: 20px;">Pilot Program</h4>
+        <div class="price">$45/MWh · 90 days</div>
+        <p>Zero setup cost. Full operational support. Performance data shared transparently. Walk or roll at day 90.</p>
+      </div>
+      <div class="commercial-card">
+        <h4>Power Purchase Agreement</h4>
+        <div class="price">$35–50/MWh · 10–20 years</div>
+        <p>Fixed-rate energy. CPI-collared escalator. Take-or-pay at 70% capacity. Predictable cost for the life of the asset.</p>
+      </div>
+      <div class="commercial-card">
+        <h4>Energy-as-a-Service</h4>
+        <div class="price">$95K–135K/MW/month · 3–10 years</div>
+        <p>Full O&M included. Four-hour response SLA. No capital outlay. The simplest path to reliable off-grid power.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     06 — CAPITAL STRUCTURE
+     ════════════════════════════════════════════════════════════════════ -->
+<hr class="section-rule">
+<section class="section" id="capital">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Capital Structure</span>
+      <span class="section-number">06 / 06</span>
+    </div>
+    <div class="editorial reveal" style="margin-bottom: 20px;">
+      <div>
+        <h2 class="display-md">Staged deployment.<br><em>Staged capital.</em></h2>
+      </div>
+      <div>
+        <p class="body-lg">
+          Each tier is gated by the prior tier's technical and commercial milestones.
+          Capital deploys only when the preceding stage has de-risked the next.
+        </p>
+      </div>
+    </div>
+
+    <table class="capital-table reveal">
+      <thead>
+        <tr>
+          <th style="width: 25%;">Tier</th>
+          <th style="width: 18%;">Amount</th>
+          <th style="width: 40%;">Milestone</th>
+          <th style="width: 17%;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tier-name">Seed Tier I</td>
+          <td class="tier-amount">$10M</td>
+          <td class="tier-desc">Prove the unit. Container Mk.I FOAK build, validation runs, UL/CE certification.</td>
+          <td class="tier-status status-active">Active</td>
+        </tr>
+        <tr>
+          <td class="tier-name">Series A Tier II</td>
+          <td class="tier-amount">$100M</td>
+          <td class="tier-desc">Scale the line. One-per-week manufacturing, two pilot deployments live, 200 MW/yr commercial capacity.</td>
+          <td class="tier-status status-upcoming">Upcoming</td>
+        </tr>
+        <tr>
+          <td class="tier-name">Tranche 2</td>
+          <td class="tier-amount">$256M</td>
+          <td class="tier-desc">Scale the fleet. 100-container delivery commitment against confirmed offtake agreements.</td>
+          <td class="tier-status status-upcoming">Upcoming</td>
+        </tr>
+        <tr>
+          <td class="tier-name">Tranche 3</td>
+          <td class="tier-amount">$1.1B</td>
+          <td class="tier-desc">Cross the chasm. 1 GW fleet deployment across multiple verticals. Listing pathway.</td>
+          <td class="tier-status status-upcoming">Upcoming</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     CLOSE / CONTACT
+     ════════════════════════════════════════════════════════════════════ -->
+<hr class="section-rule">
+<section class="close-section" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <p class="label" style="margin-bottom: 24px;">Private Placement</p>
+      <h2 class="display-lg"><em>Speak with us.</em></h2>
+      <p class="body-lg" style="margin: 24px auto 0; text-align: center; max-width: 420px;">
+        For qualified investors and strategic partners seeking
+        access to the Unify Energy opportunity.
+      </p>
+      <a href="mailto:caleb@darkhorse-ventures.com" class="close-cta">
+        Request a Meeting
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      © 2026 Unify Energy LLC · Delaware
+    </div>
+    <div class="footer-right">
+      <a href="mailto:caleb@darkhorse-ventures.com">Contact</a>
+      <a href="mailto:adil@darkhorse-ventures.com">Investor Relations</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     SCRIPTS
+     ════════════════════════════════════════════════════════════════════ -->
+<script>
+// ── Hero canvas — subtle ambient field ──────────────────────────────
+(function() {
+  const canvas = document.getElementById('heroCanvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles = [], animId;
+
+  function resize() {
+    w = canvas.width = canvas.offsetWidth * (window.devicePixelRatio || 1);
+    h = canvas.height = canvas.offsetHeight * (window.devicePixelRatio || 1);
+    ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+  }
+
+  function init() {
+    resize();
+    particles = [];
+    const count = Math.min(60, Math.floor(w * h / 25000));
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * (w / (window.devicePixelRatio || 1)),
+        y: Math.random() * (h / (window.devicePixelRatio || 1)),
+        vx: (Math.random() - 0.5) * 0.15,
+        vy: (Math.random() - 0.5) * 0.15,
+        r: Math.random() * 1.2 + 0.3,
+        opacity: Math.random() * 0.15 + 0.03
+      });
+    }
+  }
+
+  function draw() {
+    const rw = w / (window.devicePixelRatio || 1);
+    const rh = h / (window.devicePixelRatio || 1);
+    ctx.clearRect(0, 0, rw, rh);
+
+    // Draw particles
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < -10) p.x = rw + 10;
+      if (p.x > rw + 10) p.x = -10;
+      if (p.y < -10) p.y = rh + 10;
+      if (p.y > rh + 10) p.y = -10;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(74, 138, 244, ${p.opacity})`;
+      ctx.fill();
+    }
+
+    // Draw connections
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(74, 138, 244, ${0.03 * (1 - dist / 120)})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+
+    animId = requestAnimationFrame(draw);
+  }
+
+  // Respect reduced motion
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    init();
+    draw();
+    window.addEventListener('resize', () => { resize(); });
+  }
+})();
+
+// ── Navigation scroll state ─────────────────────────────────────────
+const nav = document.getElementById('nav');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (y > 80) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+  lastScroll = y;
+}, { passive: true });
+
+// ── Scroll reveal ───────────────────────────────────────────────────
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+reveals.forEach(el => revealObserver.observe(el));
+
+// ── System interactive ──────────────────────────────────────────────
+function selectZone(zone) {
+  // Update cells
+  document.querySelectorAll('.system-info-cell').forEach(cell => {
+    cell.classList.toggle('active', cell.dataset.zone === zone);
+  });
+
+  // Update detail panels
+  document.querySelectorAll('.component-detail').forEach(panel => {
+    panel.classList.remove('visible');
+  });
+  const detail = document.getElementById('detail-' + zone);
+  if (detail) detail.classList.add('visible');
+
+  // Highlight SVG zone
+  document.querySelectorAll('.zone-group').forEach(g => {
+    const isActive = g.dataset.zone === zone;
+    g.querySelectorAll('rect, circle, line, text').forEach(el => {
+      if (el.tagName === 'rect' && el.getAttribute('width') === '165') {
+        // Zone background rect
+        el.setAttribute('fill', isActive ? 'rgba(74,138,244,0.08)' : 'rgba(74,138,244,0.03)');
+        el.setAttribute('stroke', isActive ? 'rgba(74,138,244,0.4)' : 'rgba(74,138,244,0.15)');
+      }
+    });
+  });
+}
+
+// Click on SVG zones
+document.querySelectorAll('.zone-group').forEach(g => {
+  g.addEventListener('click', () => selectZone(g.dataset.zone));
+});
+
+// ── Deployment Calculator ───────────────────────────────────────────
+const calcSlider = document.getElementById('calcSlider');
+const calcUnits = document.getElementById('calcUnits');
+const calcUnitLabel = document.getElementById('calcUnitLabel');
+const calcMW = document.getElementById('calcMW');
+const calcRevenue = document.getElementById('calcRevenue');
+const calcCarbon = document.getElementById('calcCarbon');
+const calcDiesel = document.getElementById('calcDiesel');
+
+function updateCalc() {
+  const n = parseInt(calcSlider.value);
+  calcUnits.textContent = n.toLocaleString();
+  calcUnitLabel.textContent = n === 1 ? 'container' : 'containers';
+
+  const mw = n;
+  if (mw >= 1000) {
+    calcMW.textContent = (mw / 1000).toFixed(1) + ' GW';
+  } else {
+    calcMW.textContent = mw.toLocaleString() + ' MW';
+  }
+
+  // Revenue: midpoint $42.5/MWh × 8,760 hours × n
+  const revMid = 42.5 * 8760 * n;
+  if (revMid >= 1e9) {
+    calcRevenue.textContent = '$' + (revMid / 1e9).toFixed(1) + 'B';
+  } else if (revMid >= 1e6) {
+    calcRevenue.textContent = '$' + (revMid / 1e6).toFixed(0) + 'M';
+  } else {
+    calcRevenue.textContent = '$' + (revMid / 1e3).toFixed(0) + 'K';
+  }
+
+  // Carbon: ~4,380 tCO2e per MW per year (displacing gas)
+  const carbon = 4380 * n;
+  if (carbon >= 1e6) {
+    calcCarbon.textContent = (carbon / 1e6).toFixed(1) + 'M t';
+  } else if (carbon >= 1e3) {
+    calcCarbon.textContent = (carbon / 1e3).toFixed(0) + 'K t';
+  } else {
+    calcCarbon.textContent = carbon.toLocaleString() + ' t';
+  }
+
+  // Diesel: ~1.6M litres per MW per year
+  const diesel = 1600000 * n;
+  if (diesel >= 1e9) {
+    calcDiesel.textContent = (diesel / 1e9).toFixed(1) + 'B L';
+  } else if (diesel >= 1e6) {
+    calcDiesel.textContent = (diesel / 1e6).toFixed(0) + 'M L';
+  } else {
+    calcDiesel.textContent = (diesel / 1e3).toFixed(0) + 'K L';
+  }
+}
+
+calcSlider.addEventListener('input', updateCalc);
+updateCalc();
+
+// ── Smooth scroll for nav links ─────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
