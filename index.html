@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Unify Energy — Energy Independence. Anywhere. Anytime.</title>
-<meta name="description" content="Unify Energy LLC — Integrated 1 MW power systems delivering clean, reliable, resilient energy anywhere on Earth.">
+<meta name="description" content="Unify Energy LLC — 1 MW Integrated Power Pack. LENR + VAWT + Graphene Battery + Jullian Perry Switching + Electret. Complete off-grid power solution.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +53,7 @@ body {
 ::selection { background: var(--accent); color: #fff; }
 a { color: var(--accent); text-decoration: none; }
 
-/* ─── LOADER ─────────────────────────────────────────────── */
+/* LOADER */
 #loader {
   position: fixed; inset: 0; z-index: 9999;
   background: var(--bg);
@@ -63,603 +63,179 @@ a { color: var(--accent); text-decoration: none; }
 }
 #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 #loader .logo-text {
-  font-family: var(--serif);
-  font-size: 2rem;
-  font-weight: 300;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--text);
-  margin-bottom: 40px;
+  font-family: var(--serif); font-size: 2rem; font-weight: 300;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--text); margin-bottom: 40px;
 }
-#loader .bar-track {
-  width: 200px; height: 1px;
-  background: var(--rule);
-  position: relative;
-  overflow: hidden;
-}
-#loader .bar-fill {
-  position: absolute; top: 0; left: 0;
-  height: 100%; width: 0%;
-  background: var(--accent);
-  transition: width 0.3s ease;
-}
-#loader .pct {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  margin-top: 16px;
-  letter-spacing: 0.1em;
-}
+#loader .bar-track { width: 200px; height: 1px; background: var(--rule); position: relative; overflow: hidden; }
+#loader .bar-fill { position: absolute; top: 0; left: 0; height: 100%; width: 0%; background: var(--accent); transition: width 0.3s ease; }
+#loader .pct { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); margin-top: 16px; letter-spacing: 0.1em; }
 
-/* ─── NAVIGATION ─────────────────────────────────────────── */
+/* NAV */
 nav {
-  position: fixed; top: 0; left: 0; right: 0;
-  z-index: 100;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   padding: 28px clamp(24px, 5vw, 80px);
   display: flex; align-items: center; justify-content: space-between;
   mix-blend-mode: difference;
 }
-nav .nav-logo {
-  font-family: var(--serif);
-  font-size: 1.1rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #fff;
-}
-nav .nav-links {
-  display: flex; gap: 32px;
-  list-style: none;
-}
-nav .nav-links a {
-  font-family: var(--sans);
-  font-size: 0.7rem;
-  font-weight: 400;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: #fff;
-  opacity: 0.6;
-  transition: opacity 0.3s;
-}
+nav .nav-logo { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; }
+nav .nav-links { display: flex; gap: 32px; list-style: none; }
+nav .nav-links a { font-family: var(--sans); font-size: 0.7rem; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: #fff; opacity: 0.6; transition: opacity 0.3s; }
 nav .nav-links a:hover { opacity: 1; }
 
-/* ─── HERO SECTION (3D Canvas) ───────────────────────────── */
-#hero {
-  position: relative;
-  height: 300vh; /* tall for scroll pinning */
-}
-#hero-canvas-wrap {
-  position: sticky;
-  top: 0;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
-}
-#hero-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
+/* HERO */
+#hero { position: relative; height: 300vh; }
+#hero-canvas-wrap { position: sticky; top: 0; width: 100vw; height: 100vh; overflow: hidden; }
+#hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #hero-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 0 clamp(24px, 5vw, 80px) 12vh;
-  pointer-events: none;
-  z-index: 2;
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  justify-content: flex-end; padding: 0 clamp(24px, 5vw, 80px) 12vh;
+  pointer-events: none; z-index: 2;
 }
-#hero-overlay .hero-label {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 20px;
-  opacity: 0;
-}
-#hero-overlay h1 {
-  font-family: var(--serif);
-  font-size: clamp(2.8rem, 6.5vw, 6.5rem);
-  font-weight: 300;
-  line-height: 1.05;
-  color: var(--text);
-  max-width: 900px;
-  opacity: 0;
-}
-#hero-overlay h1 em {
-  font-style: italic;
-  color: var(--accent);
-}
-#hero-overlay .hero-sub {
-  font-family: var(--sans);
-  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
-  font-weight: 300;
-  color: var(--text-secondary);
-  max-width: 520px;
-  margin-top: 28px;
-  line-height: 1.7;
-  opacity: 0;
-}
-.scroll-indicator {
-  position: absolute;
-  bottom: 32px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  opacity: 0;
-  z-index: 2;
-}
-.scroll-indicator span {
-  font-family: var(--mono);
-  font-size: 0.55rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-.scroll-line {
-  width: 1px;
-  height: 40px;
-  background: linear-gradient(to bottom, var(--accent), transparent);
-  animation: scrollPulse 2s ease-in-out infinite;
-}
-@keyframes scrollPulse {
-  0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
-  50% { opacity: 1; transform: scaleY(1); }
-}
+#hero-overlay .hero-label { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; opacity: 0; }
+#hero-overlay h1 { font-family: var(--serif); font-size: clamp(2.8rem, 6.5vw, 6.5rem); font-weight: 300; line-height: 1.05; color: var(--text); max-width: 900px; opacity: 0; }
+#hero-overlay h1 em { font-style: italic; color: var(--accent); }
+#hero-overlay .hero-sub { font-family: var(--sans); font-size: clamp(0.9rem, 1.2vw, 1.1rem); font-weight: 300; color: var(--text-secondary); max-width: 520px; margin-top: 28px; line-height: 1.7; opacity: 0; }
+.scroll-indicator { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0; z-index: 2; }
+.scroll-indicator span { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+.scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--accent), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+@keyframes scrollPulse { 0%, 100% { opacity: 0.3; transform: scaleY(0.5); } 50% { opacity: 1; transform: scaleY(1); } }
 
-/* ─── SECTION SHARED ─────────────────────────────────────── */
-.s-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 clamp(24px, 5vw, 80px);
-}
-.section-block {
-  padding: clamp(100px, 14vh, 180px) 0;
-  position: relative;
-  overflow: hidden;
-}
-.section-num {
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.3em;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-.section-label {
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 16px;
-}
-.section-title {
-  font-family: var(--serif);
-  font-size: clamp(2rem, 4vw, 3.8rem);
-  font-weight: 300;
-  line-height: 1.12;
-  color: var(--text);
-  margin-bottom: 24px;
-}
+/* SECTIONS */
+.s-container { max-width: 1200px; margin: 0 auto; padding: 0 clamp(24px, 5vw, 80px); }
+.section-block { padding: clamp(100px, 14vh, 180px) 0; position: relative; overflow: hidden; }
+.section-num { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.3em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px; }
+.section-label { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+.section-title { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.8rem); font-weight: 300; line-height: 1.12; color: var(--text); margin-bottom: 24px; }
 .section-title em { font-style: italic; }
-.section-body {
-  font-size: 1rem;
-  color: var(--text-secondary);
-  max-width: 600px;
-  line-height: 1.8;
-}
-.rule {
-  width: 100%;
-  height: 1px;
-  background: var(--rule);
-}
+.section-body { font-size: 1rem; color: var(--text-secondary); max-width: 600px; line-height: 1.8; }
+.rule { width: 100%; height: 1px; background: var(--rule); }
 
-/* ─── THESIS / STATS SECTION ─────────────────────────────── */
-#thesis {
-  background: var(--bg);
-}
-.thesis-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: start;
-}
-.stat-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  margin-top: 60px;
-}
-.stat-item {
-  border-top: 1px solid var(--rule);
-  padding-top: 20px;
-}
-.stat-val {
-  font-family: var(--serif);
-  font-size: clamp(2.5rem, 4vw, 3.5rem);
-  font-weight: 300;
-  color: var(--text);
-  line-height: 1;
-  margin-bottom: 8px;
-}
-.stat-val .unit {
-  font-size: 0.4em;
-  color: var(--accent);
-  vertical-align: super;
-}
-.stat-label {
-  font-family: var(--sans);
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  letter-spacing: 0.05em;
-}
+/* THESIS / STATS */
+.thesis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 60px; }
+.stat-item { border-top: 1px solid var(--rule); padding-top: 20px; }
+.stat-val { font-family: var(--serif); font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 300; color: var(--text); line-height: 1; margin-bottom: 8px; }
+.stat-val .unit { font-size: 0.4em; color: var(--accent); vertical-align: super; }
+.stat-label { font-family: var(--sans); font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; }
 
-/* ─── TECH CONVERGENCE SECTION (Interactive 3D) ──────────── */
-#tech-section {
-  background: var(--bg-secondary);
-  min-height: 100vh;
-}
-#tech-canvas-wrap {
-  width: 100%;
-  height: 70vh;
-  position: relative;
-  margin-top: 40px;
-  border-radius: 4px;
-  overflow: hidden;
-  background: rgba(0,0,0,0.3);
-}
-#tech-canvas {
-  width: 100%;
-  height: 100%;
-}
-.tech-label-overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-}
-.tech-float-label {
-  position: absolute;
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--text);
-  background: rgba(8,8,10,0.7);
-  backdrop-filter: blur(8px);
-  padding: 8px 14px;
-  border: 1px solid var(--rule);
-  border-radius: 2px;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: all 0.5s ease;
-}
-.tech-float-label.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-.tech-float-label .dot {
-  display: inline-block;
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-  margin-right: 8px;
-  vertical-align: middle;
-}
-
-/* Tech cards grid below the 3D scene */
-.tech-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  margin-top: 40px;
-  background: var(--rule);
+/* TECHNOLOGY CARDS — clean grid, no 3D mind map */
+#tech-section { background: var(--bg-secondary); }
+.tech-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  margin-top: 48px; background: var(--rule);
 }
 .tech-card {
-  background: var(--bg-secondary);
-  padding: 36px 28px;
-  cursor: pointer;
-  transition: background 0.4s ease;
+  background: var(--bg-secondary); padding: 40px 32px;
+  transition: background 0.4s ease; cursor: default;
+  border-left: 2px solid transparent;
 }
-.tech-card:hover {
+.tech-card:hover { background: var(--bg-card); border-left-color: var(--accent); }
+.tech-card .tc-idx { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.2em; color: var(--text-muted); margin-bottom: 16px; }
+.tech-card .tc-name { font-family: var(--sans); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); margin-bottom: 12px; }
+.tech-card .tc-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px; }
+.tech-card .tc-specs { font-family: var(--mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.05em; }
+
+/* CONTAINER 3D with hover interaction */
+#container-section { background: var(--bg); min-height: 100vh; }
+#container-canvas-wrap { width: 100%; height: 80vh; position: relative; margin-top: 40px; }
+#container-canvas { width: 100%; height: 100%; display: block; }
+
+/* Hover tooltip for 3D components */
+#component-tooltip {
+  position: absolute; pointer-events: none; z-index: 10;
+  background: rgba(8,8,10,0.92); backdrop-filter: blur(12px);
+  border: 1px solid rgba(74,138,244,0.3); border-radius: 3px;
+  padding: 16px 20px; max-width: 280px;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+#component-tooltip.visible { opacity: 1; transform: translateY(0); }
+#component-tooltip .ct-name { font-family: var(--sans); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+#component-tooltip .ct-desc { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
+#component-tooltip .ct-hint { font-family: var(--mono); font-size: 0.55rem; color: var(--text-muted); margin-top: 8px; letter-spacing: 0.1em; }
+
+/* Component detail panel (click to expand) */
+#component-detail {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(8,8,10,0.95); backdrop-filter: blur(20px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+#component-detail.open { opacity: 1; visibility: visible; }
+#component-detail .cd-inner {
+  max-width: 640px; width: 90%; padding: 60px;
+  border: 1px solid var(--rule); border-radius: 4px;
   background: var(--bg-card);
 }
-.tech-card .tc-icon {
-  font-size: 1.5rem;
-  margin-bottom: 16px;
-  opacity: 0.6;
+#component-detail .cd-close {
+  position: absolute; top: 32px; right: 32px;
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.15em;
+  color: var(--text-muted); cursor: pointer; background: none; border: none;
+  transition: color 0.3s;
 }
-.tech-card .tc-name {
-  font-family: var(--sans);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text);
-  margin-bottom: 10px;
-}
-.tech-card .tc-desc {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  line-height: 1.6;
-}
-.tech-card .tc-power {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  color: var(--accent);
-  margin-top: 12px;
-  letter-spacing: 0.05em;
-}
+#component-detail .cd-close:hover { color: var(--text); }
+#component-detail .cd-label { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+#component-detail .cd-title { font-family: var(--serif); font-size: 2rem; font-weight: 300; color: var(--text); margin-bottom: 20px; line-height: 1.2; }
+#component-detail .cd-body { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px; }
+#component-detail .cd-specs { border-top: 1px solid var(--rule); padding-top: 16px; }
+#component-detail .cd-spec-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+#component-detail .cd-spec-label { font-family: var(--mono); font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.05em; }
+#component-detail .cd-spec-val { font-family: var(--mono); font-size: 0.65rem; color: var(--text); }
 
-/* ─── CONTAINER SECTION (3D Model) ───────────────────────── */
-#container-section {
-  background: var(--bg);
-  min-height: 100vh;
-}
-#container-canvas-wrap {
-  width: 100%;
-  height: 80vh;
-  position: relative;
-  margin-top: 40px;
-}
-#container-canvas {
-  width: 100%;
-  height: 100%;
-}
-.container-specs {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--rule);
-  margin-top: 40px;
-}
-.spec-item {
-  background: var(--bg);
-  padding: 28px 24px;
-  text-align: center;
-}
-.spec-item .spec-val {
-  font-family: var(--serif);
-  font-size: 1.8rem;
-  font-weight: 300;
-  color: var(--text);
-}
-.spec-item .spec-unit {
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  color: var(--accent);
-  letter-spacing: 0.1em;
-  margin-top: 4px;
-}
-.spec-item .spec-name {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  margin-top: 8px;
-  letter-spacing: 0.05em;
-}
+.container-specs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule); margin-top: 40px; }
+.spec-item { background: var(--bg); padding: 28px 24px; text-align: center; }
+.spec-item .spec-val { font-family: var(--serif); font-size: 1.8rem; font-weight: 300; color: var(--text); }
+.spec-item .spec-unit { font-family: var(--mono); font-size: 0.6rem; color: var(--accent); letter-spacing: 0.1em; margin-top: 4px; }
+.spec-item .spec-name { font-size: 0.7rem; color: var(--text-muted); margin-top: 8px; letter-spacing: 0.05em; }
 
-/* ─── DEPLOYMENT CALCULATOR ──────────────────────────────── */
-#deploy-section {
-  background: var(--bg-secondary);
-}
-.calc-wrap {
-  background: var(--bg-card);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  padding: 60px;
-  margin-top: 40px;
-}
-.calc-slider-row {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  margin-bottom: 48px;
-}
-.calc-slider-row label {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-.calc-slider-row input[type="range"] {
-  flex: 1;
-  -webkit-appearance: none;
-  appearance: none;
-  height: 2px;
-  background: var(--rule);
-  outline: none;
-  border-radius: 1px;
-}
-.calc-slider-row input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 16px; height: 16px;
-  border-radius: 50%;
-  background: var(--accent);
-  cursor: pointer;
-  box-shadow: 0 0 20px var(--accent-glow);
-}
-.calc-output {
-  font-family: var(--serif);
-  font-size: 2.5rem;
-  font-weight: 300;
-  color: var(--accent);
-  min-width: 120px;
-  text-align: right;
-}
-.calc-metrics {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
-}
-.calc-metric {
-  text-align: center;
-}
-.calc-metric .cm-val {
-  font-family: var(--serif);
-  font-size: 1.6rem;
-  font-weight: 300;
-  color: var(--text);
-  margin-bottom: 4px;
-}
-.calc-metric .cm-label {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-}
+/* DEPLOY CALCULATOR */
+#deploy-section { background: var(--bg-secondary); }
+.calc-wrap { background: var(--bg-card); border: 1px solid var(--rule); border-radius: 4px; padding: 60px; margin-top: 40px; }
+.calc-slider-row { display: flex; align-items: center; gap: 32px; margin-bottom: 48px; }
+.calc-slider-row label { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+.calc-slider-row input[type="range"] { flex: 1; -webkit-appearance: none; appearance: none; height: 2px; background: var(--rule); outline: none; }
+.calc-slider-row input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); cursor: pointer; box-shadow: 0 0 20px var(--accent-glow); }
+.calc-output { font-family: var(--serif); font-size: 2.5rem; font-weight: 300; color: var(--accent); min-width: 120px; text-align: right; }
+.calc-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.calc-metric { text-align: center; }
+.calc-metric .cm-val { font-family: var(--serif); font-size: 1.6rem; font-weight: 300; color: var(--text); margin-bottom: 4px; }
+.calc-metric .cm-label { font-size: 0.7rem; color: var(--text-muted); }
 
-/* ─── CAPITAL SECTION ────────────────────────────────────── */
-#capital-section {
-  background: var(--bg);
-}
-.capital-ladder {
-  margin-top: 48px;
-}
-.capital-row {
-  display: grid;
-  grid-template-columns: 100px 1fr 140px 160px;
-  gap: 24px;
-  align-items: center;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--rule);
-}
-.capital-row.header {
-  border-bottom: 1px solid rgba(255,255,255,0.15);
-}
-.capital-row.header span {
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-.cr-phase {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  color: var(--accent);
-  letter-spacing: 0.1em;
-}
-.cr-desc {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-}
-.cr-amount {
-  font-family: var(--serif);
-  font-size: 1.2rem;
-  font-weight: 400;
-  color: var(--text);
-  text-align: right;
-}
-.cr-use {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  text-align: right;
-}
+/* CAPITAL */
+#capital-section { background: var(--bg); }
+.capital-ladder { margin-top: 48px; }
+.capital-row { display: grid; grid-template-columns: 100px 1fr 140px 160px; gap: 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--rule); }
+.capital-row.header { border-bottom: 1px solid rgba(255,255,255,0.15); }
+.capital-row.header span { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+.cr-phase { font-family: var(--mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.1em; }
+.cr-desc { font-size: 0.9rem; color: var(--text-secondary); }
+.cr-amount { font-family: var(--serif); font-size: 1.2rem; font-weight: 400; color: var(--text); text-align: right; }
+.cr-use { font-size: 0.75rem; color: var(--text-muted); text-align: right; }
 
-/* ─── CTA / CONTACT ──────────────────────────────────────── */
-#cta-section {
-  background: var(--bg);
-  text-align: center;
-  padding: clamp(120px, 20vh, 240px) 0;
-}
-#cta-section .cta-title {
-  font-family: var(--serif);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  font-weight: 300;
-  line-height: 1.1;
-  color: var(--text);
-  margin-bottom: 24px;
-}
+/* CTA */
+#cta-section { background: var(--bg); text-align: center; padding: clamp(120px, 20vh, 240px) 0; }
+#cta-section .cta-title { font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 300; line-height: 1.1; color: var(--text); margin-bottom: 24px; }
 #cta-section .cta-title em { font-style: italic; color: var(--accent); }
-#cta-section .cta-body {
-  font-size: 1rem;
-  color: var(--text-secondary);
-  max-width: 480px;
-  margin: 0 auto 40px;
-  line-height: 1.8;
-}
-.cta-btn {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text);
-  border: 1px solid rgba(255,255,255,0.2);
-  padding: 18px 48px;
-  transition: all 0.4s ease;
-  cursor: pointer;
-  background: none;
-  text-decoration: none;
-}
-.cta-btn:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
+#cta-section .cta-body { font-size: 1rem; color: var(--text-secondary); max-width: 480px; margin: 0 auto 40px; line-height: 1.8; }
+.cta-btn { display: inline-block; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text); border: 1px solid rgba(255,255,255,0.2); padding: 18px 48px; transition: all 0.4s ease; cursor: pointer; background: none; text-decoration: none; }
+.cta-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-/* ─── FOOTER ─────────────────────────────────────────────── */
-footer {
-  padding: 40px clamp(24px, 5vw, 80px);
-  border-top: 1px solid var(--rule);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-footer .f-left {
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  color: var(--text-muted);
-  letter-spacing: 0.1em;
-}
-footer .f-right {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-}
-footer .f-right a {
-  color: var(--text-secondary);
-  margin-left: 24px;
-}
+footer { padding: 40px clamp(24px, 5vw, 80px); border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; }
+footer .f-left { font-family: var(--mono); font-size: 0.6rem; color: var(--text-muted); letter-spacing: 0.1em; }
+footer .f-right { font-size: 0.7rem; color: var(--text-muted); }
+footer .f-right a { color: var(--text-secondary); margin-left: 24px; }
 
-/* ─── WEBGL BG (global particle field) ───────────────────── */
-#bg-canvas {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100vw; height: 100vh;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.4;
-}
+#bg-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; opacity: 0.4; }
+nav, #hero, .section-block, #cta-section, footer { position: relative; z-index: 1; }
 
-/* Everything else above the BG */
-nav, #hero, .section-block, #cta-section, footer {
-  position: relative;
-  z-index: 1;
-}
+.reveal { opacity: 0; transform: translateY(40px); }
+.reveal.visible { opacity: 1; transform: translateY(0); transition: opacity 0.9s ease, transform 0.9s ease; }
 
-/* ─── ANIM HELPERS ───────────────────────────────────────── */
-.reveal {
-  opacity: 0;
-  transform: translateY(40px);
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.9s ease, transform 0.9s ease;
-}
-
-/* ─── RESPONSIVE ─────────────────────────────────────────── */
 @media (max-width: 900px) {
   .thesis-grid { grid-template-columns: 1fr; gap: 40px; }
   .stat-row { grid-template-columns: 1fr 1fr; }
-  .tech-cards { grid-template-columns: 1fr; }
+  .tech-grid { grid-template-columns: 1fr; }
   .container-specs { grid-template-columns: 1fr 1fr; }
   .calc-metrics { grid-template-columns: 1fr 1fr; }
   .capital-row { grid-template-columns: 80px 1fr; }
@@ -672,17 +248,14 @@ nav, #hero, .section-block, #cta-section, footer {
 </head>
 <body>
 
-<!-- LOADER -->
 <div id="loader">
   <div class="logo-text">Unify Energy</div>
   <div class="bar-track"><div class="bar-fill" id="load-bar"></div></div>
   <div class="pct" id="load-pct">0%</div>
 </div>
 
-<!-- GLOBAL PARTICLE BACKGROUND CANVAS -->
 <canvas id="bg-canvas"></canvas>
 
-<!-- NAV -->
 <nav>
   <div class="nav-logo">Unify Energy</div>
   <ul class="nav-links">
@@ -695,16 +268,14 @@ nav, #hero, .section-block, #cta-section, footer {
   </ul>
 </nav>
 
-<!-- ═══════════════════════════════════════════════════════════
-     HERO — 3D Energy Sphere with scroll-driven camera
-     ═══════════════════════════════════════════════════════════ -->
+<!-- HERO -->
 <section id="hero">
   <div id="hero-canvas-wrap">
     <canvas id="hero-canvas"></canvas>
     <div id="hero-overlay">
-      <div class="hero-label">Unify Energy LLC — Integrated Power Systems</div>
+      <div class="hero-label">Unify Energy LLC — 1 MW Integrated Power Pack</div>
       <h1>Energy <em>Independence.</em><br>Anywhere. Anytime.</h1>
-      <p class="hero-sub">Six converging technologies. One integrated container. 1 MW of clean, resilient power delivered anywhere on Earth.</p>
+      <p class="hero-sub">LENR + VAWT + Graphene Battery + Jullian Perry Switching + Electret. Complete off-grid and data center power in a single 20-foot shipping container.</p>
     </div>
     <div class="scroll-indicator">
       <span>Scroll</span>
@@ -713,9 +284,7 @@ nav, #hero, .section-block, #cta-section, footer {
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     01 — THESIS
-     ═══════════════════════════════════════════════════════════ -->
+<!-- 01 THESIS -->
 <div class="rule"></div>
 <section id="thesis" class="section-block">
   <div class="s-container">
@@ -723,16 +292,14 @@ nav, #hero, .section-block, #cta-section, footer {
       <div>
         <div class="section-num reveal">01</div>
         <div class="section-label reveal">Investment Thesis</div>
-        <h2 class="section-title reveal">The world needs power<br><em>where grids can't reach.</em></h2>
-        <p class="section-body reveal">
-          Unify Energy integrates six proven energy technologies into a single containerized 1 MW power system — deployable in 90 days to any location on Earth. We eliminate the complexity, cost, and risk of fragmented energy infrastructure.
-        </p>
+        <h2 class="section-title reveal">The world needs power<br><em>where grids cannot reach.</em></h2>
+        <p class="section-body reveal">Unify Energy converges six proven energy technologies into a single containerized 1 MW power system. Plug-and-play deployment in a standard 20-foot ISO container. Continuous 1 MW output, peak 1.5 to 2 MW. Global deployment by air, sea, or land.</p>
       </div>
       <div>
         <div class="stat-row">
           <div class="stat-item reveal">
             <div class="stat-val">1<span class="unit">MW</span></div>
-            <div class="stat-label">Output per container</div>
+            <div class="stat-label">Continuous output</div>
           </div>
           <div class="stat-item reveal">
             <div class="stat-val">6</div>
@@ -743,8 +310,8 @@ nav, #hero, .section-block, #cta-section, footer {
             <div class="stat-label">Deployment timeline</div>
           </div>
           <div class="stat-item reveal">
-            <div class="stat-val">24/7</div>
-            <div class="stat-label">Continuous operation</div>
+            <div class="stat-val">>90<span class="unit">%</span></div>
+            <div class="stat-label">System efficiency</div>
           </div>
         </div>
       </div>
@@ -752,106 +319,111 @@ nav, #hero, .section-block, #cta-section, footer {
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     02 — TECHNOLOGY CONVERGENCE (3D Visualization)
-     ═══════════════════════════════════════════════════════════ -->
+<!-- 02 TECHNOLOGY PLATFORM -->
 <div class="rule"></div>
 <section id="tech-section" class="section-block">
   <div class="s-container">
     <div class="section-num reveal">02</div>
     <div class="section-label reveal">Technology Platform</div>
-    <h2 class="section-title reveal">Six technologies.<br><em>One system.</em></h2>
-    <p class="section-body reveal">Each technology operates independently but integrates into a single orchestrated power system — enabling redundancy, efficiency, and resilience no single source can achieve alone.</p>
+    <h2 class="section-title reveal">Six technologies.<br><em>One integrated system.</em></h2>
+    <p class="section-body reveal">Each technology operates independently yet integrates into a single orchestrated power system. Primary power from LENR and VAWT, optimized by Jullian Perry switching, stored in graphene batteries, supplemented by electret harvesting, and governed by AI.</p>
 
-    <div id="tech-canvas-wrap">
-      <canvas id="tech-canvas"></canvas>
-      <div class="tech-label-overlay" id="tech-labels"></div>
-    </div>
-
-    <div class="tech-cards">
-      <div class="tech-card reveal" data-tech="0">
-        <div class="tc-icon">☀️</div>
-        <div class="tc-name">Solar Array</div>
-        <div class="tc-desc">Deployable high-efficiency photovoltaic panels with tracking mounts</div>
-        <div class="tc-power">350 kW peak capacity</div>
+    <div class="tech-grid">
+      <div class="tech-card reveal">
+        <div class="tc-idx">01 / Primary Source</div>
+        <div class="tc-name">ENG8 LENR Cell</div>
+        <div class="tc-desc">Catalyzed fusion reactor providing continuous baseload power. High COP output, compact form factor, low thermal signature.</div>
+        <div class="tc-specs">Primary power generation</div>
       </div>
-      <div class="tech-card reveal" data-tech="1">
-        <div class="tc-icon">🔋</div>
-        <div class="tc-name">Battery Storage</div>
-        <div class="tc-desc">Lithium iron phosphate battery system for load balancing and overnight power</div>
-        <div class="tc-power">500 kWh storage</div>
+      <div class="tech-card reveal">
+        <div class="tc-idx">02 / Primary Source</div>
+        <div class="tc-name">VAWT Wind Turbine</div>
+        <div class="tc-desc">Vertical-axis wind turbine array. Omnidirectional, quiet operation, low maintenance, high reliability in all-weather conditions.</div>
+        <div class="tc-specs">Supplemental generation</div>
       </div>
-      <div class="tech-card reveal" data-tech="2">
-        <div class="tc-icon">💨</div>
-        <div class="tc-name">Wind Turbine</div>
-        <div class="tc-desc">Compact vertical-axis wind turbines engineered for variable conditions</div>
-        <div class="tc-power">150 kW capacity</div>
+      <div class="tech-card reveal">
+        <div class="tc-idx">03 / Energy Storage</div>
+        <div class="tc-name">Graphene Battery Bank</div>
+        <div class="tc-desc">High energy density, fast charge and discharge, long cycle life, thermal stability, and non-flammable. Next-generation storage.</div>
+        <div class="tc-specs">Configurable capacity</div>
       </div>
-      <div class="tech-card reveal" data-tech="3">
-        <div class="tc-icon">⚡</div>
-        <div class="tc-name">Hydrogen Fuel Cell</div>
-        <div class="tc-desc">PEM fuel cells with integrated electrolyzer for on-site hydrogen production</div>
-        <div class="tc-power">200 kW continuous</div>
+      <div class="tech-card reveal">
+        <div class="tc-idx">04 / Power Management</div>
+        <div class="tc-name">Jullian Perry Battery Switching</div>
+        <div class="tc-desc">Dynamic switching technology. Efficiency multiplier, heat reduction, extended battery life, and continuous power optimization.</div>
+        <div class="tc-specs">Optimization layer</div>
       </div>
-      <div class="tech-card reveal" data-tech="4">
-        <div class="tc-icon">🌡️</div>
-        <div class="tc-name">Thermal Recovery</div>
-        <div class="tc-desc">Waste heat capture from all generation sources, converted to supplemental power</div>
-        <div class="tc-power">100 kW recovered</div>
+      <div class="tech-card reveal">
+        <div class="tc-idx">05 / Supplemental</div>
+        <div class="tc-name">Electret Energy Harvesting</div>
+        <div class="tc-desc">Ambient energy harvesting via electrostatic capture. Trickle charge support, system efficiency boost. Zero fuel, zero moving parts.</div>
+        <div class="tc-specs">Top-off system</div>
       </div>
-      <div class="tech-card reveal" data-tech="5">
-        <div class="tc-icon">🧠</div>
-        <div class="tc-name">AI Controller</div>
-        <div class="tc-desc">Machine learning-driven energy management, predictive dispatch, and autonomous optimization</div>
-        <div class="tc-power">Real-time orchestration</div>
+      <div class="tech-card reveal">
+        <div class="tc-idx">06 / Intelligence</div>
+        <div class="tc-name">AI Smart Grid Control</div>
+        <div class="tc-desc">AI load balancing, real-time monitoring, predictive optimization, remote telemetry, and fully autonomous operation.</div>
+        <div class="tc-specs">Real-time orchestration</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     03 — CONTAINER SYSTEM (3D Model)
-     ═══════════════════════════════════════════════════════════ -->
+<!-- 03 THE SYSTEM (Interactive 3D Container) -->
 <div class="rule"></div>
 <section id="container-section" class="section-block">
   <div class="s-container">
     <div class="section-num reveal">03</div>
     <div class="section-label reveal">The System</div>
-    <h2 class="section-title reveal">Complete power plant.<br><em>In a box.</em></h2>
-    <p class="section-body reveal">A standard 40-foot ISO shipping container, engineered to house a fully integrated 1 MW power generation system. Deploy anywhere a container can travel.</p>
+    <h2 class="section-title reveal">1 MW Integrated Power Pack.<br><em>20-foot container. Plug and play.</em></h2>
+    <p class="section-body reveal">A standard 20-foot ISO shipping container housing a fully integrated 1 MW continuous power generation system. Hover over components to identify. Click to learn more.</p>
 
     <div id="container-canvas-wrap">
       <canvas id="container-canvas"></canvas>
+      <div id="component-tooltip">
+        <div class="ct-name" id="ct-name"></div>
+        <div class="ct-desc" id="ct-desc"></div>
+        <div class="ct-hint">Click for details</div>
+      </div>
     </div>
 
     <div class="container-specs">
       <div class="spec-item reveal">
-        <div class="spec-val">40</div>
-        <div class="spec-unit">FT</div>
-        <div class="spec-name">ISO Container</div>
+        <div class="spec-val">20</div>
+        <div class="spec-unit">FT ISO</div>
+        <div class="spec-name">Container Size</div>
       </div>
       <div class="spec-item reveal">
         <div class="spec-val">1.0</div>
-        <div class="spec-unit">MW</div>
+        <div class="spec-unit">MW CONTINUOUS</div>
+        <div class="spec-name">Output Capacity</div>
+      </div>
+      <div class="spec-item reveal">
+        <div class="spec-val">1.5-2</div>
+        <div class="spec-unit">MW PEAK</div>
         <div class="spec-name">Peak Output</div>
       </div>
       <div class="spec-item reveal">
-        <div class="spec-val">&lt;90</div>
-        <div class="spec-unit">DAYS</div>
-        <div class="spec-name">To Deployment</div>
-      </div>
-      <div class="spec-item reveal">
-        <div class="spec-val">25</div>
+        <div class="spec-val">20+</div>
         <div class="spec-unit">YRS</div>
-        <div class="spec-name">System Lifespan</div>
+        <div class="spec-name">Design Life</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     04 — DEPLOYMENT AT SCALE
-     ═══════════════════════════════════════════════════════════ -->
+<!-- Component detail overlay -->
+<div id="component-detail">
+  <button class="cd-close" id="cd-close">ESC / CLOSE</button>
+  <div class="cd-inner">
+    <div class="cd-label" id="cd-label"></div>
+    <div class="cd-title" id="cd-title"></div>
+    <div class="cd-body" id="cd-body"></div>
+    <div class="cd-specs" id="cd-specs"></div>
+  </div>
+</div>
+
+<!-- 04 SCALE -->
 <div class="rule"></div>
 <section id="deploy-section" class="section-block">
   <div class="s-container">
@@ -859,7 +431,6 @@ nav, #hero, .section-block, #cta-section, footer {
     <div class="section-label reveal">Scale</div>
     <h2 class="section-title reveal">From one container<br><em>to a gigawatt.</em></h2>
     <p class="section-body reveal">Modular by design. Each container is independent, yet networked. Scale linearly from a single site to a distributed power fleet.</p>
-
     <div class="calc-wrap reveal">
       <div class="calc-slider-row">
         <label>Containers deployed</label>
@@ -877,7 +448,7 @@ nav, #hero, .section-block, #cta-section, footer {
         </div>
         <div class="calc-metric">
           <div class="cm-val" id="cm-co2">89,000</div>
-          <div class="cm-label">Tons CO₂ Avoided / yr</div>
+          <div class="cm-label">Tons CO2 Avoided / yr</div>
         </div>
         <div class="calc-metric">
           <div class="cm-val" id="cm-revenue">$73M</div>
@@ -888,9 +459,7 @@ nav, #hero, .section-block, #cta-section, footer {
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     05 — CAPITAL
-     ═══════════════════════════════════════════════════════════ -->
+<!-- 05 CAPITAL -->
 <div class="rule"></div>
 <section id="capital-section" class="section-block">
   <div class="s-container">
@@ -898,66 +467,33 @@ nav, #hero, .section-block, #cta-section, footer {
     <div class="section-label reveal">Capital Strategy</div>
     <h2 class="section-title reveal">Phased capital.<br><em>De-risked milestones.</em></h2>
     <p class="section-body reveal">Each funding phase unlocks the next stage of development and deployment, with clear deliverables tied to capital deployment.</p>
-
     <div class="capital-ladder reveal">
-      <div class="capital-row header">
-        <span>Phase</span>
-        <span>Milestone</span>
-        <span>Raise</span>
-        <span>Use</span>
-      </div>
-      <div class="capital-row">
-        <span class="cr-phase">Seed</span>
-        <span class="cr-desc">Engineering validation & first prototype</span>
-        <span class="cr-amount">$2.5M</span>
-        <span class="cr-use">R&D, IP, Team</span>
-      </div>
-      <div class="capital-row">
-        <span class="cr-phase">Series A</span>
-        <span class="cr-desc">First 10 production units & pilot deployments</span>
-        <span class="cr-amount">$15M</span>
-        <span class="cr-use">Manufacturing, Pilots</span>
-      </div>
-      <div class="capital-row">
-        <span class="cr-phase">Series B</span>
-        <span class="cr-desc">Scale to 100 units & establish supply chain</span>
-        <span class="cr-amount">$50M</span>
-        <span class="cr-use">Scale, Operations</span>
-      </div>
-      <div class="capital-row">
-        <span class="cr-phase">Growth</span>
-        <span class="cr-desc">Global deployment & fleet financing facility</span>
-        <span class="cr-amount">$200M+</span>
-        <span class="cr-use">Fleet, Global Ops</span>
-      </div>
+      <div class="capital-row header"><span>Phase</span><span>Milestone</span><span>Raise</span><span>Use</span></div>
+      <div class="capital-row"><span class="cr-phase">Seed</span><span class="cr-desc">Engineering validation and first prototype</span><span class="cr-amount">$2.5M</span><span class="cr-use">R&D, IP, Team</span></div>
+      <div class="capital-row"><span class="cr-phase">Series A</span><span class="cr-desc">First 10 production units and pilot deployments</span><span class="cr-amount">$15M</span><span class="cr-use">Manufacturing, Pilots</span></div>
+      <div class="capital-row"><span class="cr-phase">Series B</span><span class="cr-desc">Scale to 100 units and establish supply chain</span><span class="cr-amount">$50M</span><span class="cr-use">Scale, Operations</span></div>
+      <div class="capital-row"><span class="cr-phase">Growth</span><span class="cr-desc">Global deployment and fleet financing facility</span><span class="cr-amount">$200M+</span><span class="cr-use">Fleet, Global Ops</span></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     06 — CTA
-     ═══════════════════════════════════════════════════════════ -->
+<!-- 06 CTA -->
 <div class="rule"></div>
 <section id="cta-section">
   <div class="s-container">
     <div class="section-num reveal">06</div>
     <h2 class="cta-title reveal">The future of energy<br>is <em>containerized.</em></h2>
-    <p class="cta-body reveal">We're building the infrastructure layer for a decentralized energy future. If you share this vision, we'd like to speak with you.</p>
+    <p class="cta-body reveal">We are building the infrastructure layer for a decentralized energy future. If you share this vision, we would like to speak with you.</p>
     <a href="mailto:info@unifyenergy.com" class="cta-btn reveal">Start a Conversation</a>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <div class="f-left">© 2026 Unify Energy LLC. All rights reserved.</div>
-  <div class="f-right">
-    <a href="mailto:info@unifyenergy.com">Contact</a>
-  </div>
+  <div class="f-left">2026 Unify Energy LLC. All rights reserved.</div>
+  <div class="f-right"><a href="mailto:info@unifyenergy.com">Contact</a></div>
 </footer>
 
-<!-- ═══════════════════════════════════════════════════════════════════
-     SCRIPTS — Three.js, GSAP, all 3D scenes
-     ═══════════════════════════════════════════════════════════════════ -->
+<!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
@@ -967,113 +503,69 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// ═══════════════════════════════════════════════════════════
 // LOADER
-// ═══════════════════════════════════════════════════════════
 let loadProgress = 0;
 const loadBar = document.getElementById('load-bar');
 const loadPct = document.getElementById('load-pct');
 const loader = document.getElementById('loader');
-
 function updateLoad(p) {
   loadProgress = Math.min(p, 100);
   loadBar.style.width = loadProgress + '%';
   loadPct.textContent = Math.round(loadProgress) + '%';
-  if (loadProgress >= 100) {
-    setTimeout(() => {
-      loader.classList.add('hidden');
-      animateHeroEntry();
-    }, 400);
-  }
+  if (loadProgress >= 100) setTimeout(() => { loader.classList.add('hidden'); animateHeroEntry(); }, 400);
 }
 
 // ═══════════════════════════════════════════════════════════
-// 1. GLOBAL PARTICLE BACKGROUND (WebGL)
+// 1. BACKGROUND PARTICLES
 // ═══════════════════════════════════════════════════════════
-(function initBgParticles() {
+(function initBg() {
   const canvas = document.getElementById('bg-canvas');
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
-
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
   camera.position.z = 50;
-
-  // Create particles
   const count = 2000;
   const positions = new Float32Array(count * 3);
-  const velocities = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
-    positions[i * 3] = (Math.random() - 0.5) * 100;
-    positions[i * 3 + 1] = (Math.random() - 0.5) * 100;
-    positions[i * 3 + 2] = (Math.random() - 0.5) * 60;
-    velocities[i * 3] = (Math.random() - 0.5) * 0.01;
-    velocities[i * 3 + 1] = (Math.random() - 0.5) * 0.01;
-    velocities[i * 3 + 2] = (Math.random() - 0.5) * 0.005;
+    positions[i*3] = (Math.random()-0.5)*100;
+    positions[i*3+1] = (Math.random()-0.5)*100;
+    positions[i*3+2] = (Math.random()-0.5)*60;
   }
-
   const geom = new THREE.BufferGeometry();
   geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-
   const mat = new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    uniforms: {
-      uTime: { value: 0 },
-      uScroll: { value: 0 },
-      uColor: { value: new THREE.Color(0x4A8AF4) }
-    },
+    transparent: true, depthWrite: false,
+    uniforms: { uTime: {value:0}, uScroll: {value:0}, uColor: {value: new THREE.Color(0x4A8AF4)} },
     vertexShader: `
-      uniform float uTime;
-      uniform float uScroll;
-      varying float vAlpha;
+      uniform float uTime; uniform float uScroll; varying float vAlpha;
       void main() {
         vec3 pos = position;
-        pos.y += sin(uTime * 0.3 + position.x * 0.5) * 0.5;
-        pos.x += cos(uTime * 0.2 + position.z * 0.3) * 0.3;
-        pos.y -= uScroll * 0.02;
-
-        vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
-        gl_PointSize = (2.0 + sin(uTime + position.x) * 1.0) * (300.0 / -mvPos.z);
+        pos.y += sin(uTime*0.3+position.x*0.5)*0.5;
+        pos.x += cos(uTime*0.2+position.z*0.3)*0.3;
+        pos.y -= uScroll*0.02;
+        vec4 mvPos = modelViewMatrix * vec4(pos,1.0);
+        gl_PointSize = (2.0+sin(uTime+position.x)*1.0)*(300.0/-mvPos.z);
         gl_Position = projectionMatrix * mvPos;
-
-        vAlpha = 0.15 + 0.15 * sin(uTime * 0.5 + position.y * 0.3);
-      }
-    `,
+        vAlpha = 0.15+0.15*sin(uTime*0.5+position.y*0.3);
+      }`,
     fragmentShader: `
-      uniform vec3 uColor;
-      varying float vAlpha;
+      uniform vec3 uColor; varying float vAlpha;
       void main() {
-        float d = length(gl_PointCoord - 0.5);
-        if (d > 0.5) discard;
-        float alpha = smoothstep(0.5, 0.0, d) * vAlpha;
-        gl_FragColor = vec4(uColor, alpha);
-      }
-    `
+        float d = length(gl_PointCoord-0.5);
+        if(d>0.5) discard;
+        gl_FragColor = vec4(uColor, smoothstep(0.5,0.0,d)*vAlpha);
+      }`
   });
-
-  const points = new THREE.Points(geom, mat);
-  scene.add(points);
-
-  window.addEventListener('resize', () => {
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-  });
-
-  function animate(time) {
-    requestAnimationFrame(animate);
-    mat.uniforms.uTime.value = time * 0.001;
-    mat.uniforms.uScroll.value = window.scrollY;
-    renderer.render(scene, camera);
-  }
-  animate(0);
-  updateLoad(20);
+  scene.add(new THREE.Points(geom, mat));
+  window.addEventListener('resize', () => { renderer.setSize(window.innerWidth, window.innerHeight); camera.aspect = window.innerWidth/window.innerHeight; camera.updateProjectionMatrix(); });
+  function animate(time) { requestAnimationFrame(animate); mat.uniforms.uTime.value=time*0.001; mat.uniforms.uScroll.value=window.scrollY; renderer.render(scene,camera); }
+  animate(0); updateLoad(15);
 })();
 
 // ═══════════════════════════════════════════════════════════
-// 2. HERO — 3D Energy Sphere with Atmosphere + Shader
+// 2. HERO SPHERE
 // ═══════════════════════════════════════════════════════════
 (function initHero() {
   const canvas = document.getElementById('hero-canvas');
@@ -1082,453 +574,101 @@ function updateLoad(p) {
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.2;
-
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(15, window.innerWidth / window.innerHeight, 0.1, 10000);
-  camera.position.set(0, 0, 280);
+  const camera = new THREE.PerspectiveCamera(15, window.innerWidth/window.innerHeight, 0.1, 10000);
+  camera.position.set(0,0,280);
 
-  // Energy Sphere — core
+  // Noise functions
+  const noiseGLSL = `
+    vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+    vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+    vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
+    vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+    float snoise(vec3 v){
+      const vec2 C=vec2(1.0/6.0,1.0/3.0);const vec4 D=vec4(0.0,0.5,1.0,2.0);
+      vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);
+      vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.0-g;
+      vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);
+      vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
+      i=mod289(i);
+      vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+      float n_=0.142857142857;vec3 ns=n_*D.wyz-D.xzx;
+      vec4 j=p-49.0*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.0*x_);
+      vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.0-abs(x)-abs(y);
+      vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+      vec4 s0=floor(b0)*2.0+1.0;vec4 s1=floor(b1)*2.0+1.0;
+      vec4 sh=-step(h,vec4(0.0));
+      vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+      vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+      vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+      p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+      vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0);m=m*m;
+      return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+    }`;
+
   const sphereGeom = new THREE.IcosahedronGeometry(30, 64);
   const sphereMat = new THREE.ShaderMaterial({
-    uniforms: {
-      uTime: { value: 0 },
-      uColor1: { value: new THREE.Color(0x0A1628) },
-      uColor2: { value: new THREE.Color(0x4A8AF4) },
-      uColor3: { value: new THREE.Color(0x1a3a6a) }
-    },
-    vertexShader: `
-      uniform float uTime;
-      varying vec3 vNormal;
-      varying vec3 vPosition;
-      varying float vDisplacement;
-
-      // Simplex noise approximation
-      vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
-      vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
-      vec4 permute(vec4 x) { return mod289(((x*34.0)+1.0)*x); }
-      vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
-
-      float snoise(vec3 v) {
-        const vec2 C = vec2(1.0/6.0, 1.0/3.0);
-        const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
-        vec3 i = floor(v + dot(v, C.yyy));
-        vec3 x0 = v - i + dot(i, C.xxx);
-        vec3 g = step(x0.yzx, x0.xyz);
-        vec3 l = 1.0 - g;
-        vec3 i1 = min(g.xyz, l.zxy);
-        vec3 i2 = max(g.xyz, l.zxy);
-        vec3 x1 = x0 - i1 + C.xxx;
-        vec3 x2 = x0 - i2 + C.yyy;
-        vec3 x3 = x0 - D.yyy;
-        i = mod289(i);
-        vec4 p = permute(permute(permute(
-          i.z + vec4(0.0, i1.z, i2.z, 1.0))
-          + i.y + vec4(0.0, i1.y, i2.y, 1.0))
-          + i.x + vec4(0.0, i1.x, i2.x, 1.0));
-        float n_ = 0.142857142857;
-        vec3 ns = n_ * D.wyz - D.xzx;
-        vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
-        vec4 x_ = floor(j * ns.z);
-        vec4 y_ = floor(j - 7.0 * x_);
-        vec4 x = x_ *ns.x + ns.yyyy;
-        vec4 y = y_ *ns.x + ns.yyyy;
-        vec4 h = 1.0 - abs(x) - abs(y);
-        vec4 b0 = vec4(x.xy, y.xy);
-        vec4 b1 = vec4(x.zw, y.zw);
-        vec4 s0 = floor(b0)*2.0 + 1.0;
-        vec4 s1 = floor(b1)*2.0 + 1.0;
-        vec4 sh = -step(h, vec4(0.0));
-        vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy;
-        vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww;
-        vec3 p0 = vec3(a0.xy, h.x);
-        vec3 p1 = vec3(a0.zw, h.y);
-        vec3 p2 = vec3(a1.xy, h.z);
-        vec3 p3 = vec3(a1.zw, h.w);
-        vec4 norm = taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
-        p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
-        vec4 m = max(0.6 - vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)), 0.0);
-        m = m * m;
-        return 42.0 * dot(m*m, vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
-      }
-
-      void main() {
-        vNormal = normalize(normalMatrix * normal);
-
-        float noise = snoise(position * 0.04 + uTime * 0.15) * 3.5;
-        noise += snoise(position * 0.08 + uTime * 0.1) * 1.5;
-
-        vec3 newPos = position + normal * noise;
-        vDisplacement = noise;
-        vPosition = newPos;
-
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(newPos, 1.0);
-      }
-    `,
-    fragmentShader: `
-      uniform vec3 uColor1;
-      uniform vec3 uColor2;
-      uniform vec3 uColor3;
-      uniform float uTime;
-      varying vec3 vNormal;
-      varying vec3 vPosition;
-      varying float vDisplacement;
-
-      void main() {
-        float fresnel = pow(1.0 - abs(dot(vNormal, vec3(0.0, 0.0, 1.0))), 2.5);
-
-        vec3 baseColor = mix(uColor1, uColor3, smoothstep(-2.0, 2.0, vDisplacement));
-        vec3 color = mix(baseColor, uColor2, fresnel * 0.8);
-
-        // Energy pulses
-        float pulse = sin(vPosition.y * 0.3 + uTime * 2.0) * 0.5 + 0.5;
-        color += uColor2 * pulse * fresnel * 0.3;
-
-        float alpha = 0.85 + fresnel * 0.15;
-        gl_FragColor = vec4(color, alpha);
-      }
-    `,
-    transparent: true,
-    side: THREE.FrontSide
+    uniforms: { uTime:{value:0}, uColor1:{value:new THREE.Color(0x0A1628)}, uColor2:{value:new THREE.Color(0x4A8AF4)}, uColor3:{value:new THREE.Color(0x1a3a6a)} },
+    vertexShader: `uniform float uTime; varying vec3 vNormal; varying vec3 vPosition; varying float vDisplacement;
+      ${noiseGLSL}
+      void main(){
+        vNormal=normalize(normalMatrix*normal);
+        float noise=snoise(position*0.04+uTime*0.15)*3.5+snoise(position*0.08+uTime*0.1)*1.5;
+        vec3 newPos=position+normal*noise; vDisplacement=noise; vPosition=newPos;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(newPos,1.0);
+      }`,
+    fragmentShader: `uniform vec3 uColor1,uColor2,uColor3; uniform float uTime; varying vec3 vNormal,vPosition; varying float vDisplacement;
+      void main(){
+        float fresnel=pow(1.0-abs(dot(vNormal,vec3(0,0,1))),2.5);
+        vec3 base=mix(uColor1,uColor3,smoothstep(-2.0,2.0,vDisplacement));
+        vec3 color=mix(base,uColor2,fresnel*0.8);
+        float pulse=sin(vPosition.y*0.3+uTime*2.0)*0.5+0.5;
+        color+=uColor2*pulse*fresnel*0.3;
+        gl_FragColor=vec4(color,0.85+fresnel*0.15);
+      }`,
+    transparent: true, side: THREE.FrontSide
   });
-
   const sphere = new THREE.Mesh(sphereGeom, sphereMat);
   scene.add(sphere);
 
-  // Atmosphere glow
-  const atmosGeom = new THREE.IcosahedronGeometry(36, 32);
   const atmosMat = new THREE.ShaderMaterial({
-    uniforms: {
-      uTime: { value: 0 },
-      uColor: { value: new THREE.Color(0x4A8AF4) }
-    },
-    vertexShader: `
-      varying vec3 vNormal;
-      void main() {
-        vNormal = normalize(normalMatrix * normal);
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-    `,
-    fragmentShader: `
-      uniform vec3 uColor;
-      uniform float uTime;
-      varying vec3 vNormal;
-      void main() {
-        float intensity = pow(dot(vNormal, vec3(0.0, 0.0, 1.0)) + 1.1, 2.0);
-        float pulse = 0.8 + 0.2 * sin(uTime * 1.5);
-        gl_FragColor = vec4(uColor, intensity * 0.12 * pulse);
-      }
-    `,
-    transparent: true,
-    side: THREE.BackSide,
-    depthWrite: false
+    uniforms: { uTime:{value:0}, uColor:{value:new THREE.Color(0x4A8AF4)} },
+    vertexShader: `varying vec3 vNormal; void main(){vNormal=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+    fragmentShader: `uniform vec3 uColor; uniform float uTime; varying vec3 vNormal;
+      void main(){float i=pow(dot(vNormal,vec3(0,0,1))+1.1,2.0);gl_FragColor=vec4(uColor,i*0.12*(0.8+0.2*sin(uTime*1.5)));}`,
+    transparent: true, side: THREE.BackSide, depthWrite: false
   });
-  const atmos = new THREE.Mesh(atmosGeom, atmosMat);
-  scene.add(atmos);
+  scene.add(new THREE.Mesh(new THREE.IcosahedronGeometry(36,32), atmosMat));
 
-  // Orbiting energy ring particles
+  // Rings
   const ringCount = 600;
-  const ringPositions = new Float32Array(ringCount * 3);
-  const ringSizes = new Float32Array(ringCount);
-  for (let i = 0; i < ringCount; i++) {
-    const angle = (i / ringCount) * Math.PI * 2;
-    const radius = 42 + (Math.random() - 0.5) * 8;
-    const yOff = (Math.random() - 0.5) * 4;
-    ringPositions[i * 3] = Math.cos(angle) * radius;
-    ringPositions[i * 3 + 1] = yOff;
-    ringPositions[i * 3 + 2] = Math.sin(angle) * radius;
-    ringSizes[i] = Math.random() * 2 + 0.5;
-  }
-  const ringGeom = new THREE.BufferGeometry();
-  ringGeom.setAttribute('position', new THREE.BufferAttribute(ringPositions, 3));
-  ringGeom.setAttribute('aSize', new THREE.BufferAttribute(ringSizes, 1));
-
-  const ringMat = new THREE.ShaderMaterial({
-    uniforms: {
-      uTime: { value: 0 },
-      uColor: { value: new THREE.Color(0x4A8AF4) }
-    },
-    vertexShader: `
-      attribute float aSize;
-      uniform float uTime;
-      varying float vAlpha;
-      void main() {
-        vec3 pos = position;
-        float angle = atan(pos.z, pos.x) + uTime * 0.15;
-        float radius = length(pos.xz);
-        pos.x = cos(angle) * radius;
-        pos.z = sin(angle) * radius;
-        pos.y += sin(angle * 3.0 + uTime) * 1.5;
-
-        vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
-        gl_PointSize = aSize * (300.0 / -mvPos.z);
-        gl_Position = projectionMatrix * mvPos;
-        vAlpha = 0.3 + 0.3 * sin(angle * 5.0 + uTime * 2.0);
-      }
-    `,
-    fragmentShader: `
-      uniform vec3 uColor;
-      varying float vAlpha;
-      void main() {
-        float d = length(gl_PointCoord - 0.5);
-        if (d > 0.5) discard;
-        float a = smoothstep(0.5, 0.0, d) * vAlpha;
-        gl_FragColor = vec4(uColor, a);
-      }
-    `,
-    transparent: true,
-    depthWrite: false
+  const rp = new Float32Array(ringCount*3), rs = new Float32Array(ringCount);
+  for(let i=0;i<ringCount;i++){const a=(i/ringCount)*Math.PI*2;const r=42+(Math.random()-0.5)*8;rp[i*3]=Math.cos(a)*r;rp[i*3+1]=(Math.random()-0.5)*4;rp[i*3+2]=Math.sin(a)*r;rs[i]=Math.random()*2+0.5;}
+  const rg = new THREE.BufferGeometry(); rg.setAttribute('position',new THREE.BufferAttribute(rp,3)); rg.setAttribute('aSize',new THREE.BufferAttribute(rs,1));
+  const rm = new THREE.ShaderMaterial({
+    uniforms:{uTime:{value:0},uColor:{value:new THREE.Color(0x4A8AF4)}},
+    vertexShader:`attribute float aSize;uniform float uTime;varying float vAlpha;
+      void main(){vec3 pos=position;float angle=atan(pos.z,pos.x)+uTime*0.15;float radius=length(pos.xz);pos.x=cos(angle)*radius;pos.z=sin(angle)*radius;pos.y+=sin(angle*3.0+uTime)*1.5;vec4 mvPos=modelViewMatrix*vec4(pos,1.0);gl_PointSize=aSize*(300.0/-mvPos.z);gl_Position=projectionMatrix*mvPos;vAlpha=0.3+0.3*sin(angle*5.0+uTime*2.0);}`,
+    fragmentShader:`uniform vec3 uColor;varying float vAlpha;void main(){float d=length(gl_PointCoord-0.5);if(d>0.5)discard;gl_FragColor=vec4(uColor,smoothstep(0.5,0.0,d)*vAlpha);}`,
+    transparent:true, depthWrite:false
   });
-  const ringParticles = new THREE.Points(ringGeom, ringMat);
-  ringParticles.rotation.x = Math.PI * 0.15;
-  scene.add(ringParticles);
+  const ring1 = new THREE.Points(rg,rm); ring1.rotation.x=Math.PI*0.15; scene.add(ring1);
+  const ring2 = ring1.clone(); ring2.rotation.x=-Math.PI*0.25; ring2.rotation.z=Math.PI*0.3; scene.add(ring2);
 
-  // Second ring at different angle
-  const ring2 = ringParticles.clone();
-  ring2.rotation.x = -Math.PI * 0.25;
-  ring2.rotation.z = Math.PI * 0.3;
-  scene.add(ring2);
+  window.addEventListener('resize', ()=>{renderer.setSize(window.innerWidth,window.innerHeight);camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();});
 
-  // Ambient light rays (volumetric-like lines)
-  const rayCount = 24;
-  for (let i = 0; i < rayCount; i++) {
-    const angle = (i / rayCount) * Math.PI * 2;
-    const length = 20 + Math.random() * 40;
-    const innerR = 32;
-    const points = [
-      new THREE.Vector3(Math.cos(angle) * innerR, (Math.random() - 0.5) * 10, Math.sin(angle) * innerR),
-      new THREE.Vector3(Math.cos(angle) * (innerR + length), (Math.random() - 0.5) * 20, Math.sin(angle) * (innerR + length))
-    ];
-    const lineGeom = new THREE.BufferGeometry().setFromPoints(points);
-    const lineMat = new THREE.LineBasicMaterial({
-      color: 0x4A8AF4,
-      transparent: true,
-      opacity: 0.04 + Math.random() * 0.04
-    });
-    const line = new THREE.Line(lineGeom, lineMat);
-    scene.add(line);
-  }
+  const heroTl = gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:2}});
+  heroTl.to(camera.position,{z:180,y:30,duration:1,ease:'none'},0)
+    .to(sphere.rotation,{y:Math.PI*0.5,duration:1,ease:'none'},0)
+    .to('#hero-overlay',{opacity:0,y:-60,duration:0.4,ease:'none'},0.3)
+    .to('.scroll-indicator',{opacity:0,duration:0.2,ease:'none'},0);
 
-  // Handle resize
-  function onResize() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    renderer.setSize(w, h);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  }
-  window.addEventListener('resize', onResize);
-
-  // Scroll-driven camera animation
-  const heroTl = gsap.timeline({
-    scrollTrigger: {
-      trigger: '#hero',
-      start: 'top top',
-      end: 'bottom top',
-      scrub: 2,
-    }
-  });
-
-  heroTl
-    .to(camera.position, { z: 180, y: 30, duration: 1, ease: 'none' }, 0)
-    .to(sphere.rotation, { y: Math.PI * 0.5, duration: 1, ease: 'none' }, 0)
-    .to('#hero-overlay', { opacity: 0, y: -60, duration: 0.4, ease: 'none' }, 0.3)
-    .to('.scroll-indicator', { opacity: 0, duration: 0.2, ease: 'none' }, 0);
-
-  // Render loop
-  function animate(time) {
-    requestAnimationFrame(animate);
-    const t = time * 0.001;
-    sphereMat.uniforms.uTime.value = t;
-    atmosMat.uniforms.uTime.value = t;
-    ringMat.uniforms.uTime.value = t;
-    sphere.rotation.y += 0.001;
-    sphere.rotation.x = Math.sin(t * 0.3) * 0.05;
-    renderer.render(scene, camera);
-  }
-  animate(0);
-  updateLoad(50);
+  function animate(time){requestAnimationFrame(animate);const t=time*0.001;sphereMat.uniforms.uTime.value=t;atmosMat.uniforms.uTime.value=t;rm.uniforms.uTime.value=t;sphere.rotation.y+=0.001;sphere.rotation.x=Math.sin(t*0.3)*0.05;renderer.render(scene,camera);}
+  animate(0); updateLoad(40);
 })();
 
 // ═══════════════════════════════════════════════════════════
-// 3. TECH SECTION — Orbiting hexagonal nodes
-// ═══════════════════════════════════════════════════════════
-(function initTechViz() {
-  const wrap = document.getElementById('tech-canvas-wrap');
-  const canvas = document.getElementById('tech-canvas');
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-  function getSize() {
-    return { w: wrap.clientWidth, h: wrap.clientHeight };
-  }
-  let sz = getSize();
-  renderer.setSize(sz.w, sz.h);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(40, sz.w / sz.h, 0.1, 500);
-  camera.position.set(0, 0, 60);
-
-  // Central hub
-  const hubGeom = new THREE.IcosahedronGeometry(4, 2);
-  const hubMat = new THREE.MeshBasicMaterial({
-    color: 0x4A8AF4,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.6
-  });
-  const hub = new THREE.Mesh(hubGeom, hubMat);
-  scene.add(hub);
-
-  // Inner glow
-  const glowGeom = new THREE.SphereGeometry(3.5, 32, 32);
-  const glowMat = new THREE.ShaderMaterial({
-    uniforms: { uTime: { value: 0 }, uColor: { value: new THREE.Color(0x4A8AF4) } },
-    vertexShader: `
-      varying vec3 vNormal;
-      void main() {
-        vNormal = normalize(normalMatrix * normal);
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-    `,
-    fragmentShader: `
-      uniform vec3 uColor;
-      uniform float uTime;
-      varying vec3 vNormal;
-      void main() {
-        float pulse = 0.5 + 0.5 * sin(uTime * 2.0);
-        float intensity = 0.3 + 0.2 * pulse;
-        float fresnel = pow(1.0 - abs(dot(vNormal, vec3(0,0,1))), 2.0);
-        gl_FragColor = vec4(uColor, intensity * fresnel);
-      }
-    `,
-    transparent: true,
-    depthWrite: false
-  });
-  scene.add(new THREE.Mesh(glowGeom, glowMat));
-
-  // Tech nodes
-  const techNames = ['Solar', 'Battery', 'Wind', 'H₂ Fuel Cell', 'Thermal', 'AI Control'];
-  const techColors = [0xFFD93D, 0x4ADE80, 0x67E8F9, 0xF472B6, 0xFB923C, 0xA78BFA];
-  const nodeGroup = new THREE.Group();
-  const nodes = [];
-
-  techNames.forEach((name, i) => {
-    const angle = (i / 6) * Math.PI * 2 - Math.PI / 2;
-    const radius = 22;
-    const x = Math.cos(angle) * radius;
-    const y = Math.sin(angle) * radius;
-
-    // Node sphere
-    const nGeom = new THREE.IcosahedronGeometry(2.2, 1);
-    const nMat = new THREE.MeshBasicMaterial({
-      color: techColors[i],
-      wireframe: true,
-      transparent: true,
-      opacity: 0.7
-    });
-    const node = new THREE.Mesh(nGeom, nMat);
-    node.position.set(x, y, 0);
-    nodeGroup.add(node);
-    nodes.push(node);
-
-    // Connection line to center
-    const lineGeom = new THREE.BufferGeometry().setFromPoints([
-      new THREE.Vector3(0, 0, 0),
-      new THREE.Vector3(x, y, 0)
-    ]);
-    const lineMat = new THREE.LineBasicMaterial({
-      color: techColors[i],
-      transparent: true,
-      opacity: 0.15
-    });
-    nodeGroup.add(new THREE.Line(lineGeom, lineMat));
-
-    // Pulse particle along line
-    const pulseGeom = new THREE.SphereGeometry(0.4, 8, 8);
-    const pulseMat = new THREE.MeshBasicMaterial({
-      color: techColors[i],
-      transparent: true,
-      opacity: 0.8
-    });
-    const pulse = new THREE.Mesh(pulseGeom, pulseMat);
-    pulse.userData = { startX: 0, startY: 0, endX: x, endY: y, speed: 0.3 + Math.random() * 0.3, offset: Math.random() * Math.PI * 2 };
-    nodeGroup.add(pulse);
-    nodes.push(pulse);
-  });
-
-  scene.add(nodeGroup);
-
-  // Float labels in DOM
-  const labelsDiv = document.getElementById('tech-labels');
-  const floatLabels = techNames.map((name, i) => {
-    const el = document.createElement('div');
-    el.className = 'tech-float-label';
-    el.innerHTML = `<span class="dot"></span>${name}`;
-    labelsDiv.appendChild(el);
-    return el;
-  });
-
-  // Scroll-triggered visibility
-  ScrollTrigger.create({
-    trigger: '#tech-section',
-    start: 'top 60%',
-    onEnter: () => {
-      floatLabels.forEach((el, i) => {
-        setTimeout(() => el.classList.add('visible'), i * 150);
-      });
-    }
-  });
-
-  window.addEventListener('resize', () => {
-    sz = getSize();
-    renderer.setSize(sz.w, sz.h);
-    camera.aspect = sz.w / sz.h;
-    camera.updateProjectionMatrix();
-  });
-
-  function animate(time) {
-    requestAnimationFrame(animate);
-    const t = time * 0.001;
-
-    hub.rotation.x = t * 0.3;
-    hub.rotation.y = t * 0.2;
-    glowMat.uniforms.uTime.value = t;
-    nodeGroup.rotation.z = Math.sin(t * 0.15) * 0.05;
-
-    // Animate nodes
-    for (let i = 0; i < 6; i++) {
-      const node = nodes[i * 2];
-      node.rotation.x = t * 0.5;
-      node.rotation.y = t * 0.3;
-
-      // Update float label positions
-      const projected = node.position.clone();
-      projected.applyMatrix4(nodeGroup.matrixWorld);
-      projected.project(camera);
-      const lx = (projected.x * 0.5 + 0.5) * sz.w;
-      const ly = (-projected.y * 0.5 + 0.5) * sz.h;
-      floatLabels[i].style.left = lx + 'px';
-      floatLabels[i].style.top = ly + 'px';
-    }
-
-    // Animate pulse particles
-    for (let i = 0; i < 6; i++) {
-      const pulse = nodes[i * 2 + 1];
-      const d = pulse.userData;
-      const progress = (Math.sin(t * d.speed + d.offset) * 0.5 + 0.5);
-      pulse.position.x = d.startX + (d.endX - d.startX) * progress;
-      pulse.position.y = d.startY + (d.endY - d.startY) * progress;
-      pulse.material.opacity = 0.3 + 0.5 * Math.sin(t * 3 + d.offset);
-    }
-
-    renderer.render(scene, camera);
-  }
-  animate(0);
-  updateLoad(70);
-})();
-
-// ═══════════════════════════════════════════════════════════
-// 4. CONTAINER — Detailed CAD-style cutaway with internal components
+// 3. CONTAINER — Detailed CAD with interactive hover/click
 // ═══════════════════════════════════════════════════════════
 (function initContainer() {
   const wrap = document.getElementById('container-canvas-wrap');
@@ -1540,520 +680,390 @@ function updateLoad(p) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-  function getSize() { return { w: wrap.clientWidth, h: wrap.clientHeight }; }
+  function getSize(){return{w:wrap.clientWidth,h:wrap.clientHeight};}
   let sz = getSize();
   renderer.setSize(sz.w, sz.h);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x08080A, 0.012);
-  const camera = new THREE.PerspectiveCamera(28, sz.w / sz.h, 0.1, 500);
-  camera.position.set(28, 14, 28);
+  scene.fog = new THREE.FogExp2(0x08080A, 0.015);
+  const camera = new THREE.PerspectiveCamera(28, sz.w/sz.h, 0.1, 500);
+  camera.position.set(22, 12, 22);
   camera.lookAt(0, 2, 0);
 
-  // ── Lighting rig (studio/CAD look) ──
-  const ambLight = new THREE.AmbientLight(0x303050, 0.6);
-  scene.add(ambLight);
+  // Lights
+  scene.add(new THREE.AmbientLight(0x303050, 0.6));
   const keyLight = new THREE.DirectionalLight(0xccccff, 2.0);
-  keyLight.position.set(15, 25, 20);
+  keyLight.position.set(12, 20, 15);
   keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(1024, 1024);
-  keyLight.shadow.camera.near = 1;
-  keyLight.shadow.camera.far = 80;
-  keyLight.shadow.camera.left = -20;
-  keyLight.shadow.camera.right = 20;
-  keyLight.shadow.camera.top = 20;
-  keyLight.shadow.camera.bottom = -5;
+  keyLight.shadow.mapSize.set(1024,1024);
   scene.add(keyLight);
-  const fillLight = new THREE.DirectionalLight(0x4A8AF4, 0.6);
-  fillLight.position.set(-15, 8, -10);
-  scene.add(fillLight);
+  scene.add(new THREE.DirectionalLight(0x4A8AF4, 0.6).translateX(-15).translateY(8).translateZ(-10));
   const rimLight = new THREE.PointLight(0x4A8AF4, 1.5, 60);
-  rimLight.position.set(-10, 12, -15);
+  rimLight.position.set(-8, 10, -12);
   scene.add(rimLight);
 
   const containerGroup = new THREE.Group();
 
-  // ── MATERIALS ──
-  const steelDark = new THREE.MeshPhysicalMaterial({ color: 0x1a1a24, metalness: 0.85, roughness: 0.25, clearcoat: 0.2 });
-  const steelFrame = new THREE.MeshPhysicalMaterial({ color: 0x2a2a38, metalness: 0.95, roughness: 0.15 });
-  const steelLight = new THREE.MeshPhysicalMaterial({ color: 0x3a3a4a, metalness: 0.9, roughness: 0.2 });
-  const accentMat = new THREE.MeshPhysicalMaterial({ color: 0x4A8AF4, metalness: 0.7, roughness: 0.3, emissive: 0x1a3a6a, emissiveIntensity: 0.3 });
-  const greenMat = new THREE.MeshPhysicalMaterial({ color: 0x1a6a3a, metalness: 0.5, roughness: 0.4, emissive: 0x0a3a1a, emissiveIntensity: 0.2 });
-  const orangeMat = new THREE.MeshPhysicalMaterial({ color: 0x8a4a1a, metalness: 0.5, roughness: 0.4, emissive: 0x4a2a0a, emissiveIntensity: 0.2 });
-  const copperMat = new THREE.MeshPhysicalMaterial({ color: 0x6a4a3a, metalness: 0.9, roughness: 0.2 });
-  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x1a2a4a, metalness: 0.1, roughness: 0.05, transparent: true, opacity: 0.25, transmission: 0.6 });
-  const wireOverlay = new THREE.MeshBasicMaterial({ color: 0x4A8AF4, wireframe: true, transparent: true, opacity: 0.06 });
-  const edgeMat = new THREE.LineBasicMaterial({ color: 0x4A8AF4, transparent: true, opacity: 0.15 });
+  // Materials
+  const steelDark = new THREE.MeshPhysicalMaterial({color:0x1a1a24,metalness:0.85,roughness:0.25,clearcoat:0.2});
+  const steelFrame = new THREE.MeshPhysicalMaterial({color:0x2a2a38,metalness:0.95,roughness:0.15});
+  const steelLight = new THREE.MeshPhysicalMaterial({color:0x3a3a4a,metalness:0.9,roughness:0.2});
+  const accentMat = new THREE.MeshPhysicalMaterial({color:0x4A8AF4,metalness:0.7,roughness:0.3,emissive:0x1a3a6a,emissiveIntensity:0.3});
+  const glassMat = new THREE.MeshPhysicalMaterial({color:0x1a2a4a,metalness:0.1,roughness:0.05,transparent:true,opacity:0.2});
+  const edgeMat = new THREE.LineBasicMaterial({color:0x4A8AF4,transparent:true,opacity:0.15});
+  const wireOverlay = new THREE.MeshBasicMaterial({color:0x4A8AF4,wireframe:true,transparent:true,opacity:0.06});
 
-  // 40ft ISO container: ~12.2m x 2.44m x 2.59m → scale 1.3x for visual impact
-  const CL = 16, CW = 3.2, CH = 3.4;
+  // 20ft ISO: ~6.1m x 2.44m x 2.59m scaled up for visibility
+  const CL = 10, CW = 3.2, CH = 3.4;
 
-  // ── STRUCTURAL FRAME (I-beam skeleton) ──
-  function addBeam(x, y, z, sx, sy, sz) {
-    const g = new THREE.BoxGeometry(sx, sy, sz);
-    const m = new THREE.Mesh(g, steelFrame);
-    m.position.set(x, y, z);
-    m.castShadow = true;
-    m.receiveShadow = true;
-    containerGroup.add(m);
-    // Edge highlight
-    const edges = new THREE.EdgesGeometry(g);
-    const line = new THREE.LineSegments(edges, edgeMat);
-    line.position.copy(m.position);
-    containerGroup.add(line);
+  // Interactive component tracking
+  const componentMeshes = []; // {mesh, name, desc, specs}
+  const raycaster = new THREE.Raycaster();
+  const mouse = new THREE.Vector2();
+
+  function addBeam(x,y,z,sx,sy,sz){
+    const g=new THREE.BoxGeometry(sx,sy,sz);const m=new THREE.Mesh(g,steelFrame);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;containerGroup.add(m);
+    const edges=new THREE.EdgesGeometry(g);const line=new THREE.LineSegments(edges,edgeMat);line.position.copy(m.position);containerGroup.add(line);
     return m;
   }
 
-  // Bottom rails
-  addBeam(0, 0.1, CW/2, CL, 0.2, 0.15);
-  addBeam(0, 0.1, -CW/2, CL, 0.2, 0.15);
-  // Top rails
-  addBeam(0, CH, CW/2, CL, 0.15, 0.12);
-  addBeam(0, CH, -CW/2, CL, 0.15, 0.12);
-  // Bottom cross members
-  for (let i = -7; i <= 7; i += 2) {
-    addBeam(i * 1.0, 0.1, 0, 0.1, 0.15, CW);
-  }
-  // Vertical corner posts
-  addBeam(-CL/2, CH/2, CW/2, 0.2, CH, 0.2);
-  addBeam(CL/2, CH/2, CW/2, 0.2, CH, 0.2);
-  addBeam(-CL/2, CH/2, -CW/2, 0.2, CH, 0.2);
-  addBeam(CL/2, CH/2, -CW/2, 0.2, CH, 0.2);
-  // Mid vertical posts
-  for (let i = -3; i <= 3; i += 2) {
-    addBeam(i * 2.0, CH/2, -CW/2, 0.1, CH, 0.1);
-  }
-
-  // ── FLOOR PLATE ──
-  const floorGeom = new THREE.BoxGeometry(CL - 0.3, 0.08, CW - 0.3);
-  const floor = new THREE.Mesh(floorGeom, steelDark);
-  floor.position.set(0, 0.24, 0);
-  floor.receiveShadow = true;
-  containerGroup.add(floor);
-
-  // ── ROOF (partially transparent / cutaway) ──
-  const roofGeom = new THREE.BoxGeometry(CL - 0.3, 0.06, CW - 0.3);
-  const roof = new THREE.Mesh(roofGeom, glassMat);
-  roof.position.set(0, CH + 0.03, 0);
-  containerGroup.add(roof);
-
-  // ── BACK WALL (solid) ──
-  const backWallGeom = new THREE.BoxGeometry(0.08, CH - 0.3, CW - 0.3);
-  const backWall = new THREE.Mesh(backWallGeom, steelDark);
-  backWall.position.set(-CL/2 + 0.04, CH/2, 0);
-  containerGroup.add(backWall);
-  // Corrugation on back wall
-  for (let j = -4; j <= 4; j++) {
-    const cGeom = new THREE.BoxGeometry(0.04, CH - 0.6, 0.06);
-    const c = new THREE.Mesh(cGeom, steelLight);
-    c.position.set(-CL/2 + 0.12, CH/2, j * 0.35);
-    containerGroup.add(c);
-  }
-
-  // ── SIDE WALL (far side — solid with corrugation) ──
-  const sideGeom = new THREE.BoxGeometry(CL - 0.3, CH - 0.3, 0.06);
-  const side = new THREE.Mesh(sideGeom, steelDark);
-  side.position.set(0, CH/2, -CW/2 + 0.03);
-  containerGroup.add(side);
-  // Corrugation
-  for (let i = -7; i <= 7; i++) {
-    const cg = new THREE.BoxGeometry(0.06, CH - 0.5, 0.03);
-    const cm = new THREE.Mesh(cg, steelLight);
-    cm.position.set(i * 1.0, CH/2, -CW/2 + 0.1);
-    containerGroup.add(cm);
-  }
-
-  // ── NEAR SIDE (cutaway — just partial wall, lower 30%) ──
-  const cutawayGeom = new THREE.BoxGeometry(CL - 0.3, CH * 0.3, 0.06);
-  const cutaway = new THREE.Mesh(cutawayGeom, steelDark);
-  cutaway.position.set(0, CH * 0.15, CW/2 - 0.03);
-  containerGroup.add(cutaway);
-  // Wireframe overlay for cutaway visual
-  const cutWireGeom = new THREE.BoxGeometry(CL - 0.3, CH - 0.3, 0.06);
-  const cutWire = new THREE.Mesh(cutWireGeom, wireOverlay);
-  cutWire.position.set(0, CH/2, CW/2 - 0.03);
-  containerGroup.add(cutWire);
-
-  // ── FRONT DOORS (partially open) ──
-  const doorGroup = new THREE.Group();
-  const doorGeom = new THREE.BoxGeometry(0.06, CH - 0.3, CW/2 - 0.15);
-  // Left door (closed)
-  const doorL = new THREE.Mesh(doorGeom, steelDark);
-  doorL.position.set(CL/2, CH/2, -CW/4);
-  containerGroup.add(doorL);
-  // Right door (swung open 70deg)
-  const doorR = new THREE.Mesh(doorGeom, steelDark);
-  doorR.position.set(CL/2, CH/2, CW/4);
-  const doorPivot = new THREE.Group();
-  doorPivot.position.set(CL/2, 0, CW/2 - 0.15);
-  doorR.position.set(0, CH/2, -(CW/4 - 0.15));
-  doorPivot.add(doorR);
-  doorPivot.rotation.y = -1.2;
-  containerGroup.add(doorPivot);
-  // Door handles
-  const handleGeom = new THREE.CylinderGeometry(0.04, 0.04, 1.0, 8);
-  [doorL].forEach(d => {
-    const h = new THREE.Mesh(handleGeom, steelFrame);
-    h.position.set(d.position.x + 0.06, d.position.y, d.position.z + 0.3);
-    containerGroup.add(h);
-  });
-
-  // ── CORNER CASTINGS (ISO standard fittings) ──
-  const castGeom = new THREE.BoxGeometry(0.35, 0.35, 0.35);
-  [[-CL/2, 0, CW/2], [CL/2, 0, CW/2], [-CL/2, 0, -CW/2], [CL/2, 0, -CW/2],
-   [-CL/2, CH, CW/2], [CL/2, CH, CW/2], [-CL/2, CH, -CW/2], [CL/2, CH, -CW/2]].forEach(p => {
-    const c = new THREE.Mesh(castGeom, steelFrame);
-    c.position.set(p[0], p[1] + 0.175, p[2]);
-    containerGroup.add(c);
-    // Casting hole
-    const holeGeom = new THREE.CylinderGeometry(0.08, 0.08, 0.36, 8);
-    const hole = new THREE.Mesh(holeGeom, new THREE.MeshBasicMaterial({ color: 0x050508 }));
-    hole.position.copy(c.position);
-    hole.rotation.x = Math.PI / 2;
-    containerGroup.add(hole);
-  });
-
-  // ════════════════════════════════════════════
-  // INTERNAL COMPONENTS (visible through cutaway)
-  // ════════════════════════════════════════════
-
-  // ── Battery Rack (left section: x = -6 to -2) ──
-  const batteryColor = new THREE.MeshPhysicalMaterial({ color: 0x1a2a4a, metalness: 0.6, roughness: 0.3, emissive: 0x0a1a3a, emissiveIntensity: 0.15 });
-  for (let row = 0; row < 3; row++) {
-    for (let col = 0; col < 4; col++) {
-      // Battery module
-      const bg = new THREE.BoxGeometry(0.9, 0.7, 2.0);
-      const bm = new THREE.Mesh(bg, batteryColor);
-      bm.position.set(-5.5 + col * 1.05, 0.65 + row * 0.8, 0);
-      bm.castShadow = true;
-      containerGroup.add(bm);
-      // LED indicator strip
-      const ledGeom = new THREE.BoxGeometry(0.7, 0.03, 0.03);
-      const ledMat = new THREE.MeshBasicMaterial({ color: row < 2 ? 0x4ADE80 : 0x4A8AF4 });
-      const led = new THREE.Mesh(ledGeom, ledMat);
-      led.position.set(bm.position.x, bm.position.y + 0.35, bm.position.z + 1.01);
-      containerGroup.add(led);
-    }
-    // Rack shelf
-    const shelfGeom = new THREE.BoxGeometry(4.4, 0.04, 2.2);
-    const shelf = new THREE.Mesh(shelfGeom, steelFrame);
-    shelf.position.set(-4.25, 0.28 + row * 0.8, 0);
-    containerGroup.add(shelf);
-  }
-  // Battery rack uprights
-  for (let u = 0; u < 2; u++) {
-    const upGeom = new THREE.BoxGeometry(0.06, 2.8, 0.06);
-    const up = new THREE.Mesh(upGeom, steelFrame);
-    up.position.set(-6.0 + u * 4.5, 1.7, 1.05);
-    containerGroup.add(up);
-    const up2 = up.clone();
-    up2.position.z = -1.05;
-    containerGroup.add(up2);
-  }
-
-  // ── Fuel Cell Stack (center section: x = -1 to 3) ──
-  // Main fuel cell housing
-  const fcGeom = new THREE.BoxGeometry(3.0, 1.8, 2.2);
-  const fc = new THREE.Mesh(fcGeom, steelLight);
-  fc.position.set(1, 1.2, 0);
-  fc.castShadow = true;
-  containerGroup.add(fc);
-  // FC edges
-  const fcEdges = new THREE.EdgesGeometry(fcGeom);
-  const fcLine = new THREE.LineSegments(fcEdges, new THREE.LineBasicMaterial({ color: 0x4A8AF4, transparent: true, opacity: 0.25 }));
-  fcLine.position.copy(fc.position);
-  containerGroup.add(fcLine);
-  // FC membrane plates (visible through housing)
-  for (let p = 0; p < 8; p++) {
-    const plateGeom = new THREE.BoxGeometry(0.04, 1.4, 1.8);
-    const plate = new THREE.Mesh(plateGeom, accentMat);
-    plate.position.set(-0.2 + p * 0.35, 1.2, 0);
-    containerGroup.add(plate);
-  }
-  // Hydrogen tank (cylinder on top)
-  const h2Geom = new THREE.CylinderGeometry(0.35, 0.35, 2.6, 16);
-  const h2Tank = new THREE.Mesh(h2Geom, new THREE.MeshPhysicalMaterial({ color: 0x2a4a2a, metalness: 0.8, roughness: 0.2 }));
-  h2Tank.rotation.z = Math.PI / 2;
-  h2Tank.position.set(1, 2.6, 0.6);
-  h2Tank.castShadow = true;
-  containerGroup.add(h2Tank);
-  // Tank end caps
-  const capGeom = new THREE.SphereGeometry(0.35, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
-  [-1, 1].forEach(dir => {
-    const cap = new THREE.Mesh(capGeom, h2Tank.material);
-    cap.position.set(1 + dir * 1.3, 2.6, 0.6);
-    cap.rotation.z = dir > 0 ? -Math.PI / 2 : Math.PI / 2;
-    containerGroup.add(cap);
-  });
-
-  // ── Power Electronics / Inverter Cabinet (right-center: x = 3 to 5) ──
-  const cabinetGeom = new THREE.BoxGeometry(1.8, 2.4, 2.0);
-  const cabinet = new THREE.Mesh(cabinetGeom, steelDark);
-  cabinet.position.set(4.2, 1.5, 0);
-  cabinet.castShadow = true;
-  containerGroup.add(cabinet);
-  const cabEdges = new THREE.EdgesGeometry(cabinetGeom);
-  containerGroup.add(new THREE.LineSegments(cabEdges, edgeMat).translateX(4.2).translateY(1.5));
-  // Vent grilles
-  for (let v = 0; v < 5; v++) {
-    const ventGeom = new THREE.BoxGeometry(1.4, 0.04, 0.03);
-    const vent = new THREE.Mesh(ventGeom, steelFrame);
-    vent.position.set(4.2, 1.0 + v * 0.25, 1.01);
-    containerGroup.add(vent);
-  }
-  // Status LEDs
-  for (let l = 0; l < 3; l++) {
-    const statusGeom = new THREE.SphereGeometry(0.04, 8, 8);
-    const statusMat = new THREE.MeshBasicMaterial({ color: [0x4ADE80, 0x4ADE80, 0x4A8AF4][l] });
-    const status = new THREE.Mesh(statusGeom, statusMat);
-    status.position.set(3.6 + l * 0.15, 2.5, 1.01);
-    containerGroup.add(status);
-  }
-
-  // ── Cooling System (top-mounted units) ──
-  for (let c = 0; c < 2; c++) {
-    const coolGeom = new THREE.BoxGeometry(1.5, 0.5, 1.2);
-    const cool = new THREE.Mesh(coolGeom, steelLight);
-    cool.position.set(-3 + c * 5, CH + 0.3, 0);
-    containerGroup.add(cool);
-    // Fan grilles
-    const fanGeom = new THREE.RingGeometry(0.15, 0.4, 16);
-    const fanMat = new THREE.MeshBasicMaterial({ color: 0x2a2a3a, side: THREE.DoubleSide });
-    const fan = new THREE.Mesh(fanGeom, fanMat);
-    fan.position.set(-3 + c * 5, CH + 0.56, 0);
-    fan.rotation.x = -Math.PI / 2;
-    containerGroup.add(fan);
-    fan.userData = { isFan: true, speed: 2 + c };
-  }
-
-  // ── Solar Charge Controller (small box) ──
-  const sccGeom = new THREE.BoxGeometry(0.8, 0.6, 0.5);
-  const scc = new THREE.Mesh(sccGeom, greenMat);
-  scc.position.set(6.0, 0.6, -0.8);
-  containerGroup.add(scc);
-
-  // ── Cables & Conduits ──
-  function addConduit(points, color, radius) {
-    const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)));
-    const tubeGeom = new THREE.TubeGeometry(curve, 20, radius || 0.04, 8, false);
-    const tubeMat = new THREE.MeshPhysicalMaterial({ color: color || 0x3a3a4a, metalness: 0.7, roughness: 0.3 });
-    const tube = new THREE.Mesh(tubeGeom, tubeMat);
-    containerGroup.add(tube);
-  }
-  // Main power conduit from batteries to inverter
-  addConduit([[-3, 2.8, 0.8], [0, 2.9, 0.8], [3, 2.8, 0.8], [4.2, 2.4, 0.8]], 0x4a2a1a, 0.06);
-  // H2 line from tank to FC
-  addConduit([[1, 2.6, 0.6], [1, 2.0, 0.6], [1, 1.5, 0.3]], 0x2a4a3a, 0.03);
-  // Data cables
-  addConduit([[-5, 2.6, -0.9], [-2, 2.8, -0.9], [1, 2.8, -0.9], [4, 2.6, -0.9]], 0x2a2a6a, 0.02);
-
-  // ── Deployable Solar Panel Array (folded on side) ──
-  const panelGroup = new THREE.Group();
-  for (let p = 0; p < 4; p++) {
-    const panelGeom = new THREE.BoxGeometry(3.5, 0.06, 1.8);
-    const panelMat = new THREE.MeshPhysicalMaterial({
-      color: 0x0a0a2a,
-      metalness: 0.3,
-      roughness: 0.7,
-      emissive: 0x0a0a3a,
-      emissiveIntensity: 0.1
+  function addComponent(meshes, name, desc, specs) {
+    meshes.forEach(m => {
+      m.userData.componentName = name;
+      m.userData.componentDesc = desc;
+      m.userData.componentSpecs = specs;
+      componentMeshes.push(m);
     });
-    const panel = new THREE.Mesh(panelGeom, panelMat);
-    panel.position.set(-4.5 + p * 3.6, 0, 0);
-    panelGroup.add(panel);
-    // Grid lines on panel
-    for (let g = 0; g < 6; g++) {
-      const gridLine = new THREE.Mesh(
-        new THREE.BoxGeometry(0.01, 0.07, 1.6),
-        new THREE.MeshBasicMaterial({ color: 0x3a3a6a })
-      );
-      gridLine.position.set(-4.5 + p * 3.6 - 1.4 + g * 0.56, 0, 0);
-      panelGroup.add(gridLine);
-    }
-    for (let g = 0; g < 3; g++) {
-      const gridLine = new THREE.Mesh(
-        new THREE.BoxGeometry(3.3, 0.07, 0.01),
-        new THREE.MeshBasicMaterial({ color: 0x3a3a6a })
-      );
-      gridLine.position.set(-4.5 + p * 3.6, 0, -0.7 + g * 0.7);
-      panelGroup.add(gridLine);
-    }
-    // Panel frame
-    const frameEdges = new THREE.EdgesGeometry(panelGeom);
-    const frameLine = new THREE.LineSegments(frameEdges, new THREE.LineBasicMaterial({ color: 0x6a6a8a }));
-    frameLine.position.copy(panel.position);
-    panelGroup.add(frameLine);
   }
-  panelGroup.position.set(0, CH + 1.2, 0);
-  panelGroup.rotation.z = Math.PI * 0.04;
-  containerGroup.add(panelGroup);
 
-  // ── Ground plane ──
-  const groundGeom = new THREE.PlaneGeometry(80, 80);
-  const groundMat = new THREE.MeshPhysicalMaterial({ color: 0x06060a, metalness: 0.3, roughness: 0.9 });
-  const ground = new THREE.Mesh(groundGeom, groundMat);
-  ground.rotation.x = -Math.PI / 2;
-  ground.position.y = -0.01;
-  ground.receiveShadow = true;
-  containerGroup.add(ground);
+  // STRUCTURAL FRAME
+  addBeam(0,0.1,CW/2,CL,0.2,0.15);
+  addBeam(0,0.1,-CW/2,CL,0.2,0.15);
+  addBeam(0,CH,CW/2,CL,0.15,0.12);
+  addBeam(0,CH,-CW/2,CL,0.15,0.12);
+  for(let i=-4;i<=4;i+=2) addBeam(i*1.0,0.1,0,0.1,0.15,CW);
+  addBeam(-CL/2,CH/2,CW/2,0.2,CH,0.2);
+  addBeam(CL/2,CH/2,CW/2,0.2,CH,0.2);
+  addBeam(-CL/2,CH/2,-CW/2,0.2,CH,0.2);
+  addBeam(CL/2,CH/2,-CW/2,0.2,CH,0.2);
+  for(let i=-2;i<=2;i+=2) addBeam(i*1.5,CH/2,-CW/2,0.1,CH,0.1);
 
-  // Engineering grid
-  const grid = new THREE.GridHelper(80, 80, 0x12121e, 0x0a0a12);
-  grid.position.y = 0.001;
-  containerGroup.add(grid);
+  // Floor
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(CL-0.3,0.08,CW-0.3),steelDark);
+  floor.position.set(0,0.24,0); floor.receiveShadow=true; containerGroup.add(floor);
 
-  // ── Dimension lines (CAD style) ──
-  function addDimLine(start, end, color) {
-    const pts = [new THREE.Vector3(...start), new THREE.Vector3(...end)];
-    const lg = new THREE.BufferGeometry().setFromPoints(pts);
-    const lm = new THREE.LineBasicMaterial({ color: color || 0x4A8AF4, transparent: true, opacity: 0.2 });
-    containerGroup.add(new THREE.Line(lg, lm));
+  // Roof (transparent)
+  containerGroup.add(new THREE.Mesh(new THREE.BoxGeometry(CL-0.3,0.06,CW-0.3),glassMat).translateY(CH+0.03));
+
+  // Back wall
+  const bw = new THREE.Mesh(new THREE.BoxGeometry(0.08,CH-0.3,CW-0.3),steelDark);
+  bw.position.set(-CL/2+0.04,CH/2,0); containerGroup.add(bw);
+  for(let j=-4;j<=4;j++){const c=new THREE.Mesh(new THREE.BoxGeometry(0.04,CH-0.6,0.06),steelLight);c.position.set(-CL/2+0.12,CH/2,j*0.35);containerGroup.add(c);}
+
+  // Far side wall
+  const sw = new THREE.Mesh(new THREE.BoxGeometry(CL-0.3,CH-0.3,0.06),steelDark);
+  sw.position.set(0,CH/2,-CW/2+0.03); containerGroup.add(sw);
+  for(let i=-4;i<=4;i++){const c=new THREE.Mesh(new THREE.BoxGeometry(0.06,CH-0.5,0.03),steelLight);c.position.set(i*1.0,CH/2,-CW/2+0.1);containerGroup.add(c);}
+
+  // Near side cutaway
+  containerGroup.add(new THREE.Mesh(new THREE.BoxGeometry(CL-0.3,CH*0.25,0.06),steelDark).translateY(CH*0.125).translateZ(CW/2-0.03));
+  containerGroup.add(new THREE.Mesh(new THREE.BoxGeometry(CL-0.3,CH-0.3,0.06),wireOverlay).translateY(CH/2).translateZ(CW/2-0.03));
+
+  // Front door (one open)
+  containerGroup.add(new THREE.Mesh(new THREE.BoxGeometry(0.06,CH-0.3,CW/2-0.15),steelDark).translateX(CL/2).translateY(CH/2).translateZ(-CW/4));
+  const doorPivot = new THREE.Group();
+  doorPivot.position.set(CL/2,0,CW/2-0.15);
+  const doorR = new THREE.Mesh(new THREE.BoxGeometry(0.06,CH-0.3,CW/2-0.15),steelDark);
+  doorR.position.set(0,CH/2,-(CW/4-0.15));
+  doorPivot.add(doorR); doorPivot.rotation.y=-1.2;
+  containerGroup.add(doorPivot);
+
+  // Corner castings
+  const castGeom = new THREE.BoxGeometry(0.3,0.3,0.3);
+  [[-CL/2,0,CW/2],[CL/2,0,CW/2],[-CL/2,0,-CW/2],[CL/2,0,-CW/2],[-CL/2,CH,CW/2],[CL/2,CH,CW/2],[-CL/2,CH,-CW/2],[CL/2,CH,-CW/2]].forEach(p=>{
+    const c=new THREE.Mesh(castGeom,steelFrame);c.position.set(p[0],p[1]+0.15,p[2]);containerGroup.add(c);
+  });
+
+  // ════════════════════════════════════════
+  // INTERNAL COMPONENTS
+  // ════════════════════════════════════════
+
+  // 1. LENR REACTOR MODULES (left section)
+  const lenrColor = new THREE.MeshPhysicalMaterial({color:0x1a2a4a,metalness:0.7,roughness:0.3,emissive:0x0a1a3a,emissiveIntensity:0.2});
+  const lenrMeshes = [];
+  for(let r=0;r<2;r++){
+    for(let c=0;c<2;c++){
+      const m=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,2.0,16),lenrColor);
+      m.rotation.z=Math.PI/2;
+      m.position.set(-3.5+c*1.3, 0.9+r*1.3, -0.3+c*0.4);
+      m.castShadow=true; containerGroup.add(m); lenrMeshes.push(m);
+      // Glow ring
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(0.58,0.03,8,24),new THREE.MeshBasicMaterial({color:0x4A8AF4,transparent:true,opacity:0.4}));
+      ring.rotation.y=Math.PI/2; ring.position.copy(m.position); containerGroup.add(ring); lenrMeshes.push(ring);
+    }
   }
-  // Length dimension
-  addDimLine([-8, -0.3, 2.2], [8, -0.3, 2.2]);
-  addDimLine([-8, -0.5, 2.2], [-8, -0.1, 2.2]);
-  addDimLine([8, -0.5, 2.2], [8, -0.1, 2.2]);
-  // Height dimension
-  addDimLine([8.5, 0, -1.8], [8.5, CH, -1.8]);
-  addDimLine([8.3, 0, -1.8], [8.7, 0, -1.8]);
-  addDimLine([8.3, CH, -1.8], [8.7, CH, -1.8]);
+  addComponent(lenrMeshes, 'ENG8 LENR Cell', 'Catalyzed fusion reactor providing continuous baseload power.',
+    [['Type','Catalyzed Fusion'],['Output','Continuous Baseload'],['COP','High'],['Form Factor','Compact Cylindrical'],['Thermal Signature','Low']]);
+
+  // 2. POWER ELECTRONICS & INVERTERS (center-left)
+  const peMat = new THREE.MeshPhysicalMaterial({color:0x222230,metalness:0.8,roughness:0.25});
+  const peMeshes = [];
+  const peBox = new THREE.Mesh(new THREE.BoxGeometry(1.6,2.4,2.2),peMat);
+  peBox.position.set(-1.2,1.5,0); peBox.castShadow=true; containerGroup.add(peBox); peMeshes.push(peBox);
+  const peEdges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.6,2.4,2.2)),new THREE.LineBasicMaterial({color:0x4A8AF4,transparent:true,opacity:0.2}));
+  peEdges.position.copy(peBox.position); containerGroup.add(peEdges);
+  for(let v=0;v<6;v++){const vent=new THREE.Mesh(new THREE.BoxGeometry(1.2,0.03,0.03),steelFrame);vent.position.set(-1.2,0.8+v*0.28,1.11);containerGroup.add(vent);}
+  for(let l=0;l<3;l++){const led=new THREE.Mesh(new THREE.SphereGeometry(0.035,8,8),new THREE.MeshBasicMaterial({color:[0x4ADE80,0x4ADE80,0x4A8AF4][l]}));led.position.set(-1.7+l*0.12,2.55,1.11);containerGroup.add(led);peMeshes.push(led);}
+  addComponent(peMeshes, 'Power Electronics & Inverters', 'Jullian Perry Battery Switching Technology. Dynamic switching, efficiency multiplier, heat reduction, extended battery life.',
+    [['Technology','Jullian Perry Switching'],['Function','Dynamic Power Optimization'],['Benefit','Efficiency Multiplier'],['Heat Management','Active Reduction'],['Battery Life','Extended']]);
+
+  // 3. GRAPHENE BATTERY BANK (center)
+  const battMat = new THREE.MeshPhysicalMaterial({color:0x1a1a2a,metalness:0.6,roughness:0.3,emissive:0x0a0a2a,emissiveIntensity:0.1});
+  const battMeshes = [];
+  for(let row=0;row<3;row++){
+    for(let col=0;col<3;col++){
+      const bm=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.6,1.8),battMat);
+      bm.position.set(0.8+col*0.8, 0.6+row*0.7, 0); bm.castShadow=true;
+      containerGroup.add(bm); battMeshes.push(bm);
+      const led=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.025,0.025),new THREE.MeshBasicMaterial({color:0x4ADE80,transparent:true,opacity:0.8}));
+      led.position.set(bm.position.x, bm.position.y+0.3, 0.91); containerGroup.add(led); battMeshes.push(led);
+    }
+    const shelf=new THREE.Mesh(new THREE.BoxGeometry(2.6,0.04,2.0),steelFrame);
+    shelf.position.set(1.6,0.28+row*0.7,0); containerGroup.add(shelf);
+  }
+  addComponent(battMeshes, 'Graphene Battery Bank', 'High energy density storage with fast charge/discharge, long cycle life, thermal stability, and non-flammable construction.',
+    [['Chemistry','Graphene'],['Energy Density','High'],['Charge Rate','Fast Charge/Discharge'],['Cycle Life','Long'],['Safety','Non-Flammable'],['Thermal','Stable']]);
+
+  // 4. THERMAL MANAGEMENT (top right)
+  const thermMeshes = [];
+  for(let c=0;c<2;c++){
+    const cool=new THREE.Mesh(new THREE.BoxGeometry(1.2,0.45,1.0),steelLight);
+    cool.position.set(-2+c*4.5,CH+0.28,0); containerGroup.add(cool); thermMeshes.push(cool);
+    const fan=new THREE.Mesh(new THREE.RingGeometry(0.12,0.35,16),new THREE.MeshBasicMaterial({color:0x2a2a3a,side:THREE.DoubleSide}));
+    fan.position.set(cool.position.x,CH+0.52,0); fan.rotation.x=-Math.PI/2; containerGroup.add(fan); thermMeshes.push(fan);
+  }
+  addComponent(thermMeshes, 'Thermal Management System', 'Active cooling and waste heat management for all generation and storage components. Maintains optimal operating temperature range.',
+    [['Type','Active Cooling'],['Operating Range','-20C to 50C'],['Heat Recovery','Integrated'],['Monitoring','Real-time']]);
+
+  // 5. HYDROGEN/WATER MANAGEMENT (right section)
+  const h2Mat = new THREE.MeshPhysicalMaterial({color:0x2a4a2a,metalness:0.8,roughness:0.2});
+  const h2Meshes = [];
+  const h2Tank = new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,2.0,16),h2Mat);
+  h2Tank.rotation.z=Math.PI/2; h2Tank.position.set(3.5,2.5,0.5); h2Tank.castShadow=true;
+  containerGroup.add(h2Tank); h2Meshes.push(h2Tank);
+  [-1,1].forEach(d=>{const cap=new THREE.Mesh(new THREE.SphereGeometry(0.3,16,8,0,Math.PI*2,0,Math.PI/2),h2Mat);cap.position.set(3.5+d*1.0,2.5,0.5);cap.rotation.z=d>0?-Math.PI/2:Math.PI/2;containerGroup.add(cap);h2Meshes.push(cap);});
+  const h2Box = new THREE.Mesh(new THREE.BoxGeometry(1.0,1.2,1.0),new THREE.MeshPhysicalMaterial({color:0x1a3a2a,metalness:0.6,roughness:0.3}));
+  h2Box.position.set(3.5,0.9,-0.5); containerGroup.add(h2Box); h2Meshes.push(h2Box);
+  addComponent(h2Meshes, 'Hydrogen / Water Management', 'Integrated hydrogen storage and water management system supporting fuel cell operations and thermal regulation.',
+    [['Storage','Pressurized H2 Tank'],['Water','Closed-Loop Management'],['Integration','Fuel Cell Support'],['Safety','Multi-Redundant']]);
+
+  // 6. ELECTRET ENERGY HARVESTING (small modules along top)
+  const electretMat = new THREE.MeshPhysicalMaterial({color:0x2a2a4a,metalness:0.5,roughness:0.4,emissive:0x1a1a3a,emissiveIntensity:0.15});
+  const elMeshes = [];
+  for(let i=0;i<4;i++){
+    const em=new THREE.Mesh(new THREE.BoxGeometry(0.8,0.25,0.6),electretMat);
+    em.position.set(-3+i*2.2, CH-0.15, -1.1); containerGroup.add(em); elMeshes.push(em);
+    const strip=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.02,0.02),new THREE.MeshBasicMaterial({color:0x7a6af4,transparent:true,opacity:0.5}));
+    strip.position.set(em.position.x, em.position.y+0.13, em.position.z+0.31); containerGroup.add(strip); elMeshes.push(strip);
+  }
+  addComponent(elMeshes, 'Electret Energy Harvesting', 'Ambient energy harvesting via electrostatic capture. Provides continuous trickle charge with zero fuel and zero moving parts.',
+    [['Method','Electrostatic Capture'],['Fuel Required','None'],['Moving Parts','None'],['Function','Trickle Charge / Top-Off'],['Efficiency Boost','System-Wide']]);
+
+  // 7. AI CONTROL & MONITORING (small cabinet right rear)
+  const aiMat = new THREE.MeshPhysicalMaterial({color:0x1a1a2a,metalness:0.7,roughness:0.3,emissive:0x0a0a2a,emissiveIntensity:0.2});
+  const aiMeshes = [];
+  const aiBox = new THREE.Mesh(new THREE.BoxGeometry(0.8,1.8,0.8),aiMat);
+  aiBox.position.set(4.0,1.2,-1.0); containerGroup.add(aiBox); aiMeshes.push(aiBox);
+  const aiEdges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(0.8,1.8,0.8)),new THREE.LineBasicMaterial({color:0xA78BFA,transparent:true,opacity:0.25}));
+  aiEdges.position.copy(aiBox.position); containerGroup.add(aiEdges);
+  for(let l=0;l<4;l++){
+    const led=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.02,0.02),new THREE.MeshBasicMaterial({color:0xA78BFA,transparent:true,opacity:0.6}));
+    led.position.set(4.0,0.6+l*0.35,-0.59); containerGroup.add(led); aiMeshes.push(led);
+  }
+  addComponent(aiMeshes, 'AI Smart Grid Control', 'Machine learning-driven energy management with real-time monitoring, predictive optimization, remote telemetry, and autonomous operation.',
+    [['AI','Load Balancing'],['Monitoring','Real-Time'],['Optimization','Predictive'],['Telemetry','Remote'],['Operation','Fully Autonomous']]);
+
+  // 8. VAWT Array (compact turbines mounted on top)
+  const vawtMat = new THREE.MeshPhysicalMaterial({color:0x3a3a4a,metalness:0.9,roughness:0.15});
+  const vawtMeshes = [];
+  for(let i=0;i<2;i++){
+    // Vertical axis
+    const axis=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,2.5,8),vawtMat);
+    axis.position.set(-0.5+i*3,CH+1.3,0.8); containerGroup.add(axis); vawtMeshes.push(axis);
+    // Blades (helical approximation via curved boxes)
+    for(let b=0;b<3;b++){
+      const blade=new THREE.Mesh(new THREE.BoxGeometry(0.03,2.0,0.5),new THREE.MeshPhysicalMaterial({color:0x4a4a5a,metalness:0.8,roughness:0.2,transparent:true,opacity:0.7}));
+      blade.position.set(axis.position.x, axis.position.y, axis.position.z);
+      blade.rotation.y=b*(Math.PI*2/3);
+      containerGroup.add(blade); vawtMeshes.push(blade);
+    }
+  }
+  addComponent(vawtMeshes, 'VAWT Wind Turbine Array', 'Vertical-axis wind turbines providing omnidirectional power generation. Quiet operation, low maintenance, high reliability in all weather.',
+    [['Type','Vertical Axis (VAWT)'],['Direction','Omnidirectional'],['Noise','Quiet Operation'],['Maintenance','Low'],['Reliability','All-Weather']]);
+
+  // Conduits
+  function addConduit(pts,color,rad){const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,20,rad||0.04,8,false),new THREE.MeshPhysicalMaterial({color:color||0x3a3a4a,metalness:0.7,roughness:0.3}));containerGroup.add(tube);}
+  addConduit([[-3,2.6,0.6],[-1,2.8,0.6],[1,2.7,0.6],[3,2.5,0.6]],0x4a2a1a,0.05);
+  addConduit([[-3,2.8,-0.8],[0,2.9,-0.8],[3,2.7,-0.8]],0x2a2a5a,0.025);
+
+  // Ground + grid
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshPhysicalMaterial({color:0x06060a,metalness:0.3,roughness:0.9}));
+  ground.rotation.x=-Math.PI/2;ground.position.y=-0.01;ground.receiveShadow=true;containerGroup.add(ground);
+  const grid=new THREE.GridHelper(80,80,0x12121e,0x0a0a12);grid.position.y=0.001;containerGroup.add(grid);
+
+  // Dimension lines
+  function addDimLine(s,e,col){containerGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...s),new THREE.Vector3(...e)]),new THREE.LineBasicMaterial({color:col||0x4A8AF4,transparent:true,opacity:0.2})));}
+  addDimLine([-5,-0.3,2.2],[5,-0.3,2.2]);
+  addDimLine([-5,-0.5,2.2],[-5,-0.1,2.2]);
+  addDimLine([5,-0.5,2.2],[5,-0.1,2.2]);
 
   scene.add(containerGroup);
 
-  // ── OrbitControls ──
+  // OrbitControls
   const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.05;
-  controls.enableZoom = true;
-  controls.minDistance = 15;
-  controls.maxDistance = 55;
-  controls.enablePan = false;
-  controls.autoRotate = true;
-  controls.autoRotateSpeed = 0.4;
-  controls.maxPolarAngle = Math.PI * 0.52;
-  controls.minPolarAngle = Math.PI * 0.18;
-  controls.target.set(0, 1.5, 0);
+  controls.enableDamping=true; controls.dampingFactor=0.05;
+  controls.enableZoom=true; controls.minDistance=12; controls.maxDistance=50;
+  controls.enablePan=false; controls.autoRotate=true; controls.autoRotateSpeed=0.35;
+  controls.maxPolarAngle=Math.PI*0.52; controls.minPolarAngle=Math.PI*0.18;
+  controls.target.set(0,1.5,0);
 
-  window.addEventListener('resize', () => {
-    sz = getSize();
-    renderer.setSize(sz.w, sz.h);
-    camera.aspect = sz.w / sz.h;
-    camera.updateProjectionMatrix();
+  // ═══ HOVER / CLICK INTERACTION ═══
+  const tooltip = document.getElementById('component-tooltip');
+  const ctName = document.getElementById('ct-name');
+  const ctDesc = document.getElementById('ct-desc');
+  const detailPanel = document.getElementById('component-detail');
+  const cdClose = document.getElementById('cd-close');
+  const cdLabel = document.getElementById('cd-label');
+  const cdTitle = document.getElementById('cd-title');
+  const cdBody = document.getElementById('cd-body');
+  const cdSpecs = document.getElementById('cd-specs');
+
+  let hoveredComponent = null;
+  let originalMaterials = new Map();
+
+  canvas.addEventListener('mousemove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+    raycaster.setFromCamera(mouse, camera);
+    const intersects = raycaster.intersectObjects(componentMeshes, false);
+
+    if (intersects.length > 0) {
+      const hit = intersects[0].object;
+      const name = hit.userData.componentName;
+      if (name) {
+        canvas.style.cursor = 'pointer';
+        ctName.textContent = name;
+        ctDesc.textContent = hit.userData.componentDesc;
+        tooltip.classList.add('visible');
+        tooltip.style.left = (e.clientX - rect.left + 16) + 'px';
+        tooltip.style.top = (e.clientY - rect.top - 16) + 'px';
+        hoveredComponent = hit;
+        controls.autoRotate = false;
+      }
+    } else {
+      canvas.style.cursor = 'default';
+      tooltip.classList.remove('visible');
+      hoveredComponent = null;
+      controls.autoRotate = true;
+    }
   });
 
-  // Collect fans for animation
-  const fans = [];
-  containerGroup.traverse(child => {
-    if (child.userData && child.userData.isFan) fans.push(child);
+  canvas.addEventListener('click', (e) => {
+    if (!hoveredComponent) return;
+    const data = hoveredComponent.userData;
+    if (!data.componentName) return;
+
+    cdLabel.textContent = 'System Component';
+    cdTitle.textContent = data.componentName;
+    cdBody.textContent = data.componentDesc;
+    cdSpecs.innerHTML = '';
+    if (data.componentSpecs) {
+      data.componentSpecs.forEach(([label, val]) => {
+        cdSpecs.innerHTML += `<div class="cd-spec-row"><span class="cd-spec-label">${label}</span><span class="cd-spec-val">${val}</span></div>`;
+      });
+    }
+    detailPanel.classList.add('open');
   });
 
-  function animate(time) {
+  cdClose.addEventListener('click', () => detailPanel.classList.remove('open'));
+  document.addEventListener('keydown', (e) => { if(e.key==='Escape') detailPanel.classList.remove('open'); });
+  detailPanel.addEventListener('click', (e) => { if(e.target === detailPanel) detailPanel.classList.remove('open'); });
+
+  canvas.addEventListener('mouseleave', () => {
+    tooltip.classList.remove('visible');
+    hoveredComponent = null;
+    controls.autoRotate = true;
+  });
+
+  window.addEventListener('resize', ()=>{sz=getSize();renderer.setSize(sz.w,sz.h);camera.aspect=sz.w/sz.h;camera.updateProjectionMatrix();});
+
+  function animate(time){
     requestAnimationFrame(animate);
     const t = time * 0.001;
     controls.update();
 
-    // Spin cooling fans
-    fans.forEach(f => { f.rotation.z = t * f.userData.speed; });
-
-    // Pulse battery LEDs
-    containerGroup.children.forEach(child => {
-      if (child.material && child.material.color) {
-        const c = child.material.color;
-        if (c.r < 0.35 && c.g > 0.7 && c.b < 0.6 && child.geometry?.type === 'BoxGeometry') {
-          // Green LEDs pulse
-          child.material.opacity = 0.5 + 0.5 * Math.sin(t * 3 + child.position.x);
-        }
+    // Animate VAWT blades
+    vawtMeshes.forEach(m => {
+      if(m.geometry && m.geometry.type === 'BoxGeometry' && m.geometry.parameters.sx !== undefined) return;
+      if(m.geometry.type === 'BoxGeometry' && m.geometry.parameters.width < 0.1) {
+        m.rotation.y += 0.02;
       }
     });
 
     renderer.render(scene, camera);
   }
-  animate(0);
-  updateLoad(90);
+  animate(0); updateLoad(80);
 })();
 
 // ═══════════════════════════════════════════════════════════
-// 5. HERO ENTRY ANIMATIONS
+// HERO ENTRY
 // ═══════════════════════════════════════════════════════════
-function animateHeroEntry() {
-  const tl = gsap.timeline({ delay: 0.2 });
-  tl.to('.hero-label', { opacity: 1, duration: 0.8, y: 0, ease: 'power2.out' })
-    .to('#hero-overlay h1', { opacity: 1, duration: 1, y: 0, ease: 'power2.out' }, '-=0.4')
-    .to('.hero-sub', { opacity: 1, duration: 0.8, y: 0, ease: 'power2.out' }, '-=0.4')
-    .to('.scroll-indicator', { opacity: 0.6, duration: 0.8, ease: 'power2.out' }, '-=0.2');
+function animateHeroEntry(){
+  const tl=gsap.timeline({delay:0.2});
+  tl.to('.hero-label',{opacity:1,duration:0.8,y:0,ease:'power2.out'})
+    .to('#hero-overlay h1',{opacity:1,duration:1,y:0,ease:'power2.out'},'-=0.4')
+    .to('.hero-sub',{opacity:1,duration:0.8,y:0,ease:'power2.out'},'-=0.4')
+    .to('.scroll-indicator',{opacity:0.6,duration:0.8,ease:'power2.out'},'-=0.2');
 }
 
-// ═══════════════════════════════════════════════════════════
-// 6. SCROLL REVEAL ANIMATIONS
-// ═══════════════════════════════════════════════════════════
-document.querySelectorAll('.reveal').forEach(el => {
-  ScrollTrigger.create({
-    trigger: el,
-    start: 'top 85%',
-    onEnter: () => el.classList.add('visible'),
-    once: true
-  });
+// SCROLL REVEALS
+document.querySelectorAll('.reveal').forEach(el=>{
+  ScrollTrigger.create({trigger:el,start:'top 85%',onEnter:()=>el.classList.add('visible'),once:true});
 });
 
-// Stat counter animations
-document.querySelectorAll('.stat-val').forEach(el => {
-  ScrollTrigger.create({
-    trigger: el,
-    start: 'top 80%',
-    once: true,
-    onEnter: () => {
-      const text = el.textContent;
-      const num = parseFloat(text);
-      if (!isNaN(num)) {
-        const unit = el.querySelector('.unit');
-        const unitText = unit ? unit.outerHTML : '';
-        const suffix = text.replace(/[\d.]/g, '').replace(unit?.textContent || '', '');
-        gsap.from({ val: 0 }, {
-          val: num,
-          duration: 2,
-          ease: 'power2.out',
-          onUpdate: function() {
-            const v = this.targets()[0].val;
-            el.innerHTML = (Number.isInteger(num) ? Math.round(v) : v.toFixed(1)) + unitText;
-          }
-        });
-      }
+// STAT COUNTERS
+document.querySelectorAll('.stat-val').forEach(el=>{
+  ScrollTrigger.create({trigger:el,start:'top 80%',once:true,onEnter:()=>{
+    const text=el.textContent;const num=parseFloat(text);
+    if(!isNaN(num)){const unit=el.querySelector('.unit');const unitHTML=unit?unit.outerHTML:'';
+      gsap.from({val:0},{val:num,duration:2,ease:'power2.out',onUpdate:function(){
+        const v=this.targets()[0].val;el.innerHTML=(Number.isInteger(num)?Math.round(v):v.toFixed(1))+unitHTML;
+      }});
     }
-  });
+  }});
 });
 
-// ═══════════════════════════════════════════════════════════
-// 7. DEPLOYMENT CALCULATOR
-// ═══════════════════════════════════════════════════════════
-const calcRange = document.getElementById('calc-range');
-const calcCount = document.getElementById('calc-count');
-const cmPower = document.getElementById('cm-power');
-const cmHomes = document.getElementById('cm-homes');
-const cmCo2 = document.getElementById('cm-co2');
-const cmRevenue = document.getElementById('cm-revenue');
-
-function updateCalc() {
-  const n = parseInt(calcRange.value);
-  calcCount.textContent = n.toLocaleString();
-  cmPower.textContent = n >= 1000 ? (n / 1000).toFixed(1) + ' GW' : n + ' MW';
-  cmHomes.textContent = (n * 750).toLocaleString();
-  cmCo2.textContent = (n * 1780).toLocaleString();
-
-  const rev = n * 1.46;
-  if (rev >= 1000) {
-    cmRevenue.textContent = '$' + (rev / 1000).toFixed(1) + 'B';
-  } else {
-    cmRevenue.textContent = '$' + Math.round(rev) + 'M';
-  }
+// CALCULATOR
+const calcRange=document.getElementById('calc-range');
+const calcCount=document.getElementById('calc-count');
+const cmPower=document.getElementById('cm-power');
+const cmHomes=document.getElementById('cm-homes');
+const cmCo2=document.getElementById('cm-co2');
+const cmRevenue=document.getElementById('cm-revenue');
+function updateCalc(){
+  const n=parseInt(calcRange.value);
+  calcCount.textContent=n.toLocaleString();
+  cmPower.textContent=n>=1000?(n/1000).toFixed(1)+' GW':n+' MW';
+  cmHomes.textContent=(n*750).toLocaleString();
+  cmCo2.textContent=(n*1780).toLocaleString();
+  const rev=n*1.46;cmRevenue.textContent=rev>=1000?'$'+(rev/1000).toFixed(1)+'B':'$'+Math.round(rev)+'M';
 }
-calcRange.addEventListener('input', updateCalc);
+calcRange.addEventListener('input',updateCalc);
 updateCalc();
 
-// ═══════════════════════════════════════════════════════════
-// 8. FINAL LOAD
-// ═══════════════════════════════════════════════════════════
 updateLoad(100);
-
 </script>
 </body>
 </html>
