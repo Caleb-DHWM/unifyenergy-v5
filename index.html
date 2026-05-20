@@ -9,1152 +9,742 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-/* ========================================================================
-   UNIFY ENERGY v5 — "Supernature meets deep tech"
-   Dark architectural. Numbered sections. Technological restraint.
-   ======================================================================== */
 
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  /* Dark palette */
-  --bg-primary: #0A0A0C;
-  --bg-secondary: #111114;
-  --bg-panel: #161619;
-  --bg-card: #1C1C20;
-  --bg-elevated: #222228;
-
-  /* Text */
-  --text-primary: #F0EDE8;
-  --text-secondary: #B0AEA8;
-  --text-muted: #6E6E74;
-  --text-label: #88888E;
-
-  /* Accent — blue, used sparingly as engineering illumination */
+  --bg: #08080A;
+  --bg-secondary: #0E0E12;
+  --bg-card: #141418;
+  --bg-elevated: #1A1A20;
+  --text: #EDEAE5;
+  --text-secondary: #A8A6A0;
+  --text-muted: #5A5A62;
   --accent: #4A8AF4;
   --accent-dim: #2A5BB8;
-  --accent-glow: rgba(74, 138, 244, 0.12);
-  --accent-subtle: rgba(74, 138, 244, 0.06);
-
-  /* Rules & borders */
-  --rule: rgba(255, 255, 255, 0.08);
-  --rule-strong: rgba(255, 255, 255, 0.15);
-
-  /* Typography */
-  --serif: 'Cormorant Garamond', 'Georgia', serif;
+  --accent-glow: rgba(74, 138, 244, 0.15);
+  --rule: rgba(255,255,255,0.07);
+  --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Inter', -apple-system, sans-serif;
-  --mono: 'JetBrains Mono', 'Menlo', monospace;
-
-  /* Spacing */
-  --section-pad: clamp(80px, 12vh, 160px);
-  --side-pad: clamp(24px, 5vw, 80px);
-  --max-width: 1200px;
+  --mono: 'JetBrains Mono', Menlo, monospace;
 }
 
-html {
-  font-size: 16px;
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
 
 body {
-  background: var(--bg-primary);
-  color: var(--text-primary);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--sans);
   font-weight: 300;
   line-height: 1.7;
   overflow-x: hidden;
 }
 
-::selection {
-  background: var(--accent);
-  color: #fff;
+::selection { background: var(--accent); color: #fff; }
+a { color: var(--accent); text-decoration: none; }
+
+/* ─── LOADER ─────────────────────────────────────────────── */
+#loader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--bg);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
 }
-
-a { color: var(--accent); text-decoration: none; transition: opacity 0.3s; }
-a:hover { opacity: 0.7; }
-
-/* ── Layout utilities ─────────────────────────────────────────────── */
-.container {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0 var(--side-pad);
-}
-
-.section {
-  padding: var(--section-pad) 0;
-  position: relative;
-}
-
-.section-rule {
-  width: 100%;
-  height: 1px;
-  background: var(--rule);
-  border: none;
-}
-
-/* ── Typography ───────────────────────────────────────────────────── */
-.label {
-  font-family: var(--sans);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+#loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+#loader .logo-text {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text);
+  margin-bottom: 40px;
 }
-
-.section-number {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--text-muted);
-  letter-spacing: 0.05em;
-}
-
-.display-xl {
-  font-family: var(--serif);
-  font-size: clamp(2.8rem, 6vw, 5.5rem);
-  font-weight: 300;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: #fff;
-}
-
-.display-lg {
-  font-family: var(--serif);
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  font-weight: 300;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  color: #fff;
-}
-
-.display-md {
-  font-family: var(--serif);
-  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
-  font-weight: 400;
-  line-height: 1.25;
-  color: #fff;
-}
-
-.body-lg {
-  font-size: 17px;
-  line-height: 1.8;
-  color: var(--text-secondary);
-  max-width: 540px;
-}
-
-.body-sm {
-  font-size: 14px;
-  line-height: 1.7;
-  color: var(--text-muted);
-}
-
-.mono {
-  font-family: var(--mono);
-  font-size: 13px;
-  letter-spacing: 0.02em;
-}
-
-.italic { font-style: italic; }
-
-/* ── Two-column editorial ─────────────────────────────────────────── */
-.editorial {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: start;
-}
-
-@media (max-width: 768px) {
-  .editorial { grid-template-columns: 1fr; gap: 32px; }
-}
-
-/* ── Section header with number ───────────────────────────────────── */
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 60px;
-}
-
-/* ========================================================================
-   01 — HERO
-   ======================================================================== */
-.hero {
-  height: 100vh;
-  min-height: 700px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+#loader .bar-track {
+  width: 200px; height: 1px;
+  background: var(--rule);
   position: relative;
   overflow: hidden;
-  padding: 0 var(--side-pad) 60px;
+}
+#loader .bar-fill {
+  position: absolute; top: 0; left: 0;
+  height: 100%; width: 0%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+#loader .pct {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 16px;
+  letter-spacing: 0.1em;
 }
 
-.hero-bg {
+/* ─── NAVIGATION ─────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 28px clamp(24px, 5vw, 80px);
+  display: flex; align-items: center; justify-content: space-between;
+  mix-blend-mode: difference;
+}
+nav .nav-logo {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+}
+nav .nav-links {
+  display: flex; gap: 32px;
+  list-style: none;
+}
+nav .nav-links a {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+nav .nav-links a:hover { opacity: 1; }
+
+/* ─── HERO SECTION (3D Canvas) ───────────────────────────── */
+#hero {
+  position: relative;
+  height: 300vh; /* tall for scroll pinning */
+}
+#hero-canvas-wrap {
+  position: sticky;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+#hero-canvas {
   position: absolute;
   inset: 0;
-  z-index: 0;
-}
-
-.hero-bg canvas {
   width: 100%;
   height: 100%;
 }
-
-.hero-content {
-  position: relative;
+#hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 clamp(24px, 5vw, 80px) 12vh;
+  pointer-events: none;
   z-index: 2;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  width: 100%;
 }
-
-.hero-overline {
-  font-family: var(--sans);
-  font-size: 11px;
-  font-weight: 500;
+#hero-overlay .hero-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
   letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 24px;
+  color: var(--accent);
+  margin-bottom: 20px;
+  opacity: 0;
 }
-
-.hero-title {
+#hero-overlay h1 {
   font-family: var(--serif);
-  font-size: clamp(3.2rem, 7.5vw, 7rem);
+  font-size: clamp(2.8rem, 6.5vw, 6.5rem);
   font-weight: 300;
-  line-height: 0.95;
-  color: #fff;
-  letter-spacing: -0.03em;
-  margin-bottom: 32px;
+  line-height: 1.05;
+  color: var(--text);
+  max-width: 900px;
+  opacity: 0;
 }
-
-.hero-title em {
+#hero-overlay h1 em {
   font-style: italic;
-  font-weight: 300;
-  color: var(--text-secondary);
+  color: var(--accent);
 }
-
-.hero-subtitle {
+#hero-overlay .hero-sub {
   font-family: var(--sans);
-  font-size: 16px;
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
   font-weight: 300;
   color: var(--text-secondary);
-  max-width: 480px;
+  max-width: 520px;
+  margin-top: 28px;
   line-height: 1.7;
+  opacity: 0;
 }
-
-.hero-footer {
+.scroll-indicator {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-top: 80px;
-  padding-top: 20px;
-  border-top: 1px solid var(--rule);
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  z-index: 2;
 }
-
-.hero-footer-left {
-  font-family: var(--sans);
-  font-size: 11px;
-  font-weight: 500;
+.scroll-indicator span {
+  font-family: var(--mono);
+  font-size: 0.55rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
-
-.hero-footer-right {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--text-muted);
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+  50% { opacity: 1; transform: scaleY(1); }
 }
 
-/* Navigation */
-.nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  padding: 28px var(--side-pad);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  transition: background 0.4s, backdrop-filter 0.4s;
+/* ─── SECTION SHARED ─────────────────────────────────────── */
+.s-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 5vw, 80px);
 }
-
-.nav.scrolled {
-  background: rgba(10, 10, 12, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-
-.nav-logo {
-  font-family: var(--sans);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: #fff;
-  text-decoration: none;
-}
-
-.nav-links {
-  display: flex;
-  gap: 36px;
-  list-style: none;
-}
-
-.nav-links a {
-  font-family: var(--sans);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 0.3s;
-}
-
-.nav-links a:hover { color: #fff; opacity: 1; }
-
-@media (max-width: 768px) {
-  .nav-links { display: none; }
-}
-
-/* ========================================================================
-   02 — THE THESIS
-   ======================================================================== */
-.thesis-text {
-  font-family: var(--serif);
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  font-weight: 300;
-  line-height: 1.45;
-  color: var(--text-primary);
-  max-width: 680px;
-}
-
-.thesis-text em {
-  font-style: italic;
-  color: #fff;
-}
-
-/* ========================================================================
-   03 — THE SYSTEM (Interactive container)
-   ======================================================================== */
-.system-visual {
+.section-block {
+  padding: clamp(100px, 14vh, 180px) 0;
   position: relative;
-  width: 100%;
-  margin: 60px 0;
-  background: var(--bg-secondary);
-  border: 1px solid var(--rule);
-  border-radius: 2px;
   overflow: hidden;
 }
-
-.system-svg-wrap {
-  width: 100%;
-  padding: 40px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.system-svg-wrap svg {
-  width: 100%;
-  max-width: 900px;
-  height: auto;
-}
-
-.system-info-bar {
-  display: flex;
-  gap: 0;
-  border-top: 1px solid var(--rule);
-}
-
-.system-info-cell {
-  flex: 1;
-  padding: 20px 24px;
-  border-right: 1px solid var(--rule);
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.system-info-cell:last-child { border-right: none; }
-.system-info-cell:hover { background: var(--accent-subtle); }
-.system-info-cell.active { background: var(--accent-glow); }
-
-.system-info-cell .label { margin-bottom: 4px; }
-
-.system-info-cell .value {
+.section-num {
   font-family: var(--mono);
-  font-size: 15px;
-  font-weight: 400;
-  color: #fff;
-}
-
-/* Component detail panel */
-.component-detail {
-  padding: 32px 40px;
-  border-top: 1px solid var(--rule);
-  background: var(--bg-panel);
-  display: none;
-  animation: fadeIn 0.4s ease;
-}
-
-.component-detail.visible { display: block; }
-
-.component-detail h4 {
-  font-family: var(--serif);
-  font-size: 22px;
-  font-weight: 400;
-  color: #fff;
-  margin-bottom: 8px;
-}
-
-.component-detail p {
-  font-size: 14px;
-  color: var(--text-secondary);
-  line-height: 1.7;
-  max-width: 640px;
-}
-
-.component-specs {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 16px;
-  margin-top: 20px;
-}
-
-.component-spec {
-  padding: 12px 0;
-  border-top: 1px solid var(--rule);
-}
-
-.component-spec .label { font-size: 10px; margin-bottom: 2px; }
-.component-spec .value {
-  font-family: var(--mono);
-  font-size: 14px;
-  color: #fff;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ========================================================================
-   04 — MARKETS
-   ======================================================================== */
-.markets-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--rule);
-  border: 1px solid var(--rule);
-  margin-top: 60px;
-}
-
-.market-card {
-  background: var(--bg-primary);
-  padding: 40px 28px;
-  transition: background 0.3s;
-}
-
-.market-card:hover {
-  background: var(--bg-secondary);
-}
-
-.market-icon {
-  width: 32px;
-  height: 32px;
-  margin-bottom: 20px;
-  opacity: 0.5;
-}
-
-.market-card h4 {
-  font-family: var(--serif);
-  font-size: 20px;
-  font-weight: 400;
-  color: #fff;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--text-muted);
+  text-transform: uppercase;
   margin-bottom: 12px;
 }
-
-.market-card p {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.6;
-}
-
-@media (max-width: 960px) {
-  .markets-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 560px) {
-  .markets-grid { grid-template-columns: 1fr; }
-}
-
-/* ========================================================================
-   04b — DEPLOYMENT CALCULATOR (interactive)
-   ======================================================================== */
-.calc-wrap {
-  margin-top: 80px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--rule);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.calc-header {
-  padding: 32px 40px;
-  border-bottom: 1px solid var(--rule);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.calc-body {
-  padding: 40px;
-}
-
-.calc-slider-row {
-  margin-bottom: 40px;
-}
-
-.calc-slider-label {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 16px;
-}
-
-.calc-slider-value {
-  font-family: var(--serif);
-  font-size: 42px;
-  font-weight: 300;
-  color: #fff;
-  line-height: 1;
-}
-
-.calc-slider-unit {
-  font-family: var(--sans);
-  font-size: 14px;
-  color: var(--text-muted);
-  margin-left: 8px;
-}
-
-input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 2px;
-  background: var(--rule-strong);
-  outline: none;
-  border-radius: 1px;
-}
-
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--accent);
-  cursor: pointer;
-  border: 2px solid var(--bg-primary);
-  box-shadow: 0 0 12px rgba(74, 138, 244, 0.4);
-}
-
-input[type="range"]::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--accent);
-  cursor: pointer;
-  border: 2px solid var(--bg-primary);
-  box-shadow: 0 0 12px rgba(74, 138, 244, 0.4);
-}
-
-.calc-outputs {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--rule);
-  border-top: 1px solid var(--rule);
-  margin: 0 -40px -40px;
-}
-
-.calc-output {
-  background: var(--bg-secondary);
-  padding: 28px 24px;
-}
-
-.calc-output .label { margin-bottom: 6px; }
-
-.calc-output .value {
-  font-family: var(--serif);
-  font-size: 28px;
-  font-weight: 300;
-  color: #fff;
-  line-height: 1.1;
-}
-
-.calc-output .sub {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-top: 4px;
-}
-
-@media (max-width: 768px) {
-  .calc-outputs { grid-template-columns: repeat(2, 1fr); }
-}
-
-/* ========================================================================
-   05 — CAPITAL
-   ======================================================================== */
-.capital-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 60px;
-}
-
-.capital-table th {
-  font-family: var(--sans);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+.section-label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: var(--text-muted);
-  text-align: left;
-  padding: 0 0 16px 0;
-  border-bottom: 1px solid var(--rule-strong);
-}
-
-.capital-table td {
-  padding: 24px 0;
-  border-bottom: 1px solid var(--rule);
-  vertical-align: top;
-}
-
-.capital-table tr:last-child td { border-bottom: none; }
-
-.capital-table .tier-name {
-  font-family: var(--serif);
-  font-size: 20px;
-  font-weight: 400;
-  color: #fff;
-}
-
-.capital-table .tier-amount {
-  font-family: var(--mono);
-  font-size: 16px;
-  color: var(--accent);
-}
-
-.capital-table .tier-desc {
-  font-size: 14px;
-  color: var(--text-secondary);
-  max-width: 320px;
-  line-height: 1.6;
-}
-
-.capital-table .tier-status {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.status-active { color: var(--accent); }
-.status-upcoming { color: var(--text-muted); }
-
-/* ========================================================================
-   06 — COMMERCIAL
-   ======================================================================== */
-.commercial-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--rule);
-  border: 1px solid var(--rule);
-  margin-top: 60px;
-}
-
-.commercial-card {
-  background: var(--bg-primary);
-  padding: 40px 32px;
-}
-
-.commercial-card h4 {
-  font-family: var(--serif);
-  font-size: 24px;
-  font-weight: 400;
-  color: #fff;
-  margin-bottom: 4px;
-}
-
-.commercial-card .price {
-  font-family: var(--mono);
-  font-size: 14px;
   color: var(--accent);
   margin-bottom: 16px;
 }
-
-.commercial-card p {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.6;
-}
-
-.commercial-card .tag {
-  display: inline-block;
-  margin-top: 16px;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  border: 1px solid var(--accent-dim);
-  padding: 4px 10px;
-  border-radius: 2px;
-}
-
-@media (max-width: 768px) {
-  .commercial-grid { grid-template-columns: 1fr; }
-}
-
-/* ========================================================================
-   07 — CONTACT / CLOSE
-   ======================================================================== */
-.close-section {
-  padding: 160px 0;
-  text-align: center;
-}
-
-.close-section .display-lg {
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  font-weight: 300;
+  line-height: 1.12;
+  color: var(--text);
   margin-bottom: 24px;
 }
-
-.close-cta {
-  display: inline-block;
-  font-family: var(--sans);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  padding: 16px 40px;
-  border: 1px solid var(--rule-strong);
-  transition: all 0.3s;
-  text-decoration: none;
-  margin-top: 40px;
+.section-title em { font-style: italic; }
+.section-body {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  line-height: 1.8;
+}
+.rule {
+  width: 100%;
+  height: 1px;
+  background: var(--rule);
 }
 
-.close-cta:hover {
-  color: #fff;
-  border-color: var(--accent);
-  background: var(--accent-subtle);
-  opacity: 1;
+/* ─── THESIS / STATS SECTION ─────────────────────────────── */
+#thesis {
+  background: var(--bg);
 }
-
-/* ── Footer ───────────────────────────────────────────────────────── */
-footer {
+.thesis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.stat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 60px;
+}
+.stat-item {
   border-top: 1px solid var(--rule);
-  padding: 40px var(--side-pad);
+  padding-top: 20px;
 }
-
-.footer-inner {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.stat-val {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 300;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 8px;
 }
-
-.footer-left {
-  font-size: 12px;
+.stat-val .unit {
+  font-size: 0.4em;
+  color: var(--accent);
+  vertical-align: super;
+}
+.stat-label {
+  font-family: var(--sans);
+  font-size: 0.75rem;
   color: var(--text-muted);
+  letter-spacing: 0.05em;
 }
 
-.footer-right {
-  display: flex;
-  gap: 24px;
+/* ─── TECH CONVERGENCE SECTION (Interactive 3D) ──────────── */
+#tech-section {
+  background: var(--bg-secondary);
+  min-height: 100vh;
 }
-
-.footer-right a {
-  font-size: 11px;
+#tech-canvas-wrap {
+  width: 100%;
+  height: 70vh;
+  position: relative;
+  margin-top: 40px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(0,0,0,0.3);
+}
+#tech-canvas {
+  width: 100%;
+  height: 100%;
+}
+.tech-label-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.tech-float-label {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 0.6rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--text-muted);
-  text-decoration: none;
-}
-
-.footer-right a:hover { color: #fff; }
-
-/* ── Scroll reveal ────────────────────────────────────────────────── */
-.reveal {
+  color: var(--text);
+  background: rgba(8,8,10,0.7);
+  backdrop-filter: blur(8px);
+  padding: 8px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform: translateY(10px);
+  transition: all 0.5s ease;
 }
-
-.reveal.visible {
+.tech-float-label.visible {
   opacity: 1;
   transform: translateY(0);
 }
-
-/* ── Reduced motion ───────────────────────────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  html { scroll-behavior: auto; }
+.tech-float-label .dot {
+  display: inline-block;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 8px;
+  vertical-align: middle;
 }
 
-/* ── Print ────────────────────────────────────────────────────────── */
-@media print {
-  body { background: #fff; color: #111; }
-  .nav, .hero-bg, .calc-wrap { display: none; }
-  .section { padding: 40px 0; }
-  .reveal { opacity: 1; transform: none; }
+/* Tech cards grid below the 3D scene */
+.tech-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 40px;
+  background: var(--rule);
+}
+.tech-card {
+  background: var(--bg-secondary);
+  padding: 36px 28px;
+  cursor: pointer;
+  transition: background 0.4s ease;
+}
+.tech-card:hover {
+  background: var(--bg-card);
+}
+.tech-card .tc-icon {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+  opacity: 0.6;
+}
+.tech-card .tc-name {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.tech-card .tc-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.tech-card .tc-power {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--accent);
+  margin-top: 12px;
+  letter-spacing: 0.05em;
+}
+
+/* ─── CONTAINER SECTION (3D Model) ───────────────────────── */
+#container-section {
+  background: var(--bg);
+  min-height: 100vh;
+}
+#container-canvas-wrap {
+  width: 100%;
+  height: 80vh;
+  position: relative;
+  margin-top: 40px;
+}
+#container-canvas {
+  width: 100%;
+  height: 100%;
+}
+.container-specs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  margin-top: 40px;
+}
+.spec-item {
+  background: var(--bg);
+  padding: 28px 24px;
+  text-align: center;
+}
+.spec-item .spec-val {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--text);
+}
+.spec-item .spec-unit {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+.spec-item .spec-name {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+  letter-spacing: 0.05em;
+}
+
+/* ─── DEPLOYMENT CALCULATOR ──────────────────────────────── */
+#deploy-section {
+  background: var(--bg-secondary);
+}
+.calc-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 60px;
+  margin-top: 40px;
+}
+.calc-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+.calc-slider-row label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.calc-slider-row input[type="range"] {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: var(--rule);
+  outline: none;
+  border-radius: 1px;
+}
+.calc-slider-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+.calc-output {
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--accent);
+  min-width: 120px;
+  text-align: right;
+}
+.calc-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+.calc-metric {
+  text-align: center;
+}
+.calc-metric .cm-val {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.calc-metric .cm-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* ─── CAPITAL SECTION ────────────────────────────────────── */
+#capital-section {
+  background: var(--bg);
+}
+.capital-ladder {
+  margin-top: 48px;
+}
+.capital-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 140px 160px;
+  gap: 24px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.capital-row.header {
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+.capital-row.header span {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.cr-phase {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+.cr-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.cr-amount {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--text);
+  text-align: right;
+}
+.cr-use {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* ─── CTA / CONTACT ──────────────────────────────────────── */
+#cta-section {
+  background: var(--bg);
+  text-align: center;
+  padding: clamp(120px, 20vh, 240px) 0;
+}
+#cta-section .cta-title {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+#cta-section .cta-title em { font-style: italic; color: var(--accent); }
+#cta-section .cta-body {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 480px;
+  margin: 0 auto 40px;
+  line-height: 1.8;
+}
+.cta-btn {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 18px 48px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  background: none;
+  text-decoration: none;
+}
+.cta-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ─── FOOTER ─────────────────────────────────────────────── */
+footer {
+  padding: 40px clamp(24px, 5vw, 80px);
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+footer .f-left {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+footer .f-right {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+footer .f-right a {
+  color: var(--text-secondary);
+  margin-left: 24px;
+}
+
+/* ─── WEBGL BG (global particle field) ───────────────────── */
+#bg-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* Everything else above the BG */
+nav, #hero, .section-block, #cta-section, footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── ANIM HELPERS ───────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .thesis-grid { grid-template-columns: 1fr; gap: 40px; }
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .tech-cards { grid-template-columns: 1fr; }
+  .container-specs { grid-template-columns: 1fr 1fr; }
+  .calc-metrics { grid-template-columns: 1fr 1fr; }
+  .capital-row { grid-template-columns: 80px 1fr; }
+  .capital-row .cr-amount, .capital-row .cr-use { display: none; }
+  nav .nav-links { display: none; }
+  .calc-wrap { padding: 32px 20px; }
+  .calc-slider-row { flex-direction: column; align-items: stretch; }
 }
 </style>
 </head>
 <body>
 
-<!-- ════════════════════════════════════════════════════════════════════
-     NAVIGATION
-     ════════════════════════════════════════════════════════════════════ -->
-<nav class="nav" id="nav">
-  <a href="#" class="nav-logo">Unify Energy</a>
+<!-- LOADER -->
+<div id="loader">
+  <div class="logo-text">Unify Energy</div>
+  <div class="bar-track"><div class="bar-fill" id="load-bar"></div></div>
+  <div class="pct" id="load-pct">0%</div>
+</div>
+
+<!-- GLOBAL PARTICLE BACKGROUND CANVAS -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Unify Energy</div>
   <ul class="nav-links">
     <li><a href="#thesis">Thesis</a></li>
-    <li><a href="#system">System</a></li>
-    <li><a href="#markets">Markets</a></li>
-    <li><a href="#capital">Capital</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#tech-section">Technology</a></li>
+    <li><a href="#container-section">System</a></li>
+    <li><a href="#deploy-section">Scale</a></li>
+    <li><a href="#capital-section">Capital</a></li>
+    <li><a href="#cta-section">Contact</a></li>
   </ul>
 </nav>
 
-<!-- ════════════════════════════════════════════════════════════════════
-     01 — HERO
-     ════════════════════════════════════════════════════════════════════ -->
-<section class="hero" id="hero">
-  <div class="hero-bg">
-    <canvas id="heroCanvas"></canvas>
-  </div>
-  <div class="hero-content">
-    <div class="hero-overline">Integrated Power Systems</div>
-    <h1 class="hero-title">
-      Energy<br>Independence.<br><em>Anywhere.</em>
-    </h1>
-    <p class="hero-subtitle">
-      A self-sustaining 1 MW power system in a standard shipping container.
-      Six converging technologies. One integrated platform. Global deployment.
-    </p>
-    <div class="hero-footer">
-      <div class="hero-footer-left">Clean · Reliable · Resilient · Scalable</div>
-      <div class="hero-footer-right">01 / 06</div>
+<!-- ═══════════════════════════════════════════════════════════
+     HERO — 3D Energy Sphere with scroll-driven camera
+     ═══════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div id="hero-canvas-wrap">
+    <canvas id="hero-canvas"></canvas>
+    <div id="hero-overlay">
+      <div class="hero-label">Unify Energy LLC — Integrated Power Systems</div>
+      <h1>Energy <em>Independence.</em><br>Anywhere. Anytime.</h1>
+      <p class="hero-sub">Six converging technologies. One integrated container. 1 MW of clean, resilient power delivered anywhere on Earth.</p>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
     </div>
   </div>
 </section>
 
-<!-- ════════════════════════════════════════════════════════════════════
-     02 — THE THESIS
-     ════════════════════════════════════════════════════════════════════ -->
-<hr class="section-rule">
-<section class="section" id="thesis">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="label">The Thesis</span>
-      <span class="section-number">02 / 06</span>
-    </div>
-    <div class="editorial reveal">
+<!-- ═══════════════════════════════════════════════════════════
+     01 — THESIS
+     ═══════════════════════════════════════════════════════════ -->
+<div class="rule"></div>
+<section id="thesis" class="section-block">
+  <div class="s-container">
+    <div class="thesis-grid">
       <div>
-        <p class="thesis-text">
-          The world's energy infrastructure was designed for a centralized grid
-          that no longer matches where power is needed. Data centers, forward
-          operating bases, mining sites, and disaster zones all share the same
-          constraint: <em>they need reliable megawatt-scale power where the grid
-          cannot reach.</em>
+        <div class="section-num reveal">01</div>
+        <div class="section-label reveal">Investment Thesis</div>
+        <h2 class="section-title reveal">The world needs power<br><em>where grids can't reach.</em></h2>
+        <p class="section-body reveal">
+          Unify Energy integrates six proven energy technologies into a single containerized 1 MW power system — deployable in 90 days to any location on Earth. We eliminate the complexity, cost, and risk of fragmented energy infrastructure.
         </p>
       </div>
       <div>
-        <p class="body-lg" style="margin-bottom: 32px;">
-          Unify Energy integrates six independently validated energy technologies
-          into a single 20-foot ISO shipping container delivering 1 MW continuous
-          power — self-sustaining after a five-minute startup, operable from
-          -20°C to 50°C, deployable by air, sea, or land.
-        </p>
-        <p class="body-lg">
-          The system is not theoretical. Each subsystem has been independently
-          tested. The integration is underway. The commercial model is live,
-          anchored by a 90-day pilot program at $45/MWh with zero setup cost
-          — a risk-free entry point for every customer segment.
-        </p>
-      </div>
-    </div>
-
-    <!-- Key figures -->
-    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 80px;" class="reveal">
-      <div style="background: var(--bg-primary); padding: 36px 28px;">
-        <div class="label" style="margin-bottom: 8px;">Output</div>
-        <div style="font-family: var(--serif); font-size: 36px; font-weight: 300; color: #fff; line-height: 1;">1 MW</div>
-        <div class="body-sm" style="margin-top: 4px;">Continuous, 1.5–2 MW peak</div>
-      </div>
-      <div style="background: var(--bg-primary); padding: 36px 28px;">
-        <div class="label" style="margin-bottom: 8px;">Efficiency</div>
-        <div style="font-family: var(--serif); font-size: 36px; font-weight: 300; color: #fff; line-height: 1;">>90%</div>
-        <div class="body-sm" style="margin-top: 4px;">System-level thermal + electrical</div>
-      </div>
-      <div style="background: var(--bg-primary); padding: 36px 28px;">
-        <div class="label" style="margin-bottom: 8px;">Form Factor</div>
-        <div style="font-family: var(--serif); font-size: 36px; font-weight: 300; color: #fff; line-height: 1;">20 ft</div>
-        <div class="body-sm" style="margin-top: 4px;">ISO 668 standard container</div>
-      </div>
-      <div style="background: var(--bg-primary); padding: 36px 28px;">
-        <div class="label" style="margin-bottom: 8px;">Design Life</div>
-        <div style="font-family: var(--serif); font-size: 36px; font-weight: 300; color: #fff; line-height: 1;">20+ yr</div>
-        <div class="body-sm" style="margin-top: 4px;">Modular component replacement</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════════════════════════════════
-     03 — THE SYSTEM (Interactive)
-     ════════════════════════════════════════════════════════════════════ -->
-<hr class="section-rule">
-<section class="section" id="system">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="label">The System</span>
-      <span class="section-number">03 / 06</span>
-    </div>
-    <div class="editorial reveal">
-      <div>
-        <h2 class="display-md">Six technologies.<br>One container.</h2>
-      </div>
-      <div>
-        <p class="body-lg">
-          Select a subsystem below to explore the integrated architecture of the
-          1 MW Power Pack. Each technology has been independently validated; the
-          integration multiplies their individual capabilities.
-        </p>
-      </div>
-    </div>
-
-    <!-- Interactive container cutaway -->
-    <div class="system-visual reveal" id="systemVisual">
-      <div class="system-svg-wrap">
-        <svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" id="containerSVG">
-          <!-- Container shell -->
-          <rect x="40" y="40" width="820" height="260" rx="4" fill="none" stroke="#333" stroke-width="1.5"/>
-          <!-- Internal dividers -->
-          <line x1="245" y1="40" x2="245" y2="300" stroke="#222" stroke-width="1" stroke-dasharray="4,4"/>
-          <line x1="450" y1="40" x2="450" y2="300" stroke="#222" stroke-width="1" stroke-dasharray="4,4"/>
-          <line x1="655" y1="40" x2="655" y2="300" stroke="#222" stroke-width="1" stroke-dasharray="4,4"/>
-
-          <!-- Zone labels (top) -->
-          <text x="142" y="28" fill="#555" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" letter-spacing="0.15em" text-transform="uppercase">LENR REACTOR</text>
-          <text x="347" y="28" fill="#555" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" letter-spacing="0.15em">POWER ELECTRONICS</text>
-          <text x="552" y="28" fill="#555" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" letter-spacing="0.15em">ENERGY STORAGE</text>
-          <text x="757" y="28" fill="#555" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" letter-spacing="0.15em">THERMAL & CONTROL</text>
-
-          <!-- Zone 1: LENR modules -->
-          <g id="zone-lenr" class="zone-group" data-zone="lenr" style="cursor:pointer">
-            <rect x="60" y="70" width="165" height="200" rx="3" fill="rgba(74,138,244,0.03)" stroke="rgba(74,138,244,0.15)" stroke-width="1"/>
-            <!-- LENR cell array (simplified) -->
-            <rect x="75" y="90" width="56" height="72" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
-            <rect x="75" y="172" width="56" height="72" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
-            <rect x="145" y="90" width="56" height="72" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
-            <rect x="145" y="172" width="56" height="72" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
-            <!-- Glow center dots -->
-            <circle cx="103" cy="126" r="3" fill="#4A8AF4" opacity="0.3"/>
-            <circle cx="103" cy="208" r="3" fill="#4A8AF4" opacity="0.3"/>
-            <circle cx="173" cy="126" r="3" fill="#4A8AF4" opacity="0.3"/>
-            <circle cx="173" cy="208" r="3" fill="#4A8AF4" opacity="0.3"/>
-            <text x="142" y="286" fill="#4A8AF4" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" opacity="0.6">ENG8 × 24</text>
-          </g>
-
-          <!-- Zone 2: Power Electronics + VAWT input -->
-          <g id="zone-power" class="zone-group" data-zone="power" style="cursor:pointer">
-            <rect x="265" y="70" width="165" height="200" rx="3" fill="rgba(74,138,244,0.03)" stroke="rgba(74,138,244,0.15)" stroke-width="1"/>
-            <!-- Inverter blocks -->
-            <rect x="280" y="90" width="130" height="44" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
-            <text x="345" y="117" fill="#666" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">INVERTERS</text>
-            <!-- Jullian Perry switching -->
-            <rect x="280" y="148" width="130" height="44" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
-            <text x="345" y="175" fill="#666" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">JP SWITCHING</text>
-            <!-- HHO system -->
-            <rect x="280" y="206" width="130" height="44" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
-            <text x="345" y="233" fill="#666" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">HHO PLASMA</text>
-            <text x="347" y="286" fill="#4A8AF4" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" opacity="0.6">MANAGEMENT</text>
-          </g>
-
-          <!-- Zone 3: Energy Storage -->
-          <g id="zone-storage" class="zone-group" data-zone="storage" style="cursor:pointer">
-            <rect x="470" y="70" width="165" height="200" rx="3" fill="rgba(74,138,244,0.03)" stroke="rgba(74,138,244,0.15)" stroke-width="1"/>
-            <!-- Battery bank -->
-            <rect x="485" y="90" width="130" height="100" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
-            <!-- Battery cells simplified -->
-            <line x1="510" y1="95" x2="510" y2="185" stroke="#4A8AF4" stroke-width="0.5" opacity="0.2"/>
-            <line x1="535" y1="95" x2="535" y2="185" stroke="#4A8AF4" stroke-width="0.5" opacity="0.2"/>
-            <line x1="560" y1="95" x2="560" y2="185" stroke="#4A8AF4" stroke-width="0.5" opacity="0.2"/>
-            <line x1="585" y1="95" x2="585" y2="185" stroke="#4A8AF4" stroke-width="0.5" opacity="0.2"/>
-            <text x="550" y="145" fill="#666" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">GRAPHENE BANK</text>
-            <!-- Electret -->
-            <rect x="485" y="204" width="130" height="44" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
-            <text x="550" y="231" fill="#666" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">ELECTRET TOP-OFF</text>
-            <text x="552" y="286" fill="#4A8AF4" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" opacity="0.6">STORAGE</text>
-          </g>
-
-          <!-- Zone 4: Thermal & Control -->
-          <g id="zone-control" class="zone-group" data-zone="control" style="cursor:pointer">
-            <rect x="675" y="70" width="165" height="200" rx="3" fill="rgba(74,138,244,0.03)" stroke="rgba(74,138,244,0.15)" stroke-width="1"/>
-            <!-- Thermal management -->
-            <rect x="690" y="90" width="130" height="72" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
-            <text x="755" y="131" fill="#666" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">THERMAL MGMT</text>
-            <!-- AI Control -->
-            <rect x="690" y="176" width="130" height="72" rx="2" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
-            <circle cx="755" cy="202" r="12" fill="none" stroke="#4A8AF4" stroke-width="0.8" opacity="0.4"/>
-            <text x="755" y="206" fill="#4A8AF4" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle" opacity="0.6">AI</text>
-            <text x="755" y="231" fill="#666" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">SMART GRID</text>
-            <text x="757" y="286" fill="#4A8AF4" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" opacity="0.6">CONTROL</text>
-          </g>
-
-          <!-- Flow arrows (primary power) -->
-          <defs>
-            <marker id="arrowBlue" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto">
-              <path d="M0,0 L6,2 L0,4" fill="#4A8AF4" opacity="0.5"/>
-            </marker>
-          </defs>
-          <line x1="230" y1="170" x2="260" y2="170" stroke="#4A8AF4" stroke-width="1" opacity="0.3" marker-end="url(#arrowBlue)"/>
-          <line x1="435" y1="170" x2="465" y2="170" stroke="#4A8AF4" stroke-width="1" opacity="0.3" marker-end="url(#arrowBlue)"/>
-          <line x1="640" y1="170" x2="670" y2="170" stroke="#4A8AF4" stroke-width="1" opacity="0.3" marker-end="url(#arrowBlue)"/>
-
-          <!-- Output arrow -->
-          <line x1="845" y1="170" x2="885" y2="170" stroke="#4A8AF4" stroke-width="1.5" opacity="0.6" marker-end="url(#arrowBlue)"/>
-          <text x="893" y="165" fill="#4A8AF4" font-family="JetBrains Mono, monospace" font-size="10" opacity="0.8">1 MW</text>
-          <text x="893" y="178" fill="#666" font-family="JetBrains Mono, monospace" font-size="8">AC OUT</text>
-
-          <!-- VAWT external input -->
-          <text x="20" y="100" fill="#666" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="end" transform="rotate(-90, 20, 100)">VAWT</text>
-          <line x1="35" y1="80" x2="55" y2="80" stroke="#4A8AF4" stroke-width="1" opacity="0.3" marker-end="url(#arrowBlue)"/>
-        </svg>
-      </div>
-
-      <!-- Info bar — subsystem selector -->
-      <div class="system-info-bar" id="systemInfoBar">
-        <div class="system-info-cell active" data-zone="lenr" onclick="selectZone('lenr')">
-          <div class="label">Primary Source</div>
-          <div class="value">ENG8 LENR</div>
-        </div>
-        <div class="system-info-cell" data-zone="power" onclick="selectZone('power')">
-          <div class="label">Power Management</div>
-          <div class="value">JP Switching</div>
-        </div>
-        <div class="system-info-cell" data-zone="storage" onclick="selectZone('storage')">
-          <div class="label">Energy Storage</div>
-          <div class="value">Graphene</div>
-        </div>
-        <div class="system-info-cell" data-zone="control" onclick="selectZone('control')">
-          <div class="label">Intelligence</div>
-          <div class="value">AI Grid</div>
-        </div>
-      </div>
-
-      <!-- Detail panels (one per zone) -->
-      <div class="component-detail visible" id="detail-lenr">
-        <h4>ENG8 Catalyzed Fusion (LENR)</h4>
-        <p>The EnergiCell — a catalyzed fusion reactor producing COP 5–10 thermal output at €15/MWh. 24 cells per container deliver 2 MW thermal, converted to electrical via integrated Rankine micro-cycle. Self-powering validated October 2024. US patent granted April 2025.</p>
-        <div class="component-specs">
-          <div class="component-spec">
-            <div class="label">COP (Thermal)</div>
-            <div class="value">5–10×</div>
+        <div class="stat-row">
+          <div class="stat-item reveal">
+            <div class="stat-val">1<span class="unit">MW</span></div>
+            <div class="stat-label">Output per container</div>
           </div>
-          <div class="component-spec">
-            <div class="label">Cost</div>
-            <div class="value">€15/MWh</div>
+          <div class="stat-item reveal">
+            <div class="stat-val">6</div>
+            <div class="stat-label">Converging technologies</div>
           </div>
-          <div class="component-spec">
-            <div class="label">Cells / Container</div>
-            <div class="value">24</div>
+          <div class="stat-item reveal">
+            <div class="stat-val">90<span class="unit">d</span></div>
+            <div class="stat-label">Deployment timeline</div>
           </div>
-          <div class="component-spec">
-            <div class="label">Thermal Output</div>
-            <div class="value">2 MW</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="component-detail" id="detail-power">
-        <h4>Jullian Perry Battery Switching & HHO Plasma</h4>
-        <p>Dynamic switching technology that optimizes power distribution across the system — reducing heat waste, extending battery cycle life, and multiplying effective output. Paired with an on-demand HHO plasma generator that serves as both ignition source and reactant-stream conditioner. No stored hydrogen.</p>
-        <div class="component-specs">
-          <div class="component-spec">
-            <div class="label">Function</div>
-            <div class="value">Dynamic switching</div>
-          </div>
-          <div class="component-spec">
-            <div class="label">Heat Reduction</div>
-            <div class="value">Significant</div>
-          </div>
-          <div class="component-spec">
-            <div class="label">HHO Storage</div>
-            <div class="value">None (on-demand)</div>
-          </div>
-          <div class="component-spec">
-            <div class="label">Validation</div>
-            <div class="value">McMaster Protocol</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="component-detail" id="detail-storage">
-        <h4>Graphene Battery Bank & Electret Top-Off</h4>
-        <p>High energy-density graphene batteries providing fast charge/discharge, long cycle life, and thermal stability in a non-flammable package. Supplemented by an electret energy-harvesting layer — a solid-state system using quasi-permanent dielectric polarization to continuously top off storage.</p>
-        <div class="component-specs">
-          <div class="component-spec">
-            <div class="label">Chemistry</div>
-            <div class="value">Graphene</div>
-          </div>
-          <div class="component-spec">
-            <div class="label">Flammability</div>
-            <div class="value">Non-flammable</div>
-          </div>
-          <div class="component-spec">
-            <div class="label">Cycle Life</div>
-            <div class="value">Extended</div>
-          </div>
-          <div class="component-spec">
-            <div class="label">Top-Off</div>
-            <div class="value">Electret (solid-state)</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="component-detail" id="detail-control">
-        <h4>AI Smart Grid Control & Thermal Management</h4>
-        <p>Machine-learning load balancing with real-time monitoring, predictive optimization, remote telemetry, and autonomous operation. The thermal management subsystem maintains optimal operating temperatures across all components from -20°C to 50°C ambient.</p>
-        <div class="component-specs">
-          <div class="component-spec">
-            <div class="label">Monitoring</div>
-            <div class="value">Real-time telemetry</div>
-          </div>
-          <div class="component-spec">
-            <div class="label">Operation</div>
-            <div class="value">Autonomous</div>
-          </div>
-          <div class="component-spec">
-            <div class="label">Temp Range</div>
-            <div class="value">-20°C to 50°C</div>
-          </div>
-          <div class="component-spec">
-            <div class="label">Optimization</div>
-            <div class="value">Predictive ML</div>
+          <div class="stat-item reveal">
+            <div class="stat-val">24/7</div>
+            <div class="stat-label">Continuous operation</div>
           </div>
         </div>
       </div>
@@ -1162,462 +752,1308 @@ footer {
   </div>
 </section>
 
-<!-- ════════════════════════════════════════════════════════════════════
-     04 — MARKETS + DEPLOYMENT CALCULATOR
-     ════════════════════════════════════════════════════════════════════ -->
-<hr class="section-rule">
-<section class="section" id="markets">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="label">The Opportunity</span>
-      <span class="section-number">04 / 06</span>
-    </div>
-    <div class="editorial reveal">
-      <div>
-        <h2 class="display-md">Four markets.<br>One platform.</h2>
-      </div>
-      <div>
-        <p class="body-lg">
-          Every market shares the same need: reliable megawatt-scale power
-          independent of grid infrastructure. The 1 MW Power Pack serves each
-          with the same hardware, differentiated only by commercial terms.
-        </p>
-      </div>
+<!-- ═══════════════════════════════════════════════════════════
+     02 — TECHNOLOGY CONVERGENCE (3D Visualization)
+     ═══════════════════════════════════════════════════════════ -->
+<div class="rule"></div>
+<section id="tech-section" class="section-block">
+  <div class="s-container">
+    <div class="section-num reveal">02</div>
+    <div class="section-label reveal">Technology Platform</div>
+    <h2 class="section-title reveal">Six technologies.<br><em>One system.</em></h2>
+    <p class="section-body reveal">Each technology operates independently but integrates into a single orchestrated power system — enabling redundancy, efficiency, and resilience no single source can achieve alone.</p>
+
+    <div id="tech-canvas-wrap">
+      <canvas id="tech-canvas"></canvas>
+      <div class="tech-label-overlay" id="tech-labels"></div>
     </div>
 
-    <div class="markets-grid reveal">
-      <div class="market-card">
-        <svg class="market-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
-          <rect x="4" y="8" width="24" height="18" rx="2"/>
-          <line x1="16" y1="8" x2="16" y2="2"/>
-          <circle cx="16" cy="2" r="1.5"/>
-          <line x1="8" y1="14" x2="24" y2="14" opacity="0.3"/>
-          <line x1="8" y1="18" x2="24" y2="18" opacity="0.3"/>
-          <line x1="8" y1="22" x2="24" y2="22" opacity="0.3"/>
-        </svg>
-        <h4>AI Data Centers</h4>
-        <p>Behind-the-meter power for hyperscale compute. Eliminates grid interconnection queues and delivers fixed-cost energy at scale.</p>
+    <div class="tech-cards">
+      <div class="tech-card reveal" data-tech="0">
+        <div class="tc-icon">☀️</div>
+        <div class="tc-name">Solar Array</div>
+        <div class="tc-desc">Deployable high-efficiency photovoltaic panels with tracking mounts</div>
+        <div class="tc-power">350 kW peak capacity</div>
       </div>
-      <div class="market-card">
-        <svg class="market-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
-          <path d="M16 4 L4 28 L28 28 Z"/>
-          <line x1="10" y1="20" x2="22" y2="20" opacity="0.3"/>
-          <circle cx="16" cy="14" r="2"/>
-        </svg>
-        <h4>Industrial & Mining</h4>
-        <p>Replaces diesel generation at remote extraction sites. Eliminates fuel logistics and reduces operating cost by 40–60%.</p>
+      <div class="tech-card reveal" data-tech="1">
+        <div class="tc-icon">🔋</div>
+        <div class="tc-name">Battery Storage</div>
+        <div class="tc-desc">Lithium iron phosphate battery system for load balancing and overnight power</div>
+        <div class="tc-power">500 kWh storage</div>
       </div>
-      <div class="market-card">
-        <svg class="market-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
-          <circle cx="16" cy="16" r="12"/>
-          <path d="M16 4 A12 12 0 0 1 28 16" stroke-width="2"/>
-          <line x1="16" y1="16" x2="16" y2="8"/>
-          <line x1="16" y1="16" x2="22" y2="16"/>
-        </svg>
-        <h4>Emergency Response</h4>
-        <p>Air-portable via helicopter sling load. Four-hour staging from warehouse to crisis zone. Serves FEMA, Red Cross, UNHCR scenarios.</p>
+      <div class="tech-card reveal" data-tech="2">
+        <div class="tc-icon">💨</div>
+        <div class="tc-name">Wind Turbine</div>
+        <div class="tc-desc">Compact vertical-axis wind turbines engineered for variable conditions</div>
+        <div class="tc-power">150 kW capacity</div>
       </div>
-      <div class="market-card">
-        <svg class="market-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
-          <rect x="6" y="6" width="20" height="20" rx="1"/>
-          <line x1="6" y1="12" x2="26" y2="12" opacity="0.5"/>
-          <path d="M11 18 L15 22 L21 14" stroke-width="1.5"/>
-        </svg>
-        <h4>Military & Defense</h4>
-        <p>Forward operating bases and expeditionary headquarters. Eliminates JP-8 fuel resupply convoys in contested logistics environments.</p>
+      <div class="tech-card reveal" data-tech="3">
+        <div class="tc-icon">⚡</div>
+        <div class="tc-name">Hydrogen Fuel Cell</div>
+        <div class="tc-desc">PEM fuel cells with integrated electrolyzer for on-site hydrogen production</div>
+        <div class="tc-power">200 kW continuous</div>
+      </div>
+      <div class="tech-card reveal" data-tech="4">
+        <div class="tc-icon">🌡️</div>
+        <div class="tc-name">Thermal Recovery</div>
+        <div class="tc-desc">Waste heat capture from all generation sources, converted to supplemental power</div>
+        <div class="tc-power">100 kW recovered</div>
+      </div>
+      <div class="tech-card reveal" data-tech="5">
+        <div class="tc-icon">🧠</div>
+        <div class="tc-name">AI Controller</div>
+        <div class="tc-desc">Machine learning-driven energy management, predictive dispatch, and autonomous optimization</div>
+        <div class="tc-power">Real-time orchestration</div>
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- Deployment Calculator -->
-    <div class="calc-wrap reveal" id="calculator">
-      <div class="calc-header">
-        <div>
-          <span class="label">Deployment Calculator</span>
+<!-- ═══════════════════════════════════════════════════════════
+     03 — CONTAINER SYSTEM (3D Model)
+     ═══════════════════════════════════════════════════════════ -->
+<div class="rule"></div>
+<section id="container-section" class="section-block">
+  <div class="s-container">
+    <div class="section-num reveal">03</div>
+    <div class="section-label reveal">The System</div>
+    <h2 class="section-title reveal">Complete power plant.<br><em>In a box.</em></h2>
+    <p class="section-body reveal">A standard 40-foot ISO shipping container, engineered to house a fully integrated 1 MW power generation system. Deploy anywhere a container can travel.</p>
+
+    <div id="container-canvas-wrap">
+      <canvas id="container-canvas"></canvas>
+    </div>
+
+    <div class="container-specs">
+      <div class="spec-item reveal">
+        <div class="spec-val">40</div>
+        <div class="spec-unit">FT</div>
+        <div class="spec-name">ISO Container</div>
+      </div>
+      <div class="spec-item reveal">
+        <div class="spec-val">1.0</div>
+        <div class="spec-unit">MW</div>
+        <div class="spec-name">Peak Output</div>
+      </div>
+      <div class="spec-item reveal">
+        <div class="spec-val">&lt;90</div>
+        <div class="spec-unit">DAYS</div>
+        <div class="spec-name">To Deployment</div>
+      </div>
+      <div class="spec-item reveal">
+        <div class="spec-val">25</div>
+        <div class="spec-unit">YRS</div>
+        <div class="spec-name">System Lifespan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     04 — DEPLOYMENT AT SCALE
+     ═══════════════════════════════════════════════════════════ -->
+<div class="rule"></div>
+<section id="deploy-section" class="section-block">
+  <div class="s-container">
+    <div class="section-num reveal">04</div>
+    <div class="section-label reveal">Scale</div>
+    <h2 class="section-title reveal">From one container<br><em>to a gigawatt.</em></h2>
+    <p class="section-body reveal">Modular by design. Each container is independent, yet networked. Scale linearly from a single site to a distributed power fleet.</p>
+
+    <div class="calc-wrap reveal">
+      <div class="calc-slider-row">
+        <label>Containers deployed</label>
+        <input type="range" id="calc-range" min="1" max="1100" value="50">
+        <div class="calc-output" id="calc-count">50</div>
+      </div>
+      <div class="calc-metrics">
+        <div class="calc-metric">
+          <div class="cm-val" id="cm-power">50 MW</div>
+          <div class="cm-label">Total Capacity</div>
         </div>
-        <span class="section-number">Interactive</span>
-      </div>
-      <div class="calc-body">
-        <div class="calc-slider-row">
-          <div class="calc-slider-label">
-            <span class="label">Fleet Size</span>
-            <div>
-              <span class="calc-slider-value" id="calcUnits">1</span>
-              <span class="calc-slider-unit" id="calcUnitLabel">container</span>
-            </div>
-          </div>
-          <input type="range" id="calcSlider" min="1" max="1100" value="1" step="1">
+        <div class="calc-metric">
+          <div class="cm-val" id="cm-homes">37,500</div>
+          <div class="cm-label">Homes Powered</div>
         </div>
-
-        <div class="calc-outputs" id="calcOutputs">
-          <div class="calc-output">
-            <div class="label">Total Capacity</div>
-            <div class="value" id="calcMW">1 MW</div>
-            <div class="sub">Continuous output</div>
-          </div>
-          <div class="calc-output">
-            <div class="label">Annual Revenue</div>
-            <div class="value" id="calcRevenue">$1.1M</div>
-            <div class="sub">At $35–50/MWh PPA</div>
-          </div>
-          <div class="calc-output">
-            <div class="label">Carbon Offset</div>
-            <div class="value" id="calcCarbon">4,380 t</div>
-            <div class="sub">CO₂e avoided / year</div>
-          </div>
-          <div class="calc-output">
-            <div class="label">Diesel Replaced</div>
-            <div class="value" id="calcDiesel">1.6M L</div>
-            <div class="sub">Litres / year</div>
-          </div>
+        <div class="calc-metric">
+          <div class="cm-val" id="cm-co2">89,000</div>
+          <div class="cm-label">Tons CO₂ Avoided / yr</div>
+        </div>
+        <div class="calc-metric">
+          <div class="cm-val" id="cm-revenue">$73M</div>
+          <div class="cm-label">Projected Annual Revenue</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ════════════════════════════════════════════════════════════════════
-     05 — COMMERCIAL MODEL
-     ════════════════════════════════════════════════════════════════════ -->
-<hr class="section-rule">
-<section class="section" id="commercial">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="label">Commercial Model</span>
-      <span class="section-number">05 / 06</span>
-    </div>
-    <div class="editorial reveal">
-      <div>
-        <h2 class="display-md">Three pathways<br><em>to deployment.</em></h2>
-      </div>
-      <div>
-        <p class="body-lg">
-          Every engagement begins with a 90-day pilot. Zero setup cost,
-          $45/MWh delivered, walk-or-roll at the end. Conversion to a long-term
-          PPA or EaaS contract follows proven performance.
-        </p>
-      </div>
-    </div>
+<!-- ═══════════════════════════════════════════════════════════
+     05 — CAPITAL
+     ═══════════════════════════════════════════════════════════ -->
+<div class="rule"></div>
+<section id="capital-section" class="section-block">
+  <div class="s-container">
+    <div class="section-num reveal">05</div>
+    <div class="section-label reveal">Capital Strategy</div>
+    <h2 class="section-title reveal">Phased capital.<br><em>De-risked milestones.</em></h2>
+    <p class="section-body reveal">Each funding phase unlocks the next stage of development and deployment, with clear deliverables tied to capital deployment.</p>
 
-    <div class="commercial-grid reveal">
-      <div class="commercial-card">
-        <div class="tag">Entry Point</div>
-        <h4 style="margin-top: 20px;">Pilot Program</h4>
-        <div class="price">$45/MWh · 90 days</div>
-        <p>Zero setup cost. Full operational support. Performance data shared transparently. Walk or roll at day 90.</p>
+    <div class="capital-ladder reveal">
+      <div class="capital-row header">
+        <span>Phase</span>
+        <span>Milestone</span>
+        <span>Raise</span>
+        <span>Use</span>
       </div>
-      <div class="commercial-card">
-        <h4>Power Purchase Agreement</h4>
-        <div class="price">$35–50/MWh · 10–20 years</div>
-        <p>Fixed-rate energy. CPI-collared escalator. Take-or-pay at 70% capacity. Predictable cost for the life of the asset.</p>
+      <div class="capital-row">
+        <span class="cr-phase">Seed</span>
+        <span class="cr-desc">Engineering validation & first prototype</span>
+        <span class="cr-amount">$2.5M</span>
+        <span class="cr-use">R&D, IP, Team</span>
       </div>
-      <div class="commercial-card">
-        <h4>Energy-as-a-Service</h4>
-        <div class="price">$95K–135K/MW/month · 3–10 years</div>
-        <p>Full O&M included. Four-hour response SLA. No capital outlay. The simplest path to reliable off-grid power.</p>
+      <div class="capital-row">
+        <span class="cr-phase">Series A</span>
+        <span class="cr-desc">First 10 production units & pilot deployments</span>
+        <span class="cr-amount">$15M</span>
+        <span class="cr-use">Manufacturing, Pilots</span>
+      </div>
+      <div class="capital-row">
+        <span class="cr-phase">Series B</span>
+        <span class="cr-desc">Scale to 100 units & establish supply chain</span>
+        <span class="cr-amount">$50M</span>
+        <span class="cr-use">Scale, Operations</span>
+      </div>
+      <div class="capital-row">
+        <span class="cr-phase">Growth</span>
+        <span class="cr-desc">Global deployment & fleet financing facility</span>
+        <span class="cr-amount">$200M+</span>
+        <span class="cr-use">Fleet, Global Ops</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ════════════════════════════════════════════════════════════════════
-     06 — CAPITAL STRUCTURE
-     ════════════════════════════════════════════════════════════════════ -->
-<hr class="section-rule">
-<section class="section" id="capital">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="label">Capital Structure</span>
-      <span class="section-number">06 / 06</span>
-    </div>
-    <div class="editorial reveal" style="margin-bottom: 20px;">
-      <div>
-        <h2 class="display-md">Staged deployment.<br><em>Staged capital.</em></h2>
-      </div>
-      <div>
-        <p class="body-lg">
-          Each tier is gated by the prior tier's technical and commercial milestones.
-          Capital deploys only when the preceding stage has de-risked the next.
-        </p>
-      </div>
-    </div>
-
-    <table class="capital-table reveal">
-      <thead>
-        <tr>
-          <th style="width: 25%;">Tier</th>
-          <th style="width: 18%;">Amount</th>
-          <th style="width: 40%;">Milestone</th>
-          <th style="width: 17%;">Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="tier-name">Seed Tier I</td>
-          <td class="tier-amount">$10M</td>
-          <td class="tier-desc">Prove the unit. Container Mk.I FOAK build, validation runs, UL/CE certification.</td>
-          <td class="tier-status status-active">Active</td>
-        </tr>
-        <tr>
-          <td class="tier-name">Series A Tier II</td>
-          <td class="tier-amount">$100M</td>
-          <td class="tier-desc">Scale the line. One-per-week manufacturing, two pilot deployments live, 200 MW/yr commercial capacity.</td>
-          <td class="tier-status status-upcoming">Upcoming</td>
-        </tr>
-        <tr>
-          <td class="tier-name">Tranche 2</td>
-          <td class="tier-amount">$256M</td>
-          <td class="tier-desc">Scale the fleet. 100-container delivery commitment against confirmed offtake agreements.</td>
-          <td class="tier-status status-upcoming">Upcoming</td>
-        </tr>
-        <tr>
-          <td class="tier-name">Tranche 3</td>
-          <td class="tier-amount">$1.1B</td>
-          <td class="tier-desc">Cross the chasm. 1 GW fleet deployment across multiple verticals. Listing pathway.</td>
-          <td class="tier-status status-upcoming">Upcoming</td>
-        </tr>
-      </tbody>
-    </table>
+<!-- ═══════════════════════════════════════════════════════════
+     06 — CTA
+     ═══════════════════════════════════════════════════════════ -->
+<div class="rule"></div>
+<section id="cta-section">
+  <div class="s-container">
+    <div class="section-num reveal">06</div>
+    <h2 class="cta-title reveal">The future of energy<br>is <em>containerized.</em></h2>
+    <p class="cta-body reveal">We're building the infrastructure layer for a decentralized energy future. If you share this vision, we'd like to speak with you.</p>
+    <a href="mailto:info@unifyenergy.com" class="cta-btn reveal">Start a Conversation</a>
   </div>
 </section>
 
-<!-- ════════════════════════════════════════════════════════════════════
-     CLOSE / CONTACT
-     ════════════════════════════════════════════════════════════════════ -->
-<hr class="section-rule">
-<section class="close-section" id="contact">
-  <div class="container">
-    <div class="reveal">
-      <p class="label" style="margin-bottom: 24px;">Private Placement</p>
-      <h2 class="display-lg"><em>Speak with us.</em></h2>
-      <p class="body-lg" style="margin: 24px auto 0; text-align: center; max-width: 420px;">
-        For qualified investors and strategic partners seeking
-        access to the Unify Energy opportunity.
-      </p>
-      <a href="mailto:caleb@darkhorse-ventures.com" class="close-cta">
-        Request a Meeting
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════════════════════════════════
-     FOOTER
-     ════════════════════════════════════════════════════════════════════ -->
+<!-- FOOTER -->
 <footer>
-  <div class="footer-inner">
-    <div class="footer-left">
-      © 2026 Unify Energy LLC · Delaware
-    </div>
-    <div class="footer-right">
-      <a href="mailto:caleb@darkhorse-ventures.com">Contact</a>
-      <a href="mailto:adil@darkhorse-ventures.com">Investor Relations</a>
-    </div>
+  <div class="f-left">© 2026 Unify Energy LLC. All rights reserved.</div>
+  <div class="f-right">
+    <a href="mailto:info@unifyenergy.com">Contact</a>
   </div>
 </footer>
 
-<!-- ════════════════════════════════════════════════════════════════════
-     SCRIPTS
-     ════════════════════════════════════════════════════════════════════ -->
-<script>
-// ── Hero canvas — subtle ambient field ──────────────────────────────
-(function() {
-  const canvas = document.getElementById('heroCanvas');
-  const ctx = canvas.getContext('2d');
-  let w, h, particles = [], animId;
+<!-- ═══════════════════════════════════════════════════════════════════
+     SCRIPTS — Three.js, GSAP, all 3D scenes
+     ═══════════════════════════════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
-  function resize() {
-    w = canvas.width = canvas.offsetWidth * (window.devicePixelRatio || 1);
-    h = canvas.height = canvas.offsetHeight * (window.devicePixelRatio || 1);
-    ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+gsap.registerPlugin(ScrollTrigger);
+
+// ═══════════════════════════════════════════════════════════
+// LOADER
+// ═══════════════════════════════════════════════════════════
+let loadProgress = 0;
+const loadBar = document.getElementById('load-bar');
+const loadPct = document.getElementById('load-pct');
+const loader = document.getElementById('loader');
+
+function updateLoad(p) {
+  loadProgress = Math.min(p, 100);
+  loadBar.style.width = loadProgress + '%';
+  loadPct.textContent = Math.round(loadProgress) + '%';
+  if (loadProgress >= 100) {
+    setTimeout(() => {
+      loader.classList.add('hidden');
+      animateHeroEntry();
+    }, 400);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// 1. GLOBAL PARTICLE BACKGROUND (WebGL)
+// ═══════════════════════════════════════════════════════════
+(function initBgParticles() {
+  const canvas = document.getElementById('bg-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.z = 50;
+
+  // Create particles
+  const count = 2000;
+  const positions = new Float32Array(count * 3);
+  const velocities = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    positions[i * 3] = (Math.random() - 0.5) * 100;
+    positions[i * 3 + 1] = (Math.random() - 0.5) * 100;
+    positions[i * 3 + 2] = (Math.random() - 0.5) * 60;
+    velocities[i * 3] = (Math.random() - 0.5) * 0.01;
+    velocities[i * 3 + 1] = (Math.random() - 0.5) * 0.01;
+    velocities[i * 3 + 2] = (Math.random() - 0.5) * 0.005;
   }
 
-  function init() {
-    resize();
-    particles = [];
-    const count = Math.min(60, Math.floor(w * h / 25000));
-    for (let i = 0; i < count; i++) {
-      particles.push({
-        x: Math.random() * (w / (window.devicePixelRatio || 1)),
-        y: Math.random() * (h / (window.devicePixelRatio || 1)),
-        vx: (Math.random() - 0.5) * 0.15,
-        vy: (Math.random() - 0.5) * 0.15,
-        r: Math.random() * 1.2 + 0.3,
-        opacity: Math.random() * 0.15 + 0.03
-      });
-    }
-  }
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
-  function draw() {
-    const rw = w / (window.devicePixelRatio || 1);
-    const rh = h / (window.devicePixelRatio || 1);
-    ctx.clearRect(0, 0, rw, rh);
+  const mat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: {
+      uTime: { value: 0 },
+      uScroll: { value: 0 },
+      uColor: { value: new THREE.Color(0x4A8AF4) }
+    },
+    vertexShader: `
+      uniform float uTime;
+      uniform float uScroll;
+      varying float vAlpha;
+      void main() {
+        vec3 pos = position;
+        pos.y += sin(uTime * 0.3 + position.x * 0.5) * 0.5;
+        pos.x += cos(uTime * 0.2 + position.z * 0.3) * 0.3;
+        pos.y -= uScroll * 0.02;
 
-    // Draw particles
-    for (const p of particles) {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.x < -10) p.x = rw + 10;
-      if (p.x > rw + 10) p.x = -10;
-      if (p.y < -10) p.y = rh + 10;
-      if (p.y > rh + 10) p.y = -10;
+        vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+        gl_PointSize = (2.0 + sin(uTime + position.x) * 1.0) * (300.0 / -mvPos.z);
+        gl_Position = projectionMatrix * mvPos;
 
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(74, 138, 244, ${p.opacity})`;
-      ctx.fill();
-    }
-
-    // Draw connections
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 120) {
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(74, 138, 244, ${0.03 * (1 - dist / 120)})`;
-          ctx.lineWidth = 0.5;
-          ctx.stroke();
-        }
+        vAlpha = 0.15 + 0.15 * sin(uTime * 0.5 + position.y * 0.3);
       }
-    }
+    `,
+    fragmentShader: `
+      uniform vec3 uColor;
+      varying float vAlpha;
+      void main() {
+        float d = length(gl_PointCoord - 0.5);
+        if (d > 0.5) discard;
+        float alpha = smoothstep(0.5, 0.0, d) * vAlpha;
+        gl_FragColor = vec4(uColor, alpha);
+      }
+    `
+  });
 
-    animId = requestAnimationFrame(draw);
-  }
+  const points = new THREE.Points(geom, mat);
+  scene.add(points);
 
-  // Respect reduced motion
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    init();
-    draw();
-    window.addEventListener('resize', () => { resize(); });
+  window.addEventListener('resize', () => {
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+  });
+
+  function animate(time) {
+    requestAnimationFrame(animate);
+    mat.uniforms.uTime.value = time * 0.001;
+    mat.uniforms.uScroll.value = window.scrollY;
+    renderer.render(scene, camera);
   }
+  animate(0);
+  updateLoad(20);
 })();
 
-// ── Navigation scroll state ─────────────────────────────────────────
-const nav = document.getElementById('nav');
-let lastScroll = 0;
-window.addEventListener('scroll', () => {
-  const y = window.scrollY;
-  if (y > 80) {
-    nav.classList.add('scrolled');
-  } else {
-    nav.classList.remove('scrolled');
-  }
-  lastScroll = y;
-}, { passive: true });
+// ═══════════════════════════════════════════════════════════
+// 2. HERO — 3D Energy Sphere with Atmosphere + Shader
+// ═══════════════════════════════════════════════════════════
+(function initHero() {
+  const canvas = document.getElementById('hero-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
 
-// ── Scroll reveal ───────────────────────────────────────────────────
-const reveals = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(15, window.innerWidth / window.innerHeight, 0.1, 10000);
+  camera.position.set(0, 0, 280);
+
+  // Energy Sphere — core
+  const sphereGeom = new THREE.IcosahedronGeometry(30, 64);
+  const sphereMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uColor1: { value: new THREE.Color(0x0A1628) },
+      uColor2: { value: new THREE.Color(0x4A8AF4) },
+      uColor3: { value: new THREE.Color(0x1a3a6a) }
+    },
+    vertexShader: `
+      uniform float uTime;
+      varying vec3 vNormal;
+      varying vec3 vPosition;
+      varying float vDisplacement;
+
+      // Simplex noise approximation
+      vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+      vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+      vec4 permute(vec4 x) { return mod289(((x*34.0)+1.0)*x); }
+      vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+
+      float snoise(vec3 v) {
+        const vec2 C = vec2(1.0/6.0, 1.0/3.0);
+        const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+        vec3 i = floor(v + dot(v, C.yyy));
+        vec3 x0 = v - i + dot(i, C.xxx);
+        vec3 g = step(x0.yzx, x0.xyz);
+        vec3 l = 1.0 - g;
+        vec3 i1 = min(g.xyz, l.zxy);
+        vec3 i2 = max(g.xyz, l.zxy);
+        vec3 x1 = x0 - i1 + C.xxx;
+        vec3 x2 = x0 - i2 + C.yyy;
+        vec3 x3 = x0 - D.yyy;
+        i = mod289(i);
+        vec4 p = permute(permute(permute(
+          i.z + vec4(0.0, i1.z, i2.z, 1.0))
+          + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+          + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+        float n_ = 0.142857142857;
+        vec3 ns = n_ * D.wyz - D.xzx;
+        vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+        vec4 x_ = floor(j * ns.z);
+        vec4 y_ = floor(j - 7.0 * x_);
+        vec4 x = x_ *ns.x + ns.yyyy;
+        vec4 y = y_ *ns.x + ns.yyyy;
+        vec4 h = 1.0 - abs(x) - abs(y);
+        vec4 b0 = vec4(x.xy, y.xy);
+        vec4 b1 = vec4(x.zw, y.zw);
+        vec4 s0 = floor(b0)*2.0 + 1.0;
+        vec4 s1 = floor(b1)*2.0 + 1.0;
+        vec4 sh = -step(h, vec4(0.0));
+        vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy;
+        vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww;
+        vec3 p0 = vec3(a0.xy, h.x);
+        vec3 p1 = vec3(a0.zw, h.y);
+        vec3 p2 = vec3(a1.xy, h.z);
+        vec3 p3 = vec3(a1.zw, h.w);
+        vec4 norm = taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+        p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+        vec4 m = max(0.6 - vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)), 0.0);
+        m = m * m;
+        return 42.0 * dot(m*m, vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+      }
+
+      void main() {
+        vNormal = normalize(normalMatrix * normal);
+
+        float noise = snoise(position * 0.04 + uTime * 0.15) * 3.5;
+        noise += snoise(position * 0.08 + uTime * 0.1) * 1.5;
+
+        vec3 newPos = position + normal * noise;
+        vDisplacement = noise;
+        vPosition = newPos;
+
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(newPos, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uColor1;
+      uniform vec3 uColor2;
+      uniform vec3 uColor3;
+      uniform float uTime;
+      varying vec3 vNormal;
+      varying vec3 vPosition;
+      varying float vDisplacement;
+
+      void main() {
+        float fresnel = pow(1.0 - abs(dot(vNormal, vec3(0.0, 0.0, 1.0))), 2.5);
+
+        vec3 baseColor = mix(uColor1, uColor3, smoothstep(-2.0, 2.0, vDisplacement));
+        vec3 color = mix(baseColor, uColor2, fresnel * 0.8);
+
+        // Energy pulses
+        float pulse = sin(vPosition.y * 0.3 + uTime * 2.0) * 0.5 + 0.5;
+        color += uColor2 * pulse * fresnel * 0.3;
+
+        float alpha = 0.85 + fresnel * 0.15;
+        gl_FragColor = vec4(color, alpha);
+      }
+    `,
+    transparent: true,
+    side: THREE.FrontSide
+  });
+
+  const sphere = new THREE.Mesh(sphereGeom, sphereMat);
+  scene.add(sphere);
+
+  // Atmosphere glow
+  const atmosGeom = new THREE.IcosahedronGeometry(36, 32);
+  const atmosMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uColor: { value: new THREE.Color(0x4A8AF4) }
+    },
+    vertexShader: `
+      varying vec3 vNormal;
+      void main() {
+        vNormal = normalize(normalMatrix * normal);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uColor;
+      uniform float uTime;
+      varying vec3 vNormal;
+      void main() {
+        float intensity = pow(dot(vNormal, vec3(0.0, 0.0, 1.0)) + 1.1, 2.0);
+        float pulse = 0.8 + 0.2 * sin(uTime * 1.5);
+        gl_FragColor = vec4(uColor, intensity * 0.12 * pulse);
+      }
+    `,
+    transparent: true,
+    side: THREE.BackSide,
+    depthWrite: false
+  });
+  const atmos = new THREE.Mesh(atmosGeom, atmosMat);
+  scene.add(atmos);
+
+  // Orbiting energy ring particles
+  const ringCount = 600;
+  const ringPositions = new Float32Array(ringCount * 3);
+  const ringSizes = new Float32Array(ringCount);
+  for (let i = 0; i < ringCount; i++) {
+    const angle = (i / ringCount) * Math.PI * 2;
+    const radius = 42 + (Math.random() - 0.5) * 8;
+    const yOff = (Math.random() - 0.5) * 4;
+    ringPositions[i * 3] = Math.cos(angle) * radius;
+    ringPositions[i * 3 + 1] = yOff;
+    ringPositions[i * 3 + 2] = Math.sin(angle) * radius;
+    ringSizes[i] = Math.random() * 2 + 0.5;
+  }
+  const ringGeom = new THREE.BufferGeometry();
+  ringGeom.setAttribute('position', new THREE.BufferAttribute(ringPositions, 3));
+  ringGeom.setAttribute('aSize', new THREE.BufferAttribute(ringSizes, 1));
+
+  const ringMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uColor: { value: new THREE.Color(0x4A8AF4) }
+    },
+    vertexShader: `
+      attribute float aSize;
+      uniform float uTime;
+      varying float vAlpha;
+      void main() {
+        vec3 pos = position;
+        float angle = atan(pos.z, pos.x) + uTime * 0.15;
+        float radius = length(pos.xz);
+        pos.x = cos(angle) * radius;
+        pos.z = sin(angle) * radius;
+        pos.y += sin(angle * 3.0 + uTime) * 1.5;
+
+        vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+        gl_PointSize = aSize * (300.0 / -mvPos.z);
+        gl_Position = projectionMatrix * mvPos;
+        vAlpha = 0.3 + 0.3 * sin(angle * 5.0 + uTime * 2.0);
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uColor;
+      varying float vAlpha;
+      void main() {
+        float d = length(gl_PointCoord - 0.5);
+        if (d > 0.5) discard;
+        float a = smoothstep(0.5, 0.0, d) * vAlpha;
+        gl_FragColor = vec4(uColor, a);
+      }
+    `,
+    transparent: true,
+    depthWrite: false
+  });
+  const ringParticles = new THREE.Points(ringGeom, ringMat);
+  ringParticles.rotation.x = Math.PI * 0.15;
+  scene.add(ringParticles);
+
+  // Second ring at different angle
+  const ring2 = ringParticles.clone();
+  ring2.rotation.x = -Math.PI * 0.25;
+  ring2.rotation.z = Math.PI * 0.3;
+  scene.add(ring2);
+
+  // Ambient light rays (volumetric-like lines)
+  const rayCount = 24;
+  for (let i = 0; i < rayCount; i++) {
+    const angle = (i / rayCount) * Math.PI * 2;
+    const length = 20 + Math.random() * 40;
+    const innerR = 32;
+    const points = [
+      new THREE.Vector3(Math.cos(angle) * innerR, (Math.random() - 0.5) * 10, Math.sin(angle) * innerR),
+      new THREE.Vector3(Math.cos(angle) * (innerR + length), (Math.random() - 0.5) * 20, Math.sin(angle) * (innerR + length))
+    ];
+    const lineGeom = new THREE.BufferGeometry().setFromPoints(points);
+    const lineMat = new THREE.LineBasicMaterial({
+      color: 0x4A8AF4,
+      transparent: true,
+      opacity: 0.04 + Math.random() * 0.04
+    });
+    const line = new THREE.Line(lineGeom, lineMat);
+    scene.add(line);
+  }
+
+  // Handle resize
+  function onResize() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', onResize);
+
+  // Scroll-driven camera animation
+  const heroTl = gsap.timeline({
+    scrollTrigger: {
+      trigger: '#hero',
+      start: 'top top',
+      end: 'bottom top',
+      scrub: 2,
     }
   });
-}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 
-reveals.forEach(el => revealObserver.observe(el));
+  heroTl
+    .to(camera.position, { z: 180, y: 30, duration: 1, ease: 'none' }, 0)
+    .to(sphere.rotation, { y: Math.PI * 0.5, duration: 1, ease: 'none' }, 0)
+    .to('#hero-overlay', { opacity: 0, y: -60, duration: 0.4, ease: 'none' }, 0.3)
+    .to('.scroll-indicator', { opacity: 0, duration: 0.2, ease: 'none' }, 0);
 
-// ── System interactive ──────────────────────────────────────────────
-function selectZone(zone) {
-  // Update cells
-  document.querySelectorAll('.system-info-cell').forEach(cell => {
-    cell.classList.toggle('active', cell.dataset.zone === zone);
+  // Render loop
+  function animate(time) {
+    requestAnimationFrame(animate);
+    const t = time * 0.001;
+    sphereMat.uniforms.uTime.value = t;
+    atmosMat.uniforms.uTime.value = t;
+    ringMat.uniforms.uTime.value = t;
+    sphere.rotation.y += 0.001;
+    sphere.rotation.x = Math.sin(t * 0.3) * 0.05;
+    renderer.render(scene, camera);
+  }
+  animate(0);
+  updateLoad(50);
+})();
+
+// ═══════════════════════════════════════════════════════════
+// 3. TECH SECTION — Orbiting hexagonal nodes
+// ═══════════════════════════════════════════════════════════
+(function initTechViz() {
+  const wrap = document.getElementById('tech-canvas-wrap');
+  const canvas = document.getElementById('tech-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  function getSize() {
+    return { w: wrap.clientWidth, h: wrap.clientHeight };
+  }
+  let sz = getSize();
+  renderer.setSize(sz.w, sz.h);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, sz.w / sz.h, 0.1, 500);
+  camera.position.set(0, 0, 60);
+
+  // Central hub
+  const hubGeom = new THREE.IcosahedronGeometry(4, 2);
+  const hubMat = new THREE.MeshBasicMaterial({
+    color: 0x4A8AF4,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.6
+  });
+  const hub = new THREE.Mesh(hubGeom, hubMat);
+  scene.add(hub);
+
+  // Inner glow
+  const glowGeom = new THREE.SphereGeometry(3.5, 32, 32);
+  const glowMat = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uColor: { value: new THREE.Color(0x4A8AF4) } },
+    vertexShader: `
+      varying vec3 vNormal;
+      void main() {
+        vNormal = normalize(normalMatrix * normal);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uColor;
+      uniform float uTime;
+      varying vec3 vNormal;
+      void main() {
+        float pulse = 0.5 + 0.5 * sin(uTime * 2.0);
+        float intensity = 0.3 + 0.2 * pulse;
+        float fresnel = pow(1.0 - abs(dot(vNormal, vec3(0,0,1))), 2.0);
+        gl_FragColor = vec4(uColor, intensity * fresnel);
+      }
+    `,
+    transparent: true,
+    depthWrite: false
+  });
+  scene.add(new THREE.Mesh(glowGeom, glowMat));
+
+  // Tech nodes
+  const techNames = ['Solar', 'Battery', 'Wind', 'H₂ Fuel Cell', 'Thermal', 'AI Control'];
+  const techColors = [0xFFD93D, 0x4ADE80, 0x67E8F9, 0xF472B6, 0xFB923C, 0xA78BFA];
+  const nodeGroup = new THREE.Group();
+  const nodes = [];
+
+  techNames.forEach((name, i) => {
+    const angle = (i / 6) * Math.PI * 2 - Math.PI / 2;
+    const radius = 22;
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+
+    // Node sphere
+    const nGeom = new THREE.IcosahedronGeometry(2.2, 1);
+    const nMat = new THREE.MeshBasicMaterial({
+      color: techColors[i],
+      wireframe: true,
+      transparent: true,
+      opacity: 0.7
+    });
+    const node = new THREE.Mesh(nGeom, nMat);
+    node.position.set(x, y, 0);
+    nodeGroup.add(node);
+    nodes.push(node);
+
+    // Connection line to center
+    const lineGeom = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(x, y, 0)
+    ]);
+    const lineMat = new THREE.LineBasicMaterial({
+      color: techColors[i],
+      transparent: true,
+      opacity: 0.15
+    });
+    nodeGroup.add(new THREE.Line(lineGeom, lineMat));
+
+    // Pulse particle along line
+    const pulseGeom = new THREE.SphereGeometry(0.4, 8, 8);
+    const pulseMat = new THREE.MeshBasicMaterial({
+      color: techColors[i],
+      transparent: true,
+      opacity: 0.8
+    });
+    const pulse = new THREE.Mesh(pulseGeom, pulseMat);
+    pulse.userData = { startX: 0, startY: 0, endX: x, endY: y, speed: 0.3 + Math.random() * 0.3, offset: Math.random() * Math.PI * 2 };
+    nodeGroup.add(pulse);
+    nodes.push(pulse);
   });
 
-  // Update detail panels
-  document.querySelectorAll('.component-detail').forEach(panel => {
-    panel.classList.remove('visible');
-  });
-  const detail = document.getElementById('detail-' + zone);
-  if (detail) detail.classList.add('visible');
+  scene.add(nodeGroup);
 
-  // Highlight SVG zone
-  document.querySelectorAll('.zone-group').forEach(g => {
-    const isActive = g.dataset.zone === zone;
-    g.querySelectorAll('rect, circle, line, text').forEach(el => {
-      if (el.tagName === 'rect' && el.getAttribute('width') === '165') {
-        // Zone background rect
-        el.setAttribute('fill', isActive ? 'rgba(74,138,244,0.08)' : 'rgba(74,138,244,0.03)');
-        el.setAttribute('stroke', isActive ? 'rgba(74,138,244,0.4)' : 'rgba(74,138,244,0.15)');
+  // Float labels in DOM
+  const labelsDiv = document.getElementById('tech-labels');
+  const floatLabels = techNames.map((name, i) => {
+    const el = document.createElement('div');
+    el.className = 'tech-float-label';
+    el.innerHTML = `<span class="dot"></span>${name}`;
+    labelsDiv.appendChild(el);
+    return el;
+  });
+
+  // Scroll-triggered visibility
+  ScrollTrigger.create({
+    trigger: '#tech-section',
+    start: 'top 60%',
+    onEnter: () => {
+      floatLabels.forEach((el, i) => {
+        setTimeout(() => el.classList.add('visible'), i * 150);
+      });
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    sz = getSize();
+    renderer.setSize(sz.w, sz.h);
+    camera.aspect = sz.w / sz.h;
+    camera.updateProjectionMatrix();
+  });
+
+  function animate(time) {
+    requestAnimationFrame(animate);
+    const t = time * 0.001;
+
+    hub.rotation.x = t * 0.3;
+    hub.rotation.y = t * 0.2;
+    glowMat.uniforms.uTime.value = t;
+    nodeGroup.rotation.z = Math.sin(t * 0.15) * 0.05;
+
+    // Animate nodes
+    for (let i = 0; i < 6; i++) {
+      const node = nodes[i * 2];
+      node.rotation.x = t * 0.5;
+      node.rotation.y = t * 0.3;
+
+      // Update float label positions
+      const projected = node.position.clone();
+      projected.applyMatrix4(nodeGroup.matrixWorld);
+      projected.project(camera);
+      const lx = (projected.x * 0.5 + 0.5) * sz.w;
+      const ly = (-projected.y * 0.5 + 0.5) * sz.h;
+      floatLabels[i].style.left = lx + 'px';
+      floatLabels[i].style.top = ly + 'px';
+    }
+
+    // Animate pulse particles
+    for (let i = 0; i < 6; i++) {
+      const pulse = nodes[i * 2 + 1];
+      const d = pulse.userData;
+      const progress = (Math.sin(t * d.speed + d.offset) * 0.5 + 0.5);
+      pulse.position.x = d.startX + (d.endX - d.startX) * progress;
+      pulse.position.y = d.startY + (d.endY - d.startY) * progress;
+      pulse.material.opacity = 0.3 + 0.5 * Math.sin(t * 3 + d.offset);
+    }
+
+    renderer.render(scene, camera);
+  }
+  animate(0);
+  updateLoad(70);
+})();
+
+// ═══════════════════════════════════════════════════════════
+// 4. CONTAINER — Detailed CAD-style cutaway with internal components
+// ═══════════════════════════════════════════════════════════
+(function initContainer() {
+  const wrap = document.getElementById('container-canvas-wrap');
+  const canvas = document.getElementById('container-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.4;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  function getSize() { return { w: wrap.clientWidth, h: wrap.clientHeight }; }
+  let sz = getSize();
+  renderer.setSize(sz.w, sz.h);
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x08080A, 0.012);
+  const camera = new THREE.PerspectiveCamera(28, sz.w / sz.h, 0.1, 500);
+  camera.position.set(28, 14, 28);
+  camera.lookAt(0, 2, 0);
+
+  // ── Lighting rig (studio/CAD look) ──
+  const ambLight = new THREE.AmbientLight(0x303050, 0.6);
+  scene.add(ambLight);
+  const keyLight = new THREE.DirectionalLight(0xccccff, 2.0);
+  keyLight.position.set(15, 25, 20);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.camera.near = 1;
+  keyLight.shadow.camera.far = 80;
+  keyLight.shadow.camera.left = -20;
+  keyLight.shadow.camera.right = 20;
+  keyLight.shadow.camera.top = 20;
+  keyLight.shadow.camera.bottom = -5;
+  scene.add(keyLight);
+  const fillLight = new THREE.DirectionalLight(0x4A8AF4, 0.6);
+  fillLight.position.set(-15, 8, -10);
+  scene.add(fillLight);
+  const rimLight = new THREE.PointLight(0x4A8AF4, 1.5, 60);
+  rimLight.position.set(-10, 12, -15);
+  scene.add(rimLight);
+
+  const containerGroup = new THREE.Group();
+
+  // ── MATERIALS ──
+  const steelDark = new THREE.MeshPhysicalMaterial({ color: 0x1a1a24, metalness: 0.85, roughness: 0.25, clearcoat: 0.2 });
+  const steelFrame = new THREE.MeshPhysicalMaterial({ color: 0x2a2a38, metalness: 0.95, roughness: 0.15 });
+  const steelLight = new THREE.MeshPhysicalMaterial({ color: 0x3a3a4a, metalness: 0.9, roughness: 0.2 });
+  const accentMat = new THREE.MeshPhysicalMaterial({ color: 0x4A8AF4, metalness: 0.7, roughness: 0.3, emissive: 0x1a3a6a, emissiveIntensity: 0.3 });
+  const greenMat = new THREE.MeshPhysicalMaterial({ color: 0x1a6a3a, metalness: 0.5, roughness: 0.4, emissive: 0x0a3a1a, emissiveIntensity: 0.2 });
+  const orangeMat = new THREE.MeshPhysicalMaterial({ color: 0x8a4a1a, metalness: 0.5, roughness: 0.4, emissive: 0x4a2a0a, emissiveIntensity: 0.2 });
+  const copperMat = new THREE.MeshPhysicalMaterial({ color: 0x6a4a3a, metalness: 0.9, roughness: 0.2 });
+  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x1a2a4a, metalness: 0.1, roughness: 0.05, transparent: true, opacity: 0.25, transmission: 0.6 });
+  const wireOverlay = new THREE.MeshBasicMaterial({ color: 0x4A8AF4, wireframe: true, transparent: true, opacity: 0.06 });
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x4A8AF4, transparent: true, opacity: 0.15 });
+
+  // 40ft ISO container: ~12.2m x 2.44m x 2.59m → scale 1.3x for visual impact
+  const CL = 16, CW = 3.2, CH = 3.4;
+
+  // ── STRUCTURAL FRAME (I-beam skeleton) ──
+  function addBeam(x, y, z, sx, sy, sz) {
+    const g = new THREE.BoxGeometry(sx, sy, sz);
+    const m = new THREE.Mesh(g, steelFrame);
+    m.position.set(x, y, z);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    containerGroup.add(m);
+    // Edge highlight
+    const edges = new THREE.EdgesGeometry(g);
+    const line = new THREE.LineSegments(edges, edgeMat);
+    line.position.copy(m.position);
+    containerGroup.add(line);
+    return m;
+  }
+
+  // Bottom rails
+  addBeam(0, 0.1, CW/2, CL, 0.2, 0.15);
+  addBeam(0, 0.1, -CW/2, CL, 0.2, 0.15);
+  // Top rails
+  addBeam(0, CH, CW/2, CL, 0.15, 0.12);
+  addBeam(0, CH, -CW/2, CL, 0.15, 0.12);
+  // Bottom cross members
+  for (let i = -7; i <= 7; i += 2) {
+    addBeam(i * 1.0, 0.1, 0, 0.1, 0.15, CW);
+  }
+  // Vertical corner posts
+  addBeam(-CL/2, CH/2, CW/2, 0.2, CH, 0.2);
+  addBeam(CL/2, CH/2, CW/2, 0.2, CH, 0.2);
+  addBeam(-CL/2, CH/2, -CW/2, 0.2, CH, 0.2);
+  addBeam(CL/2, CH/2, -CW/2, 0.2, CH, 0.2);
+  // Mid vertical posts
+  for (let i = -3; i <= 3; i += 2) {
+    addBeam(i * 2.0, CH/2, -CW/2, 0.1, CH, 0.1);
+  }
+
+  // ── FLOOR PLATE ──
+  const floorGeom = new THREE.BoxGeometry(CL - 0.3, 0.08, CW - 0.3);
+  const floor = new THREE.Mesh(floorGeom, steelDark);
+  floor.position.set(0, 0.24, 0);
+  floor.receiveShadow = true;
+  containerGroup.add(floor);
+
+  // ── ROOF (partially transparent / cutaway) ──
+  const roofGeom = new THREE.BoxGeometry(CL - 0.3, 0.06, CW - 0.3);
+  const roof = new THREE.Mesh(roofGeom, glassMat);
+  roof.position.set(0, CH + 0.03, 0);
+  containerGroup.add(roof);
+
+  // ── BACK WALL (solid) ──
+  const backWallGeom = new THREE.BoxGeometry(0.08, CH - 0.3, CW - 0.3);
+  const backWall = new THREE.Mesh(backWallGeom, steelDark);
+  backWall.position.set(-CL/2 + 0.04, CH/2, 0);
+  containerGroup.add(backWall);
+  // Corrugation on back wall
+  for (let j = -4; j <= 4; j++) {
+    const cGeom = new THREE.BoxGeometry(0.04, CH - 0.6, 0.06);
+    const c = new THREE.Mesh(cGeom, steelLight);
+    c.position.set(-CL/2 + 0.12, CH/2, j * 0.35);
+    containerGroup.add(c);
+  }
+
+  // ── SIDE WALL (far side — solid with corrugation) ──
+  const sideGeom = new THREE.BoxGeometry(CL - 0.3, CH - 0.3, 0.06);
+  const side = new THREE.Mesh(sideGeom, steelDark);
+  side.position.set(0, CH/2, -CW/2 + 0.03);
+  containerGroup.add(side);
+  // Corrugation
+  for (let i = -7; i <= 7; i++) {
+    const cg = new THREE.BoxGeometry(0.06, CH - 0.5, 0.03);
+    const cm = new THREE.Mesh(cg, steelLight);
+    cm.position.set(i * 1.0, CH/2, -CW/2 + 0.1);
+    containerGroup.add(cm);
+  }
+
+  // ── NEAR SIDE (cutaway — just partial wall, lower 30%) ──
+  const cutawayGeom = new THREE.BoxGeometry(CL - 0.3, CH * 0.3, 0.06);
+  const cutaway = new THREE.Mesh(cutawayGeom, steelDark);
+  cutaway.position.set(0, CH * 0.15, CW/2 - 0.03);
+  containerGroup.add(cutaway);
+  // Wireframe overlay for cutaway visual
+  const cutWireGeom = new THREE.BoxGeometry(CL - 0.3, CH - 0.3, 0.06);
+  const cutWire = new THREE.Mesh(cutWireGeom, wireOverlay);
+  cutWire.position.set(0, CH/2, CW/2 - 0.03);
+  containerGroup.add(cutWire);
+
+  // ── FRONT DOORS (partially open) ──
+  const doorGroup = new THREE.Group();
+  const doorGeom = new THREE.BoxGeometry(0.06, CH - 0.3, CW/2 - 0.15);
+  // Left door (closed)
+  const doorL = new THREE.Mesh(doorGeom, steelDark);
+  doorL.position.set(CL/2, CH/2, -CW/4);
+  containerGroup.add(doorL);
+  // Right door (swung open 70deg)
+  const doorR = new THREE.Mesh(doorGeom, steelDark);
+  doorR.position.set(CL/2, CH/2, CW/4);
+  const doorPivot = new THREE.Group();
+  doorPivot.position.set(CL/2, 0, CW/2 - 0.15);
+  doorR.position.set(0, CH/2, -(CW/4 - 0.15));
+  doorPivot.add(doorR);
+  doorPivot.rotation.y = -1.2;
+  containerGroup.add(doorPivot);
+  // Door handles
+  const handleGeom = new THREE.CylinderGeometry(0.04, 0.04, 1.0, 8);
+  [doorL].forEach(d => {
+    const h = new THREE.Mesh(handleGeom, steelFrame);
+    h.position.set(d.position.x + 0.06, d.position.y, d.position.z + 0.3);
+    containerGroup.add(h);
+  });
+
+  // ── CORNER CASTINGS (ISO standard fittings) ──
+  const castGeom = new THREE.BoxGeometry(0.35, 0.35, 0.35);
+  [[-CL/2, 0, CW/2], [CL/2, 0, CW/2], [-CL/2, 0, -CW/2], [CL/2, 0, -CW/2],
+   [-CL/2, CH, CW/2], [CL/2, CH, CW/2], [-CL/2, CH, -CW/2], [CL/2, CH, -CW/2]].forEach(p => {
+    const c = new THREE.Mesh(castGeom, steelFrame);
+    c.position.set(p[0], p[1] + 0.175, p[2]);
+    containerGroup.add(c);
+    // Casting hole
+    const holeGeom = new THREE.CylinderGeometry(0.08, 0.08, 0.36, 8);
+    const hole = new THREE.Mesh(holeGeom, new THREE.MeshBasicMaterial({ color: 0x050508 }));
+    hole.position.copy(c.position);
+    hole.rotation.x = Math.PI / 2;
+    containerGroup.add(hole);
+  });
+
+  // ════════════════════════════════════════════
+  // INTERNAL COMPONENTS (visible through cutaway)
+  // ════════════════════════════════════════════
+
+  // ── Battery Rack (left section: x = -6 to -2) ──
+  const batteryColor = new THREE.MeshPhysicalMaterial({ color: 0x1a2a4a, metalness: 0.6, roughness: 0.3, emissive: 0x0a1a3a, emissiveIntensity: 0.15 });
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 4; col++) {
+      // Battery module
+      const bg = new THREE.BoxGeometry(0.9, 0.7, 2.0);
+      const bm = new THREE.Mesh(bg, batteryColor);
+      bm.position.set(-5.5 + col * 1.05, 0.65 + row * 0.8, 0);
+      bm.castShadow = true;
+      containerGroup.add(bm);
+      // LED indicator strip
+      const ledGeom = new THREE.BoxGeometry(0.7, 0.03, 0.03);
+      const ledMat = new THREE.MeshBasicMaterial({ color: row < 2 ? 0x4ADE80 : 0x4A8AF4 });
+      const led = new THREE.Mesh(ledGeom, ledMat);
+      led.position.set(bm.position.x, bm.position.y + 0.35, bm.position.z + 1.01);
+      containerGroup.add(led);
+    }
+    // Rack shelf
+    const shelfGeom = new THREE.BoxGeometry(4.4, 0.04, 2.2);
+    const shelf = new THREE.Mesh(shelfGeom, steelFrame);
+    shelf.position.set(-4.25, 0.28 + row * 0.8, 0);
+    containerGroup.add(shelf);
+  }
+  // Battery rack uprights
+  for (let u = 0; u < 2; u++) {
+    const upGeom = new THREE.BoxGeometry(0.06, 2.8, 0.06);
+    const up = new THREE.Mesh(upGeom, steelFrame);
+    up.position.set(-6.0 + u * 4.5, 1.7, 1.05);
+    containerGroup.add(up);
+    const up2 = up.clone();
+    up2.position.z = -1.05;
+    containerGroup.add(up2);
+  }
+
+  // ── Fuel Cell Stack (center section: x = -1 to 3) ──
+  // Main fuel cell housing
+  const fcGeom = new THREE.BoxGeometry(3.0, 1.8, 2.2);
+  const fc = new THREE.Mesh(fcGeom, steelLight);
+  fc.position.set(1, 1.2, 0);
+  fc.castShadow = true;
+  containerGroup.add(fc);
+  // FC edges
+  const fcEdges = new THREE.EdgesGeometry(fcGeom);
+  const fcLine = new THREE.LineSegments(fcEdges, new THREE.LineBasicMaterial({ color: 0x4A8AF4, transparent: true, opacity: 0.25 }));
+  fcLine.position.copy(fc.position);
+  containerGroup.add(fcLine);
+  // FC membrane plates (visible through housing)
+  for (let p = 0; p < 8; p++) {
+    const plateGeom = new THREE.BoxGeometry(0.04, 1.4, 1.8);
+    const plate = new THREE.Mesh(plateGeom, accentMat);
+    plate.position.set(-0.2 + p * 0.35, 1.2, 0);
+    containerGroup.add(plate);
+  }
+  // Hydrogen tank (cylinder on top)
+  const h2Geom = new THREE.CylinderGeometry(0.35, 0.35, 2.6, 16);
+  const h2Tank = new THREE.Mesh(h2Geom, new THREE.MeshPhysicalMaterial({ color: 0x2a4a2a, metalness: 0.8, roughness: 0.2 }));
+  h2Tank.rotation.z = Math.PI / 2;
+  h2Tank.position.set(1, 2.6, 0.6);
+  h2Tank.castShadow = true;
+  containerGroup.add(h2Tank);
+  // Tank end caps
+  const capGeom = new THREE.SphereGeometry(0.35, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+  [-1, 1].forEach(dir => {
+    const cap = new THREE.Mesh(capGeom, h2Tank.material);
+    cap.position.set(1 + dir * 1.3, 2.6, 0.6);
+    cap.rotation.z = dir > 0 ? -Math.PI / 2 : Math.PI / 2;
+    containerGroup.add(cap);
+  });
+
+  // ── Power Electronics / Inverter Cabinet (right-center: x = 3 to 5) ──
+  const cabinetGeom = new THREE.BoxGeometry(1.8, 2.4, 2.0);
+  const cabinet = new THREE.Mesh(cabinetGeom, steelDark);
+  cabinet.position.set(4.2, 1.5, 0);
+  cabinet.castShadow = true;
+  containerGroup.add(cabinet);
+  const cabEdges = new THREE.EdgesGeometry(cabinetGeom);
+  containerGroup.add(new THREE.LineSegments(cabEdges, edgeMat).translateX(4.2).translateY(1.5));
+  // Vent grilles
+  for (let v = 0; v < 5; v++) {
+    const ventGeom = new THREE.BoxGeometry(1.4, 0.04, 0.03);
+    const vent = new THREE.Mesh(ventGeom, steelFrame);
+    vent.position.set(4.2, 1.0 + v * 0.25, 1.01);
+    containerGroup.add(vent);
+  }
+  // Status LEDs
+  for (let l = 0; l < 3; l++) {
+    const statusGeom = new THREE.SphereGeometry(0.04, 8, 8);
+    const statusMat = new THREE.MeshBasicMaterial({ color: [0x4ADE80, 0x4ADE80, 0x4A8AF4][l] });
+    const status = new THREE.Mesh(statusGeom, statusMat);
+    status.position.set(3.6 + l * 0.15, 2.5, 1.01);
+    containerGroup.add(status);
+  }
+
+  // ── Cooling System (top-mounted units) ──
+  for (let c = 0; c < 2; c++) {
+    const coolGeom = new THREE.BoxGeometry(1.5, 0.5, 1.2);
+    const cool = new THREE.Mesh(coolGeom, steelLight);
+    cool.position.set(-3 + c * 5, CH + 0.3, 0);
+    containerGroup.add(cool);
+    // Fan grilles
+    const fanGeom = new THREE.RingGeometry(0.15, 0.4, 16);
+    const fanMat = new THREE.MeshBasicMaterial({ color: 0x2a2a3a, side: THREE.DoubleSide });
+    const fan = new THREE.Mesh(fanGeom, fanMat);
+    fan.position.set(-3 + c * 5, CH + 0.56, 0);
+    fan.rotation.x = -Math.PI / 2;
+    containerGroup.add(fan);
+    fan.userData = { isFan: true, speed: 2 + c };
+  }
+
+  // ── Solar Charge Controller (small box) ──
+  const sccGeom = new THREE.BoxGeometry(0.8, 0.6, 0.5);
+  const scc = new THREE.Mesh(sccGeom, greenMat);
+  scc.position.set(6.0, 0.6, -0.8);
+  containerGroup.add(scc);
+
+  // ── Cables & Conduits ──
+  function addConduit(points, color, radius) {
+    const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)));
+    const tubeGeom = new THREE.TubeGeometry(curve, 20, radius || 0.04, 8, false);
+    const tubeMat = new THREE.MeshPhysicalMaterial({ color: color || 0x3a3a4a, metalness: 0.7, roughness: 0.3 });
+    const tube = new THREE.Mesh(tubeGeom, tubeMat);
+    containerGroup.add(tube);
+  }
+  // Main power conduit from batteries to inverter
+  addConduit([[-3, 2.8, 0.8], [0, 2.9, 0.8], [3, 2.8, 0.8], [4.2, 2.4, 0.8]], 0x4a2a1a, 0.06);
+  // H2 line from tank to FC
+  addConduit([[1, 2.6, 0.6], [1, 2.0, 0.6], [1, 1.5, 0.3]], 0x2a4a3a, 0.03);
+  // Data cables
+  addConduit([[-5, 2.6, -0.9], [-2, 2.8, -0.9], [1, 2.8, -0.9], [4, 2.6, -0.9]], 0x2a2a6a, 0.02);
+
+  // ── Deployable Solar Panel Array (folded on side) ──
+  const panelGroup = new THREE.Group();
+  for (let p = 0; p < 4; p++) {
+    const panelGeom = new THREE.BoxGeometry(3.5, 0.06, 1.8);
+    const panelMat = new THREE.MeshPhysicalMaterial({
+      color: 0x0a0a2a,
+      metalness: 0.3,
+      roughness: 0.7,
+      emissive: 0x0a0a3a,
+      emissiveIntensity: 0.1
+    });
+    const panel = new THREE.Mesh(panelGeom, panelMat);
+    panel.position.set(-4.5 + p * 3.6, 0, 0);
+    panelGroup.add(panel);
+    // Grid lines on panel
+    for (let g = 0; g < 6; g++) {
+      const gridLine = new THREE.Mesh(
+        new THREE.BoxGeometry(0.01, 0.07, 1.6),
+        new THREE.MeshBasicMaterial({ color: 0x3a3a6a })
+      );
+      gridLine.position.set(-4.5 + p * 3.6 - 1.4 + g * 0.56, 0, 0);
+      panelGroup.add(gridLine);
+    }
+    for (let g = 0; g < 3; g++) {
+      const gridLine = new THREE.Mesh(
+        new THREE.BoxGeometry(3.3, 0.07, 0.01),
+        new THREE.MeshBasicMaterial({ color: 0x3a3a6a })
+      );
+      gridLine.position.set(-4.5 + p * 3.6, 0, -0.7 + g * 0.7);
+      panelGroup.add(gridLine);
+    }
+    // Panel frame
+    const frameEdges = new THREE.EdgesGeometry(panelGeom);
+    const frameLine = new THREE.LineSegments(frameEdges, new THREE.LineBasicMaterial({ color: 0x6a6a8a }));
+    frameLine.position.copy(panel.position);
+    panelGroup.add(frameLine);
+  }
+  panelGroup.position.set(0, CH + 1.2, 0);
+  panelGroup.rotation.z = Math.PI * 0.04;
+  containerGroup.add(panelGroup);
+
+  // ── Ground plane ──
+  const groundGeom = new THREE.PlaneGeometry(80, 80);
+  const groundMat = new THREE.MeshPhysicalMaterial({ color: 0x06060a, metalness: 0.3, roughness: 0.9 });
+  const ground = new THREE.Mesh(groundGeom, groundMat);
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -0.01;
+  ground.receiveShadow = true;
+  containerGroup.add(ground);
+
+  // Engineering grid
+  const grid = new THREE.GridHelper(80, 80, 0x12121e, 0x0a0a12);
+  grid.position.y = 0.001;
+  containerGroup.add(grid);
+
+  // ── Dimension lines (CAD style) ──
+  function addDimLine(start, end, color) {
+    const pts = [new THREE.Vector3(...start), new THREE.Vector3(...end)];
+    const lg = new THREE.BufferGeometry().setFromPoints(pts);
+    const lm = new THREE.LineBasicMaterial({ color: color || 0x4A8AF4, transparent: true, opacity: 0.2 });
+    containerGroup.add(new THREE.Line(lg, lm));
+  }
+  // Length dimension
+  addDimLine([-8, -0.3, 2.2], [8, -0.3, 2.2]);
+  addDimLine([-8, -0.5, 2.2], [-8, -0.1, 2.2]);
+  addDimLine([8, -0.5, 2.2], [8, -0.1, 2.2]);
+  // Height dimension
+  addDimLine([8.5, 0, -1.8], [8.5, CH, -1.8]);
+  addDimLine([8.3, 0, -1.8], [8.7, 0, -1.8]);
+  addDimLine([8.3, CH, -1.8], [8.7, CH, -1.8]);
+
+  scene.add(containerGroup);
+
+  // ── OrbitControls ──
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.05;
+  controls.enableZoom = true;
+  controls.minDistance = 15;
+  controls.maxDistance = 55;
+  controls.enablePan = false;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.4;
+  controls.maxPolarAngle = Math.PI * 0.52;
+  controls.minPolarAngle = Math.PI * 0.18;
+  controls.target.set(0, 1.5, 0);
+
+  window.addEventListener('resize', () => {
+    sz = getSize();
+    renderer.setSize(sz.w, sz.h);
+    camera.aspect = sz.w / sz.h;
+    camera.updateProjectionMatrix();
+  });
+
+  // Collect fans for animation
+  const fans = [];
+  containerGroup.traverse(child => {
+    if (child.userData && child.userData.isFan) fans.push(child);
+  });
+
+  function animate(time) {
+    requestAnimationFrame(animate);
+    const t = time * 0.001;
+    controls.update();
+
+    // Spin cooling fans
+    fans.forEach(f => { f.rotation.z = t * f.userData.speed; });
+
+    // Pulse battery LEDs
+    containerGroup.children.forEach(child => {
+      if (child.material && child.material.color) {
+        const c = child.material.color;
+        if (c.r < 0.35 && c.g > 0.7 && c.b < 0.6 && child.geometry?.type === 'BoxGeometry') {
+          // Green LEDs pulse
+          child.material.opacity = 0.5 + 0.5 * Math.sin(t * 3 + child.position.x);
+        }
       }
     });
-  });
+
+    renderer.render(scene, camera);
+  }
+  animate(0);
+  updateLoad(90);
+})();
+
+// ═══════════════════════════════════════════════════════════
+// 5. HERO ENTRY ANIMATIONS
+// ═══════════════════════════════════════════════════════════
+function animateHeroEntry() {
+  const tl = gsap.timeline({ delay: 0.2 });
+  tl.to('.hero-label', { opacity: 1, duration: 0.8, y: 0, ease: 'power2.out' })
+    .to('#hero-overlay h1', { opacity: 1, duration: 1, y: 0, ease: 'power2.out' }, '-=0.4')
+    .to('.hero-sub', { opacity: 1, duration: 0.8, y: 0, ease: 'power2.out' }, '-=0.4')
+    .to('.scroll-indicator', { opacity: 0.6, duration: 0.8, ease: 'power2.out' }, '-=0.2');
 }
 
-// Click on SVG zones
-document.querySelectorAll('.zone-group').forEach(g => {
-  g.addEventListener('click', () => selectZone(g.dataset.zone));
+// ═══════════════════════════════════════════════════════════
+// 6. SCROLL REVEAL ANIMATIONS
+// ═══════════════════════════════════════════════════════════
+document.querySelectorAll('.reveal').forEach(el => {
+  ScrollTrigger.create({
+    trigger: el,
+    start: 'top 85%',
+    onEnter: () => el.classList.add('visible'),
+    once: true
+  });
 });
 
-// ── Deployment Calculator ───────────────────────────────────────────
-const calcSlider = document.getElementById('calcSlider');
-const calcUnits = document.getElementById('calcUnits');
-const calcUnitLabel = document.getElementById('calcUnitLabel');
-const calcMW = document.getElementById('calcMW');
-const calcRevenue = document.getElementById('calcRevenue');
-const calcCarbon = document.getElementById('calcCarbon');
-const calcDiesel = document.getElementById('calcDiesel');
-
-function updateCalc() {
-  const n = parseInt(calcSlider.value);
-  calcUnits.textContent = n.toLocaleString();
-  calcUnitLabel.textContent = n === 1 ? 'container' : 'containers';
-
-  const mw = n;
-  if (mw >= 1000) {
-    calcMW.textContent = (mw / 1000).toFixed(1) + ' GW';
-  } else {
-    calcMW.textContent = mw.toLocaleString() + ' MW';
-  }
-
-  // Revenue: midpoint $42.5/MWh × 8,760 hours × n
-  const revMid = 42.5 * 8760 * n;
-  if (revMid >= 1e9) {
-    calcRevenue.textContent = '$' + (revMid / 1e9).toFixed(1) + 'B';
-  } else if (revMid >= 1e6) {
-    calcRevenue.textContent = '$' + (revMid / 1e6).toFixed(0) + 'M';
-  } else {
-    calcRevenue.textContent = '$' + (revMid / 1e3).toFixed(0) + 'K';
-  }
-
-  // Carbon: ~4,380 tCO2e per MW per year (displacing gas)
-  const carbon = 4380 * n;
-  if (carbon >= 1e6) {
-    calcCarbon.textContent = (carbon / 1e6).toFixed(1) + 'M t';
-  } else if (carbon >= 1e3) {
-    calcCarbon.textContent = (carbon / 1e3).toFixed(0) + 'K t';
-  } else {
-    calcCarbon.textContent = carbon.toLocaleString() + ' t';
-  }
-
-  // Diesel: ~1.6M litres per MW per year
-  const diesel = 1600000 * n;
-  if (diesel >= 1e9) {
-    calcDiesel.textContent = (diesel / 1e9).toFixed(1) + 'B L';
-  } else if (diesel >= 1e6) {
-    calcDiesel.textContent = (diesel / 1e6).toFixed(0) + 'M L';
-  } else {
-    calcDiesel.textContent = (diesel / 1e3).toFixed(0) + 'K L';
-  }
-}
-
-calcSlider.addEventListener('input', updateCalc);
-updateCalc();
-
-// ── Smooth scroll for nav links ─────────────────────────────────────
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    const target = document.querySelector(link.getAttribute('href'));
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+// Stat counter animations
+document.querySelectorAll('.stat-val').forEach(el => {
+  ScrollTrigger.create({
+    trigger: el,
+    start: 'top 80%',
+    once: true,
+    onEnter: () => {
+      const text = el.textContent;
+      const num = parseFloat(text);
+      if (!isNaN(num)) {
+        const unit = el.querySelector('.unit');
+        const unitText = unit ? unit.outerHTML : '';
+        const suffix = text.replace(/[\d.]/g, '').replace(unit?.textContent || '', '');
+        gsap.from({ val: 0 }, {
+          val: num,
+          duration: 2,
+          ease: 'power2.out',
+          onUpdate: function() {
+            const v = this.targets()[0].val;
+            el.innerHTML = (Number.isInteger(num) ? Math.round(v) : v.toFixed(1)) + unitText;
+          }
+        });
+      }
     }
   });
 });
+
+// ═══════════════════════════════════════════════════════════
+// 7. DEPLOYMENT CALCULATOR
+// ═══════════════════════════════════════════════════════════
+const calcRange = document.getElementById('calc-range');
+const calcCount = document.getElementById('calc-count');
+const cmPower = document.getElementById('cm-power');
+const cmHomes = document.getElementById('cm-homes');
+const cmCo2 = document.getElementById('cm-co2');
+const cmRevenue = document.getElementById('cm-revenue');
+
+function updateCalc() {
+  const n = parseInt(calcRange.value);
+  calcCount.textContent = n.toLocaleString();
+  cmPower.textContent = n >= 1000 ? (n / 1000).toFixed(1) + ' GW' : n + ' MW';
+  cmHomes.textContent = (n * 750).toLocaleString();
+  cmCo2.textContent = (n * 1780).toLocaleString();
+
+  const rev = n * 1.46;
+  if (rev >= 1000) {
+    cmRevenue.textContent = '$' + (rev / 1000).toFixed(1) + 'B';
+  } else {
+    cmRevenue.textContent = '$' + Math.round(rev) + 'M';
+  }
+}
+calcRange.addEventListener('input', updateCalc);
+updateCalc();
+
+// ═══════════════════════════════════════════════════════════
+// 8. FINAL LOAD
+// ═══════════════════════════════════════════════════════════
+updateLoad(100);
+
 </script>
 </body>
 </html>
